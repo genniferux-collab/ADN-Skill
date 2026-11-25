@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "source": "ICT four-layer tokens; Pixso EK7Fip1D5gCfj8ZkWp3wzQ / light home 3:83086 and component styles 3:94140",
+  "tokens": {
+    "--adn-home-surface": {
+      "type": "color",
+      "value": "var(--surface-container)"
+    },
+    "--adn-home-text": {
+      "type": "color",
+      "value": "var(--color-text-primary)"
+    },
+    "--adn-home-muted": {
+      "type": "color",
+      "value": "var(--color-text-secondary)"
+    },
+    "--adn-home-border": {
+      "type": "color",
+      "value": "color-mix(in srgb, var(--on-surface) 20%, transparent)"
+    },
+    "--adn-home-hover": {
+      "type": "color",
+      "value": "var(--on-surface)"
+    },
+    "--adn-home-selected": {
+      "type": "color",
+      "value": "var(--selected)"
+    },
+    "--adn-home-fill": {
+      "type": "color",
+      "value": "var(--color-fill)"
+    },
+    "--adn-home-review": {
+      "type": "color",
+      "value": "var(--critical)"
+    },
+    "--adn-home-running": {
+      "type": "color",
+      "value": "var(--info)"
+    },
+    "--adn-home-completed": {
+      "type": "color",
+      "value": "var(--success)"
+    },
+    "--adn-home-queued": {
+      "type": "color",
+      "value": "var(--on-surface-variant)"
+    },
+    "--adn-home-paused": {
+      "type": "color",
+      "value": "var(--critical)"
+    },
+    "--adn-home-error": {
+      "type": "color",
+      "value": "var(--error)"
+    },
+    "--adn-home-icon": {
+      "type": "color",
+      "value": "var(--info)"
+    },
+    "--adn-home-icon-review": {
+      "type": "color",
+      "value": "var(--critical)"
+    },
+    "--adn-home-icon-muted": {
+      "type": "color",
+      "value": "var(--on-surface-variant)"
+    },
+    "--adn-home-font-body": {
+      "type": "length",
+      "value": "var(--font-size-md)"
+    },
+    "--adn-home-font-title": {
+      "type": "length",
+      "value": "var(--font-size-md)"
+    },
+    "--adn-home-font-number": {
+      "type": "length",
+      "value": "var(--font-size-3xl)"
+    },
+    "--adn-home-font-label": {
+      "type": "length",
+      "value": "var(--font-size-md)"
+    },
+    "--adn-home-line-body": {
+      "type": "length",
+      "value": "calc(var(--font-size-md) + var(--spacing-2))"
+    },
+    "--adn-home-card-padding": {
+      "type": "length",
+      "value": "var(--spacing-4)"
+    },
+    "--adn-home-event-height": {
+      "type": "length",
+      "value": "106px"
+    },
+    "--adn-home-card-gap": {
+      "type": "length",
+      "value": "var(--spacing-3)"
+    },
+    "--adn-home-card-radius": {
+      "type": "length",
+      "value": "var(--radius-xl)"
+    },
+    "--adn-home-icon-size": {
+      "type": "length",
+      "value": "var(--font-size-md)"
+    },
+    "--adn-home-stroke": {
+      "type": "length",
+      "value": "var(--border-width-thin)"
+    },
+    "--adn-home-card-stroke-light": {
+      "type": "length",
+      "value": "1.5px"
+    },
+    "--adn-home-bar-height": {
+      "type": "length",
+      "value": "var(--spacing-3)"
+    },
+    "--adn-home-bar-gap": {
+      "type": "length",
+      "value": "var(--spacing-1)"
+    },
+    "--adn-home-bar-radius": {
+      "type": "length",
+      "value": "var(--radius-base)"
+    },
+    "--adn-home-bar-min-width": {
+      "type": "length",
+      "value": "var(--spacing-3)"
+    },
+    "--adn-home-bar-manual": {
+      "type": "color",
+      "value": "var(--error)"
+    },
+    "--adn-home-effect-business": {
+      "type": "color",
+      "value": "var(--info)"
+    },
+    "--adn-home-effect-protocol": {
+      "type": "color",
+      "value": "#2EB8C9"
+    },
+    "--adn-home-effect-device": {
+      "type": "color",
+      "value": "#705AFB"
+    },
+    "--adn-home-effect-network": {
+      "type": "color",
+      "value": "#5CA2E9"
+    },
+    "--adn-home-effect-automatic": {
+      "type": "color",
+      "value": "var(--adn-home-effect-protocol)"
+    },
+    "--adn-home-effect-manual": {
+      "type": "color",
+      "value": "var(--adn-home-effect-device)"
+    },
+    "--adn-home-placeholder": {
+      "type": "color",
+      "value": "var(--color-text-placeholder)"
+    },
+    "--adn-home-link": {
+      "type": "color",
+      "value": "var(--color-link)"
+    },
+    "--adn-home-font-page-title": {
+      "type": "length",
+      "value": "var(--font-size-2xl)"
+    },
+    "--adn-home-line-page-title": {
+      "type": "length",
+      "value": "var(--spacing-7)"
+    },
+    "--adn-home-font-section-title": {
+      "type": "length",
+      "value": "var(--font-size-lg)"
+    },
+    "--adn-home-line-section-title": {
+      "type": "length",
+      "value": "var(--spacing-6)"
+    },
+    "--adn-home-font-group-title": {
+      "type": "length",
+      "value": "var(--font-size-xl)"
+    },
+    "--adn-home-line-group-title": {
+      "type": "length",
+      "value": "calc(var(--spacing-6) + var(--spacing-0-5))"
+    },
+    "--adn-home-line-number": {
+      "type": "length",
+      "value": "var(--spacing-8)"
+    },
+    "--adn-home-font-caption": {
+      "type": "length",
+      "value": "var(--font-size-base)"
+    },
+    "--adn-home-line-caption": {
+      "type": "length",
+      "value": "var(--spacing-5)"
+    },
+    "--adn-home-nav-hit-size": {
+      "type": "length",
+      "value": "var(--spacing-12)"
+    },
+    "--adn-home-nav-icon-size": {
+      "type": "length",
+      "value": "var(--spacing-4)"
+    },
+    "--adn-home-nav-assistant-size": {
+      "type": "length",
+      "value": "var(--spacing-6)"
+    },
+    "--adn-home-nav-collapse-size": {
+      "type": "length",
+      "value": "var(--font-size-md)"
+    },
+    "--adn-home-nav-selected-radius": {
+      "type": "length",
+      "value": "var(--radius-lg)"
+    },
+    "--adn-home-nav-selected-inset": {
+      "type": "length",
+      "value": "var(--spacing-1-5)"
+    },
+    "--adn-home-weight-body": {
+      "type": "font-weight",
+      "value": "var(--font-weight-normal)"
+    },
+    "--adn-home-weight-title": {
+      "type": "font-weight",
+      "value": "var(--font-weight-medium)"
+    },
+    "--adn-home-weight-heading": {
+      "type": "font-weight",
+      "value": "var(--font-weight-bold)"
+    },
+    "--adn-home-weight-number": {
+      "type": "font-weight",
+      "value": "var(--font-weight-bold)"
+    },
+    "--adn-home-nav-surface": {
+      "type": "color",
+      "value": "var(--color-bg-2)"
+    },
+    "--adn-home-nav-border": {
+      "type": "color",
+      "value": "var(--color-border-separator)"
+    },
+    "--adn-home-nav-text": {
+      "type": "color",
+      "value": "var(--color-icon-primary)"
+    },
+    "--adn-home-nav-selected-text": {
+      "type": "color",
+      "value": "var(--color-link)"
+    },
+    "--adn-home-nav-selected-fill": {
+      "type": "color",
+      "value": "var(--color-select)"
+    },
+    "--adn-home-nav-hover": {
+      "type": "color",
+      "value": "var(--color-hover)"
+    },
+    "--adn-home-map-ocean": {
+      "type": "color",
+      "value": "#E6EFFC"
+    },
+    "--adn-home-map-land": {
+      "type": "color",
+      "value": "#E7ECF1"
+    },
+    "--adn-home-map-border": {
+      "type": "color",
+      "value": "#9AC2F5"
+    },
+    "--adn-home-map-label": {
+      "type": "color",
+      "value": "var(--gray-30)"
+    },
+    "--adn-home-map-site": {
+      "type": "color",
+      "value": "#09AA71"
+    },
+    "--adn-home-map-site-icon": {
+      "type": "color",
+      "value": "var(--gray-0)"
+    },
+    "--adn-home-map-site-label": {
+      "type": "color",
+      "value": "var(--gray-70)"
+    },
+    "--adn-home-map-label-halo": {
+      "type": "color",
+      "value": "var(--gray-0)"
+    },
+    "--adn-home-map-popup-surface": {
+      "type": "color",
+      "value": "var(--color-bg-2)"
+    },
+    "--adn-home-map-popup-text": {
+      "type": "color",
+      "value": "var(--color-text-primary)"
+    },
+    "--adn-home-map-boundary-width": {
+      "type": "length",
+      "value": "0.5px"
+    },
+    "--adn-home-map-site-size": {
+      "type": "length",
+      "value": "var(--spacing-10)"
+    },
+    "--adn-home-map-site-icon-size": {
+      "type": "length",
+      "value": "var(--spacing-5)"
+    },
+    "--adn-home-map-label-halo-width": {
+      "type": "length",
+      "value": "3px"
+    },
+    "--adn-home-map-gis-size": {
+      "type": "length",
+      "value": "var(--spacing-16)"
+    },
+    "--adn-home-map-control-width": {
+      "type": "length",
+      "value": "var(--spacing-8)"
+    },
+    "--adn-home-map-control-height": {
+      "type": "length",
+      "value": "7.125rem"
+    },
+    "--adn-home-map-control-radius": {
+      "type": "length",
+      "value": "var(--radius-lg)"
+    },
+    "--adn-home-map-shadow": {
+      "type": "shadow",
+      "value": "0 1px 6px rgb(0 0 0 / 0.0784314)"
+    },
+    "--adn-home-nav-home-selected-inset": {
+      "type": "length",
+      "value": "0"
+    },
+    "--adn-home-nav-home-selected-radius": {
+      "type": "length",
+      "value": "0"
+    }
+  },
+  "fontMapping": {
+    "family": "Existing HarmonyOS Sans SC Regular / Medium / Bold; no added font files",
+    "Semibold": "Mapped explicitly to the existing Bold 700 face; no synthetic 600 weight"
+  }
+}

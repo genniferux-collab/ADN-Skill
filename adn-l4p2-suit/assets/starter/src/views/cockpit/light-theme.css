@@ -1,0 +1,216 @@
+/* Light component paints and icons: Pixso 组件样式汇总-浅色 (3:94140).
+   Home-only light skin. Neutral, interactive and status paints bind to ICT tokens;
+   map and decorative roles are derived from those same tokens. */
+html:not(.dark) .figma-network-page{
+  --home-surface:var(--color-bg-2);
+  --home-border:var(--color-border-separator);
+  --home-text:var(--color-text-primary);
+  --home-muted:var(--color-text-secondary);
+  --home-map-ocean:var(--adn-home-map-ocean);
+  --home-map-land:var(--adn-home-map-land);
+  --home-map-land-secondary:var(--adn-home-map-land);
+  --home-map-border:var(--adn-home-map-border);
+  --home-map-label:var(--adn-home-map-label);
+  --home-chart-surface:var(--home-surface);
+  --home-chart-grid:var(--home-border);
+  --event-map-violet:color-mix(in srgb,var(--purple-40) 8%,transparent);
+  --event-map-orange:color-mix(in srgb,var(--orange-40) 6%,transparent);
+  --event-map-glow-edge:var(--color-border-focus);
+  background:var(--home-surface);color:var(--home-text);
+}
+html:not(.dark) .figma-network-page .fabric-home-sidebar{
+  --fabric-home-card:var(--home-surface);
+  --home-status-resolved:var(--color-success);
+  --home-status-processing:var(--color-info-primary);
+  --home-status-automatic:var(--adn-home-running);
+  --home-status-manual:var(--adn-home-bar-manual);
+  --home-status-failed:var(--color-error);
+  background:var(--home-surface);
+  color:var(--home-text);
+}
+/* Native Pixso decoration slices retain the halo and rounded cap.
+   Blend their join into the body without a rectangular overlay edge. */
+html:not(.dark) .figma-network-page .fabric-home-panel-art{position:absolute;z-index:-1;left:0;top:0;width:100%;height:174.324324cqw;pointer-events:none;background-image:url('./assets/uploads/pixso-home/panel-light-halo-top.png'),url('./assets/uploads/pixso-home/panel-light-base.png');background-size:44.594595% auto,100% 43.243243cqw;background-position:29.72973cqw 0,0 0;background-repeat:no-repeat}
+/* Overlap the native rounded cap with the body; no opaque layer begins at its cut edge. */
+html:not(.dark) .figma-network-page .fabric-home-panel-art::before{content:"";position:absolute;z-index:1;left:0;top:10.810811cqw;width:100%;height:10.135135cqw;background:url('./assets/uploads/pixso-home/panel-light-cap.png') center top / 100% 100% no-repeat;mask-image:linear-gradient(#000 0%,#000 50%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 50%,transparent 100%)}
+html:not(.dark) .figma-network-page .fabric-home-panel-art::after{content:"";position:absolute;z-index:0;top:14.864865cqw;left:2.702703cqw;right:2.702703cqw;bottom:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.65),var(--home-surface) 29.72973cqw)}
+html:not(.dark) .figma-network-page .fabric-home-agent-icon{
+  background:transparent;box-shadow:none;
+}
+html:not(.dark) .figma-network-page :is(.fabric-home-period,.fabric-home-intro p,.fabric-home-stat-detail>p,.fabric-home-event-body,.fabric-home-event-review-state,.fabric-home-fault-total>span,.fabric-home-fault-distribution ul,.fabric-home-tabs button){color:var(--home-muted)}
+html:not(.dark) .figma-network-page :is(.fabric-home-intro p b,.fabric-home-metrics-title,.fabric-home-event,.fabric-home-location,.fabric-home-fault-distribution li b,.fabric-home-stat-detail strong i,.fabric-home-tabs .is-active){color:var(--home-text)}
+html:not(.dark) .figma-network-page :is(.fabric-home-stat,.fabric-home-event){border:1px solid var(--home-border);background:var(--home-surface)}
+html:not(.dark) .figma-network-page :is(.fabric-home-stat:hover,.fabric-home-event:hover){background:var(--home-surface);border-color:var(--adn-home-hover);box-shadow:none}
+html:not(.dark) .figma-network-page :is(.fabric-home-stat.is-selected,.fabric-home-stat:focus-visible,.fabric-home-event.is-map-focused){border-color:var(--adn-home-selected);outline-color:var(--adn-home-selected)}
+html:not(.dark) .figma-network-page .fabric-home-tabs{background:var(--adn-home-fill)}
+html:not(.dark) .figma-network-page .fabric-home-tabs-indicator{background:var(--home-surface);box-shadow:var(--shadow-card)}
+html:not(.dark) .figma-network-page .fabric-home-tabs .manual{color:var(--adn-home-error)}
+html:not(.dark) .figma-network-page .fabric-home-tabs .processing{color:var(--adn-home-running)}
+html:not(.dark) .figma-network-page .fabric-home-event-review-state::before{background:var(--adn-home-review)}
+html:not(.dark) .figma-network-page .fabric-home-event[data-event-status="queued"] .fabric-home-event-review-state::before{background:var(--adn-home-running)}
+html:not(.dark) .figma-network-page .fabric-home-event[data-event-status="paused"] .fabric-home-event-review-state::before{background:var(--home-muted)}
+html:not(.dark) .figma-network-page .fabric-home-event[data-event-status="paused"] .fabric-home-event-head>img{filter:grayscale(1);opacity:.8}
+html:not(.dark) .figma-network-page .fabric-home-stat h3>img{width:.875rem;height:.875rem;object-fit:contain}
+html:not(.dark) .figma-network-page .fabric-home-event-completed{color:var(--adn-home-completed)}
+html:not(.dark) .figma-network-page .fabric-home-attention-more{color:var(--color-link)}
+html:not(.dark) .figma-network-page .fabric-home-metric-capsule{background:var(--home-surface);border:1px solid var(--home-border)}
+html:not(.dark) .figma-network-page .fabric-home-metric-capsule:hover{border-color:var(--adn-home-hover)}
+html:not(.dark) .figma-network-page .fabric-home-metric-shortcut{background:var(--adn-home-fill)}
+html:not(.dark) .figma-network-page :is(.fabric-home-metric-shortcut:hover,.fabric-home-metrics-collapse:hover){background:var(--color-hover)}
+html:not(.dark) .figma-network-page .fabric-home-metrics.is-collapsed+.fabric-home-attention .fabric-home-attention-header{background:var(--home-surface);box-shadow:0 8px 8px var(--home-surface)}
+html:not(.dark) .figma-network-page .fabric-home-attention{scrollbar-color:var(--color-border) transparent}
+html:not(.dark) .figma-network-page :is(.fabric-home-caret img,.fabric-home-metrics-collapse img,.fabric-home-metrics-expand img,.fabric-home-location img){filter:brightness(0);opacity:.6}
+html:not(.dark) .figma-network-page :is(.fabric-home-metrics-collapse img,.fabric-home-metrics-expand img){opacity:.533333}
+html:not(.dark) .figma-network-page .fabric-home-location img{opacity:.9}
+html:not(.dark) .figma-network-page :is(.fabric-home-period-menu,.map-gis-menu){background:var(--home-surface);border-color:var(--home-border);box-shadow:var(--shadow-popover)}
+html:not(.dark) .figma-network-page :is(.fabric-home-period-menu button,.map-gis-menu button){color:var(--home-text)}
+html:not(.dark) .figma-network-page :is(.fabric-home-period-menu button:hover,.map-gis-menu button:hover){background:var(--color-hover);color:var(--home-text)}
+html:not(.dark) .figma-network-page :is(.fabric-home-period-menu button[aria-selected=true],.map-gis-menu button[aria-checked=true]){background:var(--color-select);color:var(--color-link)}
+html:not(.dark) .figma-network-page .fabric-home-composer{background:var(--home-surface);color:var(--home-text)}
+html:not(.dark) .figma-network-page .fabric-home-composer-placeholder{color:var(--color-text-placeholder)}
+html:not(.dark) .figma-network-page .fabric-home-composer-placeholder.has-draft{color:var(--home-text)}
+html:not(.dark) .figma-network-page .fabric-home-composer-region::before{background:linear-gradient(180deg,transparent,var(--home-surface) 65%)}
+html:not(.dark) .figma-network-page :is(button,a):focus-visible{outline-color:var(--color-border-focus)}
+
+/* The geographic layer remains vector geometry and retains every map interaction. */
+html:not(.dark) .pc-layout .figma-network-page :is(.figma-map,.figma-map-edges){background:var(--home-map-ocean)}
+html:not(.dark) .figma-network-page .figma-map-base-light>svg{display:block;width:100%;height:100%}
+html:not(.dark) .pc-layout .figma-network-page .figma-map-top-mask{background:linear-gradient(180deg,var(--home-map-ocean),transparent)}
+html:not(.dark) .pc-layout .figma-network-page .figma-map-controls{background:var(--home-surface);box-shadow:var(--adn-home-map-shadow)}
+html:not(.dark) .pc-layout .figma-network-page .figma-map-controls::after{background:var(--home-border)}
+html:not(.dark) .pc-layout .figma-network-page .figma-map-controls button{color:var(--home-text);background:transparent}
+html:not(.dark) .pc-layout .figma-network-page .figma-map-controls button:hover{background:var(--color-hover)}
+html:not(.dark) .figma-network-page .figma-map-controls button img{filter:brightness(0);opacity:.75}
+html:not(.dark) .pc-layout .figma-network-page .map-gis-switch{background:var(--home-surface);box-shadow:var(--adn-home-map-shadow)}
+html:not(.dark) .figma-network-page .map-gis-switch>img{filter:invert(1);mix-blend-mode:multiply}
+html:not(.dark) .figma-network-page :is(.map-dc-card,.map-dc-events-popup){background:var(--home-surface);color:var(--home-text);border-color:var(--home-border);box-shadow:var(--shadow-popover)}
+html:not(.dark) .figma-network-page :is(.map-dc-card-header h3>span,.map-dc-close,.map-dc-card h4,.map-dc-task-counts>span,.map-dc-devices dt,.map-dc-devices h4>span,.map-dc-task-state small,.map-dc-alarm small){color:var(--home-muted)}
+html:not(.dark) .figma-network-page :is(.map-dc-task-counts b,.map-dc-devices dd,.map-dc-task-state b){color:var(--home-text)}
+html:not(.dark) .figma-network-page .map-dc-alarm{background:var(--color-bg-1);color:var(--home-muted)}
+html:not(.dark) .figma-network-page .map-dc-alarm strong{color:var(--color-alert)}
+html:not(.dark) .figma-network-page :is(.map-dc-online,.map-dc-alarm.is-clear strong,.map-dc-task-state.is-completed){color:var(--color-success)}
+html:not(.dark) .figma-network-page .map-dc-task-state{color:var(--color-info-primary)}
+html:not(.dark) .figma-network-page .map-dc-devices{border-color:var(--home-border)}
+html:not(.dark) .figma-network-page :is(.site-task-tip,.map-site-tracker.is-focused .site-task-tip){background:var(--home-surface);color:var(--home-text);box-shadow:var(--adn-home-map-shadow)}
+html:not(.dark) .figma-network-page .site-task-tip:hover{background:var(--color-bg-1)}
+html:not(.dark) .figma-network-page .map-network-connections [data-center-id]>g[id*="画板"]>path{fill:var(--home-text)}
+html:not(.dark) .figma-network-page .map-network-connections [data-center-id]>g[id*="画板"]>rect{fill:var(--home-surface)}
+
+/* Top metrics retain their existing numbers and composition. */
+html:not(.dark) .pc-layout .figma-network-page .effectiveness-metrics{background:var(--home-surface);color:var(--home-text);text-shadow:none;box-shadow:var(--adn-home-map-shadow)}
+html:not(.dark) .figma-network-page .effectiveness-metric-copy strong{color:var(--home-text)}
+html:not(.dark) .figma-network-page :is(.effectiveness-metric-copy strong>span,.effectiveness-metric-copy>span){color:var(--home-muted)}
+html:not(.dark) .figma-network-page .effectiveness-group-divider{background:var(--home-border)}
+html:not(.dark) .figma-network-page .effectiveness-metric-copy>span img{filter:brightness(0);opacity:.5}
+
+html:not(.dark) .figma-network-page .map-gis-light{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-1);color:var(--color-icon-primary);font-size:var(--font-size-base)}
+html:not(.dark) .figma-network-page .map-gis-light>.ic{width:1.5rem;height:1.5rem}
+html:not(.dark) .figma-network-page .fabric-home-caret>.ic{width:100%;height:100%;color:var(--color-icon-secondary)}
+html:not(.dark) .figma-network-page .fabric-home-metrics-expand>.ic{width:0.75rem;height:0.75rem;color:var(--color-icon-secondary)}
+html:not(.dark) .figma-network-page .map-network-vector [fill="rgb(5,131,88)"],html:not(.dark) .figma-network-page .map-network-vector [fill="rgb(13,148,88)"]{fill:var(--color-success)}
+html:not(.dark) .figma-network-page .map-network-vector [stroke="rgb(5,131,88)"],html:not(.dark) .figma-network-page .map-network-vector [stroke="rgb(13,148,88)"]{stroke:var(--color-success)}
+html:not(.dark) .figma-network-page .map-network-vector [fill="rgb(245,245,245)"]{fill:var(--home-text)}
+/* The original light summary is the shared layout; theme changes only its paint. */
+.pc-layout .figma-network-page .fabric-home-content{top:7.75rem;gap:var(--spacing-6)}
+.pc-layout .figma-network-page .fabric-home-intro{--home-summary-art-width:clamp(4.5rem,16cqw,6rem);display:grid;grid-template-columns:minmax(0,1fr) var(--home-summary-art-width);grid-template-areas:"title art" "copy art";grid-template-rows:auto 1fr;align-items:start;column-gap:var(--spacing-4);row-gap:var(--spacing-3);height:auto;min-height:0;padding:0}
+.pc-layout .figma-network-page .fabric-home-intro h2{grid-area:title;min-width:0;max-width:none;overflow-wrap:anywhere;font-size:var(--adn-home-font-section-title);line-height:var(--adn-home-line-section-title);font-weight:var(--adn-home-weight-heading)}
+.pc-layout .figma-network-page .fabric-home-intro p{grid-area:copy;min-width:0;max-width:none;margin:0;overflow-wrap:anywhere;white-space:normal;overflow:visible;text-overflow:clip;line-height:var(--adn-home-line-body);letter-spacing:0}
+.fabric-home-inspection-total strong small{font-size:12px;line-height:20px;margin-left:2px}
+.fabric-home-reference-bar{display:block;width:100%;height:32px;object-fit:fill}
+.fabric-home-inspection.is-reference-metric .fabric-home-inspection-detail{grid-template-columns:72px minmax(0,1fr)}
+.fabric-home-inspection.is-reference-metric .fabric-home-inspection-distribution ul{flex-wrap:wrap}
+.fabric-home-inspection.is-reference-metric .fabric-home-inspection-detail,
+.fabric-home-inspection.is-reference-metric .fabric-home-inspection-distribution{height:auto}
+.fabric-home-inspection.is-reference-metric{grid-template-rows:1.375rem auto}
+.fabric-home-inspection.is-reference-metric .fabric-home-inspection-distribution{grid-template-rows:2rem auto}
+.pc-layout .figma-network-page .fabric-home-summary-art{grid-area:art;position:relative;align-self:start;right:auto;top:auto;width:100%;height:auto;aspect-ratio:121.939056 / 124;margin-top:.5rem;pointer-events:none}
+/* Export bounds include the native glow. Anchor the original frame inside those bounds. */
+.fabric-home-summary-art>img{position:absolute;left:-2.25973%;top:-15.571545%;width:127.93276%;height:123.185484%;max-width:none;filter:none;opacity:1;mix-blend-mode:normal}
+.fabric-home-summary-art.is-dark>img{inset:0;width:100%;height:100%;object-fit:contain}
+.pc-layout .figma-network-page .fabric-home-metrics-header{height:0}
+.pc-layout .figma-network-page .fabric-home-metrics-toolbar{display:none}
+.pc-layout .figma-network-page .fabric-home-metrics.is-collapsed .fabric-home-metrics-header{height:2.5rem}
+html:not(.dark) .figma-network-page .fabric-home-composer::before{opacity:1}
+html:not(.dark) .figma-network-page .fabric-home-composer::after{opacity:.2}
+
+/* Business-template variants use the same light paint roles. */
+html:not(.dark) .stage-root{background:var(--color-bg-1)}
+html:not(.dark) .stage-root .shell-brand img{filter:none}
+html:not(.dark) .stage-root .shell-mode option{background:var(--color-bg-2);color:var(--color-text-primary)}
+html:not(.dark) .stage-root .shell-menu-panel{background:var(--color-bg-2);border-color:var(--color-border-separator);color:var(--color-text-primary);box-shadow:var(--shadow-popover)}
+html:not(.dark) .stage-root .shell-menu-panel button:hover{background:var(--color-hover);color:var(--color-text-primary)}
+html:not(.dark) .stage-root .shell-rail .shell-rail-item.active{background:var(--color-select);color:var(--color-link)}
+html:not(.dark) .stage-root .shell-rail-item.active img{filter:brightness(0) saturate(100%) invert(34%) sepia(98%) saturate(2015%) hue-rotate(204deg)}
+html:not(.dark) .figma-network-page .figma-map-edges{background-image:none}
+html:not(.dark) .figma-network-page .fabric-home-sidebar::before,
+html:not(.dark) .figma-network-page .fabric-home-sidebar::after{display:none}
+html:not(.dark) .figma-network-page .fabric-home-agent-icon{position:absolute;left:50%;top:15.033784cqw;width:5.405405cqw;height:5.405405cqw;transform:translate(-50%,-50%);pointer-events:none}
+.fabric-home-agent-icon>img{position:absolute;left:50%;top:50%;width:125%;height:125%;max-width:none;transform:translate(-50%,-50%);object-fit:contain}
+.fabric-home-agent-icon>.home-agent-static{display:none;width:100%;height:100%}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-total>span,.fabric-home-inspection-distribution ul){color:var(--home-muted)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-distribution li b,.fabric-home-period){color:var(--home-text)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .analyzing,.fabric-home-inspection-distribution li i.analyzing){background-color:var(--adn-home-running)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .completed,.fabric-home-inspection-distribution li i.completed){background-color:var(--adn-home-completed)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .verification,.fabric-home-inspection-distribution li i.verification){background-color:var(--adn-home-review)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .queued,.fabric-home-inspection-distribution li i.queued){background-color:var(--home-muted)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .paused,.fabric-home-inspection-distribution li i.paused){background-color:var(--adn-home-review)}
+html:not(.dark) .figma-network-page .effectiveness-metrics{
+  --chart-label:var(--color-text-secondary);
+  --chart-empty:var(--color-text-secondary);
+  --chart-track:var(--color-border-separator);
+  --chart-badge:var(--color-bg-1);
+  --chart-grid:var(--color-border);
+}
+html:not(.dark) .business-task-detail{background:var(--color-bg-2);color:var(--color-text-primary);box-shadow:var(--shadow-popover)}
+html:not(.dark) :is(.business-task-detail>p,.business-task-detail dt,.business-request-status){color:var(--color-text-secondary)}
+html:not(.dark) .business-task-phase{background:var(--color-info-primary-subtler);color:var(--color-info-primary)}
+html:not(.dark) .business-welcome-wordmark{color:var(--color-text-primary)}
+html:not(.dark) .business-submit-error{color:var(--color-error)}
+html:not(.dark) .stage-root #lui.lui-welcome{background:var(--color-bg-2);color:var(--color-text-primary)}
+html:not(.dark) .stage-root #lui :is(.ai-welcome-screen,.ai-welcome-description,.ai-welcome-scenario-title){color:var(--color-text-primary)}
+html:not(.dark) .stage-root #lui :is(.ai-welcome-scenarios-heading,.ai-welcome-scenario-description,.composer-hint,.composer-count){color:var(--color-text-secondary)}
+html:not(.dark) .stage-root #lui .ai-welcome-description{white-space:normal}
+html:not(.dark) .stage-root #lui .ai-welcome-scenario{background:var(--color-bg-1);color:var(--color-text-primary);border:1px solid var(--color-border-separator);padding:calc(var(--spacing-3-5) - 1px) calc(var(--spacing-4) - 1px)}
+html:not(.dark) .stage-root #lui .ai-welcome-scenario:hover{background:var(--color-hover)}
+html:not(.dark) .stage-root #lui :is(.welcome-selected-feature,.welcome-template-list>button,.composer-attachments>span){background:var(--color-bg-1);color:var(--color-text-primary)}
+html:not(.dark) .stage-root #lui :is(.welcome-template-panel,.composer-prompts){background:var(--color-bg-2);color:var(--color-text-primary);border-color:var(--color-border-separator);box-shadow:var(--shadow-popover)}
+html:not(.dark) .stage-root #lui :is(.composer-prompts>button,.welcome-template-tabs>button){color:var(--color-text-secondary)}
+html:not(.dark) .stage-root #lui :is(.welcome-template-trigger,.welcome-template-tabs>button[aria-selected=true]){color:var(--color-link)}
+html:not(.dark) .stage-root #lui .welcome-template-list>button[aria-selected=true]{background:var(--color-select)}
+html:not(.dark) .stage-root #lui .welcome-composer .composer{background:var(--color-bg-1);box-shadow:inset 0 0 0 1px var(--color-border-separator)}
+html:not(.dark) .stage-root #lui .welcome-composer .composer textarea{color:var(--color-text-primary)}
+html:not(.dark) .stage-root #lui :is(.lui-header-icon .lui-glyph,.ai-welcome-scenarios-heading img,.welcome-template-panel>header img,.welcome-selected-feature>button img){filter:brightness(0);opacity:.65}
+@media(prefers-reduced-motion:reduce){
+  .fabric-home-agent-icon>.home-agent-motion{display:none}
+  .fabric-home-agent-icon>.home-agent-static{display:block}
+}
+@container home-sidebar (max-width:500px){
+  .pc-layout .figma-network-page .fabric-home-intro{--home-summary-art-width:4.5rem;column-gap:var(--spacing-3);row-gap:var(--spacing-2)}
+  .fabric-home-sidebar .fabric-home-tabs button{font-size:12px;gap:4px}
+}
+@media(max-height:850px){
+   .pc-layout .figma-network-page .fabric-home-content{bottom:6rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--color-border) transparent}
+   .pc-layout .figma-network-page .fabric-home-attention{flex:none;height:15rem;min-height:15rem}
+}
+
+/* Project task-card status roles; retain the shared white and dark shells. */
+html:not(.dark) .figma-network-page .fabric-home-sidebar{--home-status-resolved:var(--adn-home-completed);--home-status-processing:var(--adn-home-running);--home-status-automatic:var(--adn-home-running);--home-status-manual:var(--adn-home-bar-manual);--home-status-failed:var(--adn-home-error)}
+
+/* Component roles bind to the ICT theme layer through adn-tokens.json. */
+.fabric-home-sidebar{--home-surface:var(--adn-home-surface);--home-text:var(--adn-home-text);--home-muted:var(--adn-home-muted)}
+html:not(.dark) .figma-network-page .fabric-home-sidebar{--home-border:var(--adn-home-border);--adn-home-stroke:var(--adn-home-card-stroke-light);color:var(--adn-home-text)}
+.fabric-home-sidebar :is(.fabric-home-stat,.fabric-home-event){padding:var(--adn-home-card-padding);border-radius:var(--adn-home-card-radius)}
+.fabric-home-sidebar .fabric-home-event{padding:calc(var(--adn-home-card-padding) - var(--adn-home-stroke))}
+.fabric-home-sidebar :is(.fabric-home-stats,.fabric-home-events){gap:var(--adn-home-card-gap)}
+.fabric-home-sidebar :is(.fabric-home-stat h3,.fabric-home-event-head>b){font-size:var(--adn-home-font-title);line-height:var(--adn-home-line-body)}
+.fabric-home-sidebar .fabric-home-event-body{font-size:var(--adn-home-font-body);line-height:var(--adn-home-line-body)}
+.fabric-home-sidebar :is(.fabric-home-inspection-total>strong,.fabric-home-stat-detail>strong){font-size:var(--adn-home-font-number)}
+.fabric-home-sidebar :is(.fabric-home-inspection-total>span,.fabric-home-inspection-distribution ul){font-size:var(--adn-home-font-label)}
+.fabric-home-sidebar .fabric-home-stat-detail>p{font-size:var(--adn-home-font-caption);line-height:var(--adn-home-line-caption)}
+html:not(.dark) .figma-network-page :is(.fabric-home-stat,.fabric-home-event,.fabric-home-metric-capsule){border-width:var(--adn-home-stroke)}
+.fabric-home-native-icon{--home-icon-source:none;display:inline-block;flex:none;width:var(--adn-home-icon-size);height:var(--adn-home-icon-size);background:var(--adn-home-icon);mask:var(--home-icon-source) center / contain no-repeat;-webkit-mask:var(--home-icon-source) center / contain no-repeat}
+.fabric-home-native-icon.manual{background:var(--adn-home-icon-review)}
+.fabric-home-native-icon.paused{background:var(--adn-home-icon-muted)}
+html:not(.dark) .figma-network-page .fabric-home-event.is-map-focused:hover{border-color:var(--adn-home-hover)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .queued,.fabric-home-inspection-distribution li i.queued){background-color:var(--adn-home-queued)}
+html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .paused,.fabric-home-inspection-distribution li i.paused){background-color:var(--adn-home-paused)}

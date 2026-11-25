@@ -1,0 +1,32 @@
+.ck-root{--ck-welcome-offset:clamp(var(--spacing-4),calc(50vh - 24.25rem),9.5rem);--ck-welcome-brand-size:3.75rem;--ck-welcome-content-width:26.25rem;--ck-welcome-card-height:4.5rem;--ck-welcome-card-hover:linear-gradient(var(--color-hover),var(--color-hover)),var(--color-bg-5)}
+.ck-ai-welcome-screen{width:min(calc(100% - 2rem),var(--ck-welcome-content-width));margin:var(--ck-welcome-offset) auto var(--spacing-2);color:var(--ck-text)}
+.ck-ai-welcome-brand{display:flex;align-items:center;justify-content:center;gap:var(--spacing-4);height:var(--ck-welcome-brand-size)}
+.ck-ai-welcome-brand>img{display:block;width:var(--ck-welcome-brand-size);height:var(--ck-welcome-brand-size)}
+.ck-ai-welcome-brand>.ck-ai-welcome-custom-logo{width:auto;max-width:100%;object-fit:contain}
+.ck-ai-welcome-brand>strong{font-size:2rem;line-height:3rem;font-weight:var(--font-weight-bold)}
+.ck-root .ck-ai-welcome-description{margin:var(--spacing-4) 0 var(--spacing-8);text-align:center;font-size:var(--font-size-lg);line-height:var(--ck-line-height-24);font-weight:var(--font-weight-normal);overflow-wrap:anywhere}
+.ck-ai-welcome-scenarios-heading{display:flex;align-items:center;justify-content:space-between;height:1.5rem;margin-bottom:var(--spacing-4);font-size:var(--font-size-md);line-height:var(--ck-line-height-22)}
+.ck-ai-welcome-scenarios-heading button{display:flex;align-items:center;gap:var(--spacing-1);color:var(--ck-text)}.ck-ai-welcome-scenarios-heading button:hover{color:var(--ck-text-hover)}
+.ck-ai-welcome-refresh{display:block;width:0.875rem;height:0.875rem;background:currentColor;mask:url('./assets/event-framework/welcome/refresh.svg') center/contain no-repeat}
+.ck-ai-welcome-scenarios{display:flex;flex-direction:column;gap:var(--spacing-3)}
+.ck-root .ck-ai-welcome-scenario{display:flex;flex-direction:column;justify-content:center;gap:var(--spacing-1-5);width:100%;min-height:var(--ck-welcome-card-height);padding:var(--spacing-3) var(--spacing-4);border-radius:var(--ck-radius-16);background:var(--color-bg-5);color:var(--ck-text);text-align:left}
+.ck-ai-welcome-scenario-title{display:flex;align-items:flex-start;gap:var(--spacing-2);font-size:var(--font-size-md);line-height:var(--ck-line-height-22);font-weight:var(--font-weight-normal);overflow-wrap:anywhere}.ck-ai-welcome-scenario-title img{width:1rem;height:1rem;flex:none;margin-top:calc((var(--ck-line-height-22) - 1rem) / 2)}
+.ck-ai-welcome-scenario-description{padding-left:var(--spacing-6);color:var(--ck-secondary);font-size:var(--font-size-base);line-height:var(--ck-line-height-20);overflow-wrap:anywhere}.ck-root .ck-ai-welcome-scenario:is(:hover,:focus-visible){background:var(--ck-welcome-card-hover)}
+.ck-root .ck-welcome-header{position:relative;border-bottom:0;justify-content:flex-end;padding:var(--spacing-5) var(--spacing-4) 0;height:56px;min-height:56px;gap:var(--spacing-5)}
+.ck-welcome-header:before{content:'';position:absolute;top:var(--spacing-2);left:50%;transform:translateX(-50%);width:2rem;height:0.25rem;border-radius:0.25rem;background:var(--ck-scroll-color)}
+.ck-welcome-tool{display:block;width:1.25rem;height:1.25rem;background:currentColor;mask:var(--ck-tool-src) center/contain no-repeat}.ck-welcome-tool-button{color:var(--ck-icon-primary)}.ck-welcome-tool-button:hover{color:var(--ck-icon-hover)}.ck-welcome-tools-more{margin-left:0!important}
+.ck-event.is-lui-focus{grid-template-columns:var(--ck-lui-width) 0}.ck-event.is-lui-focus>.ck-canvas{visibility:hidden;overflow:hidden}
+
+
+/* Original light assets and theme-specific guide surfaces. */
+.ck-ai-welcome-brand>.ck-ai-welcome-asset-light,.ck-ai-welcome-scenario-title>.ck-ai-welcome-asset-light{display:none}
+html:not(.dark) .ck-ai-welcome-brand>.ck-ai-welcome-asset-dark,html:not(.dark) .ck-ai-welcome-scenario-title>.ck-ai-welcome-asset-dark{display:none}
+html:not(.dark) .ck-ai-welcome-brand>.ck-ai-welcome-asset-light,html:not(.dark) .ck-ai-welcome-scenario-title>.ck-ai-welcome-asset-light{display:block}
+html:not(.dark) .ck-root .ck-ai-welcome-brand>strong{line-height:2.75rem}
+html:not(.dark) .ck-ai-welcome-scenarios-heading{height:1.375rem}
+html:not(.dark) .ck-ai-welcome-refresh{mask-image:url('./assets/event-framework/welcome/refresh-light.svg')}
+html:not(.dark) .ck-welcome-header:before{background:var(--color-border-separator)}
+
+html:not(.dark) .ck-welcome-tool[data-tool="new-conversation"]{mask-image:url('./assets/event-framework/welcome/new-conversation-light.svg')}
+html:not(.dark) .ck-welcome-tool[data-tool="expand-lui"]{mask-image:url('./assets/event-framework/welcome/expand-lui-light.svg')}
+html:not(.dark) .ck-welcome-tool[data-tool="close-lui"]{mask-image:url('./assets/event-framework/welcome/close-lui-light.svg')}

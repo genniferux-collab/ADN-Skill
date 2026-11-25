@@ -1,0 +1,45 @@
+{
+  "fileKey": "EK7Fip1D5gCfj8ZkWp3wzQ",
+  "sourceUrl": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086",
+  "entries": [
+    {
+      "node": "3:83574",
+      "file": "reference-fault-trend.svg",
+      "sha256": "b89771c23703cf688794865ffc7691dd5258bbde09b86ac0ad43a7991be40523"
+    },
+    {
+      "node": "3:83636",
+      "file": "reference-handling-donut.svg",
+      "sha256": "72a27088f0c6f31410840d98fcc37237dc2638a59c48bf6f4082c2df339d309b"
+    },
+    {
+      "node": "3:83676",
+      "file": "reference-fault-types.svg",
+      "sha256": "612b99abe9128ee6b4069428a0164c8a662b151cc699d9d4e158a7fb1b2cdf22"
+    },
+    {
+      "node": "3:87554",
+      "file": "reference-fault-states.svg",
+      "sha256": "10ec808b8fbd497e81156bd929f779bae4d407970c4f5e0bf2ddfb27738e92a7"
+    },
+    {
+      "node": "3:83574",
+      "file": "reference-fault-trend-compact.svg",
+      "derivedFrom": "reference-fault-trend.svg",
+      "crop": [
+        0,
+        0,
+        184,
+        60
+      ],
+      "sha256": "d274fd85b8477bd89f0a6c08a9eb5376c0a5a7d0d14988834ad57bba7d4024da"
+    }
+  ],
+  "notes": {
+    "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086",
+    "leftPanelUrl": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A87009",
+    "kind": "design-demo-snapshot",
+    "eventDetails": "页签4/4/2使用完整首页原稿快照；仅提供原稿展示的四条待人工处置事件，其他页签缺少明细时显示暂无数据，不补造事件。新提交的本地请求只登记为待执行，在任务列表查看，不计为待人工处置事件。",
+    "knownDiscrepancy": "设计稿故障分类6/18/81/175合计280，与故障总数284不一致，保留原值，不推导补项。摘要和成效是设计快照，不从四条事件明细重算。"
+  }
+}

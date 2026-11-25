@@ -1,0 +1,646 @@
+{
+  "version": 1,
+  "id": "compute-ops",
+  "brand": {
+    "name": "云算智维",
+    "account": "体验演示"
+  },
+  "agent": {
+    "title": "算力运维智能体",
+    "name": "OpsPilot",
+    "greeting": "OpsPilot正在进行资源守护",
+    "welcomeName": "Aico",
+    "welcomeDescription": "我是Aico，可以帮你解决以下问题",
+    "sceneLabel": "智慧运维场景",
+    "summaryPrefix": "当前范围累计生成",
+    "welcomeLogo": "./assets/uploads/pixso-ai-welcome/brand.svg"
+  },
+  "labels": {
+    "object": "资源池",
+    "objectView": "资源池视图",
+    "allObjects": "全部资源池",
+    "resource": "算力资源",
+    "objectDevices": "资源概览",
+    "alarm": "当前告警",
+    "taskNoun": "任务",
+    "report": "运维报告"
+  },
+  "capabilities": [
+    {
+      "id": "capacity-audit",
+      "label": "资源风险巡检",
+      "glyph": "inspection"
+    },
+    {
+      "id": "change-plan",
+      "label": "变更方案编排",
+      "glyph": "generation"
+    },
+    {
+      "id": "incident-response",
+      "label": "故障关联处置",
+      "glyph": "fault"
+    }
+  ],
+  "periods": [
+    {
+      "label": "最近三小时",
+      "hours": 3
+    },
+    {
+      "label": "最近一天",
+      "hours": 24
+    },
+    {
+      "label": "最近半个月",
+      "hours": 360
+    },
+    {
+      "label": "最近三天",
+      "hours": 72
+    },
+    {
+      "label": "最近一周",
+      "hours": 168
+    },
+    {
+      "label": "最近一个月",
+      "hours": 720
+    },
+    {
+      "label": "最近半年",
+      "hours": 4320
+    }
+  ],
+  "defaultPeriod": "最近一周",
+  "statusLabels": {
+    "awaiting-review": "待人工核验",
+    "analyzing": "分析中",
+    "running": "执行中",
+    "paused": "已暂停",
+    "completed": "已完成",
+    "cancelled": "已取消",
+    "queued": "待执行"
+  },
+  "stateGroups": {
+    "review": [
+      "awaiting-review"
+    ],
+    "processing": [
+      "running",
+      "analyzing",
+      "paused",
+      "queued"
+    ],
+    "completed": [
+      "completed"
+    ]
+  },
+  "map": {
+    "width": 1354.487061,
+    "height": 1000.278442,
+    "background": "./assets/uploads/pixso-home-map/map-geography.svg",
+    "useSourceArtwork": false,
+    "edges": [
+      {
+        "from": "north-cloud",
+        "to": "east-cloud"
+      },
+      {
+        "from": "east-cloud",
+        "to": "south-cloud"
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "north-cloud",
+      "name": "华北资源池",
+      "x": 946.19165,
+      "y": 426.261047,
+      "alarms": 6,
+      "resources": [
+        {
+          "id": "hosts",
+          "label": "物理主机",
+          "count": 128
+        },
+        {
+          "id": "vms",
+          "label": "虚拟机",
+          "count": 512
+        },
+        {
+          "id": "clusters",
+          "label": "业务集群",
+          "count": 24
+        },
+        {
+          "id": "gpus",
+          "label": "GPU服务器",
+          "count": 64
+        }
+      ],
+      "resourceTotal": null
+    },
+    {
+      "id": "east-cloud",
+      "name": "华东资源池",
+      "x": 1012.19067,
+      "y": 672.260315,
+      "alarms": 2,
+      "resources": [
+        {
+          "id": "hosts",
+          "label": "物理主机",
+          "count": 256
+        },
+        {
+          "id": "vms",
+          "label": "虚拟机",
+          "count": 1024
+        },
+        {
+          "id": "clusters",
+          "label": "业务集群",
+          "count": 48
+        },
+        {
+          "id": "gpus",
+          "label": "GPU服务器",
+          "count": 128
+        }
+      ],
+      "resourceTotal": null
+    },
+    {
+      "id": "south-cloud",
+      "name": "华南资源池",
+      "x": 1103.75854,
+      "y": 688.433411,
+      "alarms": 0,
+      "resources": [
+        {
+          "id": "hosts",
+          "label": "物理主机",
+          "count": 384
+        },
+        {
+          "id": "vms",
+          "label": "虚拟机",
+          "count": 1536
+        },
+        {
+          "id": "clusters",
+          "label": "业务集群",
+          "count": 72
+        },
+        {
+          "id": "gpus",
+          "label": "GPU服务器",
+          "count": 192
+        }
+      ],
+      "resourceTotal": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ops-task-1",
+      "category": "capacity-audit",
+      "objectId": "north-cloud",
+      "title": "GPU资源池容量风险待复核",
+      "eventTitle": "GPU资源池容量风险待复核",
+      "type": "capacity",
+      "typeLabel": "资源风险巡检",
+      "scope": "华北资源池 · 业务集群 1",
+      "status": "awaiting-review",
+      "progress": 100,
+      "phase": "等待人工复核",
+      "prompt": "巡检资源池容量和运行风险，列出需要人工复核的异常。",
+      "detail": "已整理异常线索与建议，请复核影响范围并确认后续处置。",
+      "updatedAt": 1793577600000,
+      "result": {
+        "检查资源": 24,
+        "待复核项": 2
+      }
+    },
+    {
+      "id": "ops-task-2",
+      "category": "change-plan",
+      "objectId": "east-cloud",
+      "title": "核心业务迁移方案待审批",
+      "eventTitle": "核心业务迁移方案待审批",
+      "type": "change",
+      "typeLabel": "变更方案编排",
+      "scope": "华东资源池 · 业务集群 2",
+      "status": "awaiting-review",
+      "progress": 100,
+      "phase": "等待人工复核",
+      "prompt": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。",
+      "detail": "已整理异常线索与建议，请复核影响范围并确认后续处置。",
+      "updatedAt": 1793574000000,
+      "result": {
+        "检查资源": 24,
+        "待复核项": 2
+      }
+    },
+    {
+      "id": "ops-task-3",
+      "category": "incident-response",
+      "objectId": "south-cloud",
+      "title": "业务访问时延升高影响分析",
+      "eventTitle": "业务访问时延升高影响分析",
+      "type": "incident",
+      "typeLabel": "故障关联处置",
+      "scope": "华南资源池 · 业务集群 3",
+      "status": "running",
+      "progress": 39,
+      "phase": "正在分析运维数据",
+      "prompt": "关联异常告警和业务影响，整理根因线索与建议处置步骤。",
+      "detail": "正在关联资源状态、异常告警与业务影响，整理证据和建议步骤。",
+      "updatedAt": 1793570400000,
+      "result": null
+    },
+    {
+      "id": "ops-task-4",
+      "category": "capacity-audit",
+      "objectId": "north-cloud",
+      "title": "高负载集群容量巡检",
+      "eventTitle": "高负载集群容量巡检",
+      "type": "capacity",
+      "typeLabel": "资源风险巡检",
+      "scope": "华北资源池 · 业务集群 4",
+      "status": "running",
+      "progress": 46,
+      "phase": "正在分析运维数据",
+      "prompt": "巡检资源池容量和运行风险，列出需要人工复核的异常。",
+      "detail": "正在关联资源状态、异常告警与业务影响，整理证据和建议步骤。",
+      "updatedAt": 1793566800000,
+      "result": null
+    },
+    {
+      "id": "ops-task-5",
+      "category": "change-plan",
+      "objectId": "east-cloud",
+      "title": "灰度变更执行窗口编排",
+      "eventTitle": "灰度变更执行窗口编排",
+      "type": "change",
+      "typeLabel": "变更方案编排",
+      "scope": "华东资源池 · 业务集群 5",
+      "status": "running",
+      "progress": 53,
+      "phase": "正在分析运维数据",
+      "prompt": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。",
+      "detail": "正在关联资源状态、异常告警与业务影响，整理证据和建议步骤。",
+      "updatedAt": 1793563200000,
+      "result": null
+    },
+    {
+      "id": "ops-task-6",
+      "category": "incident-response",
+      "objectId": "south-cloud",
+      "title": "异常告警关联与根因定位",
+      "eventTitle": "异常告警关联与根因定位",
+      "type": "incident",
+      "typeLabel": "故障关联处置",
+      "scope": "华南资源池 · 业务集群 6",
+      "status": "running",
+      "progress": 60,
+      "phase": "正在分析运维数据",
+      "prompt": "关联异常告警和业务影响，整理根因线索与建议处置步骤。",
+      "detail": "正在关联资源状态、异常告警与业务影响，整理证据和建议步骤。",
+      "updatedAt": 1793559600000,
+      "result": null
+    },
+    {
+      "id": "ops-task-7",
+      "category": "capacity-audit",
+      "objectId": "north-cloud",
+      "title": "资源风险巡检任务 7",
+      "eventTitle": "资源风险巡检任务 7",
+      "type": "capacity",
+      "typeLabel": "资源风险巡检",
+      "scope": "华北资源池 · 业务集群 7",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "巡检资源池容量和运行风险，列出需要人工复核的异常。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793556000000,
+      "result": {
+        "验证通过": 24
+      }
+    },
+    {
+      "id": "ops-task-8",
+      "category": "change-plan",
+      "objectId": "east-cloud",
+      "title": "变更方案编排任务 8",
+      "eventTitle": "变更方案编排任务 8",
+      "type": "change",
+      "typeLabel": "变更方案编排",
+      "scope": "华东资源池 · 业务集群 8",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793552400000,
+      "result": {
+        "验证通过": 24
+      }
+    },
+    {
+      "id": "ops-task-9",
+      "category": "incident-response",
+      "objectId": "south-cloud",
+      "title": "故障关联处置任务 9",
+      "eventTitle": "故障关联处置任务 9",
+      "type": "incident",
+      "typeLabel": "故障关联处置",
+      "scope": "华南资源池 · 业务集群 9",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "关联异常告警和业务影响，整理根因线索与建议处置步骤。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793548800000,
+      "result": {
+        "验证通过": 24
+      }
+    },
+    {
+      "id": "ops-task-10",
+      "category": "capacity-audit",
+      "objectId": "north-cloud",
+      "title": "资源风险巡检任务 10",
+      "eventTitle": "资源风险巡检任务 10",
+      "type": "capacity",
+      "typeLabel": "资源风险巡检",
+      "scope": "华北资源池 · 业务集群 10",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "巡检资源池容量和运行风险，列出需要人工复核的异常。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793545200000,
+      "result": {
+        "验证通过": 24
+      }
+    },
+    {
+      "id": "ops-task-11",
+      "category": "change-plan",
+      "objectId": "east-cloud",
+      "title": "变更方案编排任务 11",
+      "eventTitle": "变更方案编排任务 11",
+      "type": "change",
+      "typeLabel": "变更方案编排",
+      "scope": "华东资源池 · 业务集群 11",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793541600000,
+      "result": {
+        "验证通过": 24
+      }
+    },
+    {
+      "id": "ops-task-12",
+      "category": "incident-response",
+      "objectId": "south-cloud",
+      "title": "故障关联处置任务 12",
+      "eventTitle": "故障关联处置任务 12",
+      "type": "incident",
+      "typeLabel": "故障关联处置",
+      "scope": "华南资源池 · 业务集群 12",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "关联异常告警和业务影响，整理根因线索与建议处置步骤。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793538000000,
+      "result": {
+        "验证通过": 24
+      }
+    },
+    {
+      "id": "ops-task-13",
+      "category": "capacity-audit",
+      "objectId": "north-cloud",
+      "title": "资源风险巡检任务 13",
+      "eventTitle": "资源风险巡检任务 13",
+      "type": "capacity",
+      "typeLabel": "资源风险巡检",
+      "scope": "华北资源池 · 业务集群 13",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "巡检资源池容量和运行风险，列出需要人工复核的异常。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793534400000,
+      "result": {
+        "验证通过": 24
+      }
+    },
+    {
+      "id": "ops-task-14",
+      "category": "change-plan",
+      "objectId": "east-cloud",
+      "title": "变更方案编排任务 14",
+      "eventTitle": "变更方案编排任务 14",
+      "type": "change",
+      "typeLabel": "变更方案编排",
+      "scope": "华东资源池 · 业务集群 14",
+      "status": "completed",
+      "progress": 100,
+      "phase": "任务已完成",
+      "prompt": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。",
+      "detail": "检查和验证已完成，结果摘要已归档。",
+      "updatedAt": 1793530800000,
+      "result": {
+        "验证通过": 24
+      }
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "任务完成率",
+      "unit": "%",
+      "source": {
+        "kind": "completionRate"
+      },
+      "help": "当前范围内已完成任务占比"
+    },
+    {
+      "label": "当前任务总量",
+      "source": {
+        "kind": "distributionTotal"
+      },
+      "help": "当前时间范围内环形图各分项的合计",
+      "visual": "distribution",
+      "chart": {
+        "label": "当前时间范围内的任务状态分布",
+        "segments": [
+          {
+            "label": "待复核",
+            "groups": [
+              "review"
+            ]
+          },
+          {
+            "label": "其余任务",
+            "groups": [
+              "processing",
+              "completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "处置中任务",
+      "source": {
+        "kind": "taskCount",
+        "group": "processing",
+        "executionState": "running"
+      },
+      "help": "当前范围内实际处置中的任务数量。待执行和已暂停可在关注列表与任务抽屉中查看。小图展示独立历史快照，变化标签比较绿色序列的最近两次快照。",
+      "visual": "trend",
+      "chart": {
+        "label": "处置中任务近七次独立业务快照，绿色为本组、蓝色为对比组（演示）",
+        "series": [
+          6,
+          5,
+          4,
+          5,
+          3,
+          3,
+          4
+        ],
+        "comparisonSeries": [
+          5,
+          6,
+          4,
+          4,
+          5,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "label": "待人工确认任务",
+      "source": {
+        "kind": "taskCount",
+        "group": "review"
+      },
+      "help": "需要人工确认的任务数量"
+    }
+  ],
+  "commands": [
+    {
+      "id": "audit-resources",
+      "kind": "check",
+      "label": "资源巡检",
+      "capabilityId": "capacity-audit",
+      "prompt": "巡检资源池容量和运行风险，列出需要人工复核的异常。"
+    },
+    {
+      "id": "plan-change",
+      "kind": "change",
+      "label": "变更编排",
+      "capabilityId": "change-plan",
+      "prompt": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。"
+    },
+    {
+      "id": "handle-incident",
+      "kind": "document",
+      "label": "故障处置",
+      "capabilityId": "incident-response",
+      "prompt": "关联异常告警和业务影响，整理根因线索与建议处置步骤。"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scene-0",
+      "icon": "scenario-query",
+      "title": "汇总资源池运行风险",
+      "description": "查看容量、告警和待复核事项",
+      "prompt": "汇总当前各资源池的运行风险与待接管任务",
+      "commandId": "audit-resources"
+    },
+    {
+      "id": "scene-1",
+      "icon": "scenario-mining",
+      "title": "分析业务访问时延升高",
+      "description": "关联业务路径、异常告警和影响范围",
+      "prompt": "分析华东资源池业务访问时延升高的可能原因",
+      "commandId": "handle-incident"
+    },
+    {
+      "id": "scene-2",
+      "icon": "scenario-rule",
+      "title": "编排资源扩容变更",
+      "description": "审阅影响、执行窗口和回退条件",
+      "prompt": "为华北资源池生成资源扩容变更方案",
+      "commandId": "plan-change"
+    },
+    {
+      "id": "scene-3",
+      "icon": "scenario-check",
+      "title": "定位异常资源与处置任务",
+      "description": "从资源池关联任务进入详细证据",
+      "prompt": "定位华南资源池的异常资源和相关处置任务",
+      "commandId": "audit-resources"
+    }
+  ],
+  "templates": [
+    {
+      "id": "template-0",
+      "icon": "template-rule",
+      "label": "巡检资源池容量和运行风险，列出需要人工复核的异常。",
+      "category": "资源巡检",
+      "prompt": "巡检资源池容量和运行风险，列出需要人工复核的异常。"
+    },
+    {
+      "id": "template-1",
+      "icon": "template-change",
+      "label": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。",
+      "category": "变更编排",
+      "prompt": "针对目标资源池生成变更方案，列出影响范围、验证步骤和回退条件。"
+    },
+    {
+      "id": "template-2",
+      "icon": "template-device",
+      "label": "关联异常告警和业务影响，整理根因线索与建议处置步骤。",
+      "category": "故障处置",
+      "prompt": "关联异常告警和业务影响，整理根因线索与建议处置步骤。"
+    }
+  ],
+  "runtime": {
+    "demo": true,
+    "animateNumbers": true,
+    "autoAdvance": false,
+    "now": "2026-11-02T08:00:00+08:00",
+    "timezone": "Asia/Shanghai"
+  },
+  "appearance": {
+    "preserveSource": true,
+    "beam": true
+  },
+  "groupLabels": {
+    "review": "待复核",
+    "processing": "处理中",
+    "completed": "已完成"
+  },
+  "homeCardIds": [
+    "capacity-audit"
+  ],
+  "experience": {
+    "detailPreview": "demo"
+  }
+}

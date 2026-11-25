@@ -1,0 +1,44 @@
+{
+  "sourceUrl": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A94140",
+  "artboard": "组件样式汇总-浅色",
+  "method": "Pixso design_to_code and native SVG export; browser canvas inspected",
+  "tokens": {
+    "primary": "#191919",
+    "secondary": "#777777",
+    "surface": "#FFFFFF",
+    "border": "rgba(25,25,25,0.1)",
+    "hover": "#191919",
+    "selected": "#0067D1",
+    "success": "#09AA71",
+    "processing": "#2070F3",
+    "alert": "#F4840C",
+    "error": "#E02128"
+  },
+  "assets": [
+    {
+      "file": "fault.svg",
+      "nodeId": "3:94465",
+      "sha256": "3a9a8546acb51c6c945aee1755441799c139ae859ebca36f155e845b6ac73f85"
+    },
+    {
+      "file": "event-review.svg",
+      "nodeId": "3:97275",
+      "sha256": "c8482433fd7146880ec4004b360f0a30917fdde1992a2cb80d2965b81c1756de"
+    },
+    {
+      "file": "event-manual.svg",
+      "nodeId": "3:97225",
+      "sha256": "a6558d587a0c3a9c47441e9f84a9efb98101b5a050082e66a833877caec2beda"
+    },
+    {
+      "file": "event-completed.svg",
+      "nodeId": "3:97905",
+      "sha256": "5eb6320618912edb2c5c3e0571d1f1966e146503a71d58c2026c5939639dcc17"
+    },
+    {
+      "file": "event-processing.svg",
+      "nodeId": "3:97719",
+      "sha256": "8b5576bafa37fe4fc39695bcd2b260e457e0a82117edaaa9aeab2f7ce1ba520a"
+    }
+  ]
+}

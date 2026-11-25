@@ -1,0 +1,301 @@
+{
+  "file": {
+    "file": "file.svg",
+    "source": "lui-report-file.svg"
+  },
+  "processing": {
+    "file": "result_dark_180.webp",
+    "source": "用户提供深色进行中动效 result_dark_180.webp"
+  },
+  "chat": {
+    "file": "chat.svg",
+    "source": "shell-chat.svg"
+  },
+  "home": {
+    "file": "home.svg",
+    "source": "shell-home.svg"
+  },
+  "brand": {
+    "file": "brand.svg",
+    "source": "shell-brand.svg"
+  },
+  "search": {
+    "file": "search.svg",
+    "source": "shell-search.svg"
+  },
+  "step-done": {
+    "file": "step-done.svg",
+    "source": "lui-step-done.svg"
+  },
+  "thought": {
+    "file": "thought.svg",
+    "source": "lui-thought.svg"
+  },
+  "command-document": {
+    "file": "command-document.svg",
+    "source": "lui-command-document.svg"
+  },
+  "back": {
+    "file": "back.svg",
+    "source": "lui-back.svg"
+  },
+  "theme": {
+    "file": "theme.svg",
+    "source": "shell-sun.svg"
+  },
+  "locate": {
+    "file": "locate.svg",
+    "source": "lui-step-locate.svg"
+  },
+  "assistant": {
+    "file": "assistant.png",
+    "source": "shell-assistant.png"
+  },
+  "completed": {
+    "file": "completed.svg",
+    "source": "lui-completed.svg"
+  },
+  "more": {
+    "file": "more.svg",
+    "source": "lui-more.svg"
+  },
+  "resource": {
+    "file": "resource.svg",
+    "source": "shell-resource.svg"
+  },
+  "command-change": {
+    "file": "command-change.svg",
+    "source": "lui-command-change.svg"
+  },
+  "step-running": {
+    "file": "step-running.svg",
+    "source": "lui-step-running.svg"
+  },
+  "step-selected": {
+    "file": "step-selected.svg",
+    "source": "lui-step-selected.svg"
+  },
+  "command-check": {
+    "file": "command-check.svg",
+    "source": "lui-command-check.svg"
+  },
+  "user": {
+    "file": "user.svg",
+    "source": "shell-user.svg"
+  },
+  "open-tab": {
+    "file": "open-tab.svg",
+    "source": "artifact-open-tab.svg"
+  },
+  "help": {
+    "file": "help.svg",
+    "source": "shell-help.svg"
+  },
+  "menu": {
+    "file": "menu.svg",
+    "source": "shell-menu.svg"
+  },
+  "navigation": {
+    "file": "navigation.svg",
+    "source": "shell-navigation.svg"
+  },
+  "checks": {
+    "file": "checks.svg",
+    "source": "shell-checks.svg"
+  },
+  "attachment": {
+    "viewBox": "0 0 32 32",
+    "source": "lui-input-actions.svg",
+    "file": "attachment.svg"
+  },
+  "microphone": {
+    "viewBox": "36 0 32 32",
+    "source": "lui-input-actions.svg",
+    "file": "microphone.svg"
+  },
+  "send": {
+    "viewBox": "72 0 32 32",
+    "source": "lui-input-actions.svg",
+    "file": "send.svg"
+  },
+  "send-active": {
+    "viewBox": "72 0 32 32",
+    "source": "lui-input-active.svg",
+    "file": "send-active.svg"
+  },
+  "regenerate": {
+    "viewBox": "256 0 20 20",
+    "source": "lui-response-tools.svg",
+    "file": "regenerate.svg"
+  },
+  "copy": {
+    "viewBox": "296 0 20 20",
+    "source": "lui-response-tools.svg",
+    "file": "copy.svg"
+  },
+  "like": {
+    "viewBox": "336 0 20 20",
+    "source": "lui-response-tools.svg",
+    "file": "like.svg"
+  },
+  "dislike": {
+    "viewBox": "376 0 20 20",
+    "source": "lui-response-tools.svg",
+    "file": "dislike.svg"
+  },
+  "tools-more": {
+    "viewBox": "416 0 20 20",
+    "source": "lui-response-tools.svg",
+    "file": "tools-more.svg"
+  },
+  "info": {
+    "viewBox": "298 4 12 12",
+    "source": "lui-disclaimer.svg",
+    "file": "info.svg"
+  },
+  "artifact": {
+    "source": "original file geometry; common artifact #DFDFDF",
+    "file": "artifact.svg"
+  },
+  "remarks": {
+    "viewBox": "0 0 14 14",
+    "source": "Pixso 意图响应阶段-过程 · 3:93286 / 3:93356",
+    "file": "ic_public_remarks.svg"
+  },
+  "restore": {
+    "file": "restore.svg",
+    "source": "canvas-area original path"
+  },
+  "expand": {
+    "file": "expand.svg",
+    "source": "canvas-area original path"
+  },
+  "panorama": {
+    "file": "ic_ict_deployment.svg",
+    "source": "User-confirmed fixed panorama icon: ic_ict_deployment.svg (2026-10-29)"
+  },
+  "close": {
+    "file": "close.svg",
+    "source": "original Lucide registry: x"
+  },
+  "tab-file": {
+    "file": "tab-file.svg",
+    "source": "original Lucide registry: file-text"
+  },
+  "chevron-down": {
+    "file": "chevron-down.svg",
+    "source": "user-provided 箭头.svg"
+  },
+  "processing-static": {
+    "file": "processing.svg",
+    "source": "reduced-motion/paused fallback"
+  },
+  "final-report": {
+    "file": "final-report.svg",
+    "source": "用户确认的固定结论卡片原稿图标"
+  },
+  "final-alarm-pending": {
+    "file": "final-alarm-pending.svg",
+    "source": "用户确认的固定结论卡片原稿图标"
+  },
+  "final-alarm-processing": {
+    "file": "final-alarm-processing.svg",
+    "source": "用户确认的固定结论卡片原稿图标"
+  },
+  "final-alarm-closed": {
+    "file": "final-alarm-closed.svg",
+    "source": "用户确认的固定结论卡片原稿图标"
+  },
+  "brand-mark": {
+    "file": "brand-mark.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-menu": {
+    "file": "top-menu.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-search": {
+    "file": "top-search.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-help": {
+    "file": "top-help.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-theme": {
+    "file": "top-theme.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-user": {
+    "file": "top-user.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-menu-light": {
+    "file": "top-menu-light.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-search-light": {
+    "file": "top-search-light.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-help-light": {
+    "file": "top-help-light.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-theme-light": {
+    "file": "top-theme-light.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-user-light": {
+    "file": "top-user-light.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-help-source": {
+    "file": "top-help-source.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "top-theme-source": {
+    "file": "top-theme-source.svg",
+    "source": "用户最新顶部导航原稿导出；单色资源按语义Token着色"
+  },
+  "nav-home-light": {
+    "file": "nav-home-light.svg",
+    "source": "用户设计原始SVG：侧栏深浅主题"
+  },
+  "nav-new-chat-light": {
+    "file": "nav-new-chat-light.svg",
+    "source": "用户设计原始SVG：侧栏深浅主题"
+  },
+  "nav-history-light": {
+    "file": "nav-history-light.svg",
+    "source": "用户设计原始SVG：侧栏深浅主题"
+  },
+  "nav-policy-light": {
+    "file": "nav-policy-light.svg",
+    "source": "用户设计原始SVG：侧栏深浅主题"
+  },
+  "nav-collapse-light": {
+    "file": "nav-collapse-light.svg",
+    "source": "用户设计原始SVG：侧栏深浅主题"
+  },
+  "nav-collapse": {
+    "file": "nav-collapse.svg",
+    "source": "用户设计原始SVG：侧栏深浅主题"
+  },
+  "step-running-light": {
+    "file": "step-running-light.svg",
+    "source": "用户确认的浅色步骤状态原始SVG"
+  },
+  "step-running-selected-light": {
+    "file": "step-running-selected-light.svg",
+    "source": "用户确认的浅色步骤状态原始SVG"
+  },
+  "step-done-light": {
+    "file": "step-done-light.svg",
+    "source": "用户确认的浅色步骤状态原始SVG"
+  },
+  "step-selected-light": {
+    "file": "step-selected-light.svg",
+    "source": "用户确认的浅色步骤状态原始SVG"
+  }
+}

@@ -1,0 +1,15 @@
+.suite-agent-welcome .suite-welcome-content>.ck-lui{height:100%}
+.stage-root.pc-layout #lui.is-welcome-focused{width:calc(100% - 3rem)}
+.suite-welcome-content .ck-scroll-content:has(>.suite-welcome-receipt){display:flex;flex-direction:column;justify-content:center;padding-block:var(--spacing-8)}
+.suite-welcome-content .ck-composer-wrap{flex:none}
+.suite-welcome-content .suite-task-link{margin-right:var(--spacing-5);color:var(--ck-link);padding-block:var(--spacing-2)}
+.suite-welcome-receipt{margin-inline:var(--spacing-2)}
+.suite-welcome-receipt h2{font-size:var(--font-size-lg);margin:0 0 var(--spacing-3)}
+.suite-submit-error{color:var(--color-error);padding:0 var(--spacing-4);font-size:var(--font-size-base)}
+.suite-command-workspace .suite-waiting-artifacts{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:16rem;text-align:center;gap:var(--spacing-3);color:var(--ck-secondary)}
+.suite-waiting-artifacts>h2,.suite-waiting-artifacts>p{margin:0}
+.suite-command-workspace .ck-composer-wrap{flex:none}
+.suite-command-workspace .ck-panel-title-text{transform:none}
+.suite-saved-drafts{margin-top:var(--spacing-4);padding-top:var(--spacing-3);border-top:1px solid var(--ck-line)}
+.suite-saved-drafts>button{display:block;color:var(--ck-link);text-align:left;padding:var(--spacing-2) 0;overflow-wrap:anywhere}
+@media(max-height:800px){.suite-welcome-content .ck-scroll-content:has(>.suite-welcome-receipt){justify-content:flex-start;padding-block:var(--spacing-4)}}

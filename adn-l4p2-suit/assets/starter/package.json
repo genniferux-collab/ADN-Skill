@@ -1,0 +1,13 @@
+{
+  "name": "adn-l4p2-suit-starter",
+  "private": true,
+  "version": "2.0.29",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "validate": "node scripts/validate-config.cjs",
+    "preview": "node scripts/preview.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

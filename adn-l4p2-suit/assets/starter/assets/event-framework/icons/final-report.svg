@@ -1,0 +1,37 @@
+<svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="28.000000" height="28.000000" fill="none">
+	<defs>
+		<filter id="pixso_custom_mask_type_outline">
+			<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0 " />
+		</filter>
+		<linearGradient id="paint_linear_0" x1="14.0028973" x2="14.0028973" y1="0.291656494" y2="27.1783066" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(140,163,250)" offset="0" stop-opacity="1" />
+			<stop stop-color="rgb(32,112,243)" offset="1" stop-opacity="1" />
+		</linearGradient>
+		<linearGradient id="paint_linear_1" x1="17.8908939" x2="25.85923" y1="2.29553938" y2="10.6434422" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(255,255,255)" offset="0" stop-opacity="1" />
+			<stop stop-color="rgb(255,255,255)" offset="1" stop-opacity="0.0549019985" />
+			<stop stop-color="rgb(255,255,255)" offset="1" stop-opacity="0" />
+		</linearGradient>
+		<linearGradient id="paint_linear_2" x1="11.10956" x2="11.10956" y1="12.5781193" y2="20.1090431" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(255,255,255)" offset="0" stop-opacity="0.800000012" />
+			<stop stop-color="rgb(255,255,255)" offset="1" stop-opacity="0.600000024" />
+		</linearGradient>
+	</defs>
+	<mask id="mask_0" width="28.000000" height="28.000000" x="0.000000" y="0.000000" maskUnits="userSpaceOnUse">
+		<g filter="url(#pixso_custom_mask_type_outline)">
+			<g id="clip177_15092">
+				<rect id="ic_public_word_file_ textured-文档文件_质感" width="28.000000" height="28.000000" x="0.000000" y="0.000000" fill="rgb(255,255,255)" />
+			</g>
+		</g>
+	</mask>
+	<rect id="组件集 1" width="28.000000" height="28.000000" x="0.000000" y="0.000000" />
+	<g id="clip path group" mask="url(#mask_0)">
+		<g id="组合 1112942">
+			<path id="path3" d="M18.2584 0.291656L6.51587 0.291656C4.09504 0.291656 2.14087 2.24582 2.14087 4.66666L2.14087 23.3333C2.14087 25.7483 4.09504 27.7083 6.51587 27.7083L21.4842 27.7083C23.8992 27.7083 25.8592 25.7483 25.8592 23.3333L25.8592 7.88666C25.8592 7.57749 25.7309 7.27999 25.515 7.06416L19.0809 0.62999C18.865 0.414156 18.5675 0.291656 18.2584 0.291656Z" fill="url(#paint_linear_0)" fill-rule="evenodd" />
+			<g id="组合 1112943" opacity="0.600000024">
+				<path id="pah4" d="M18.2584 0.291656L17.8909 0.291656C18.3575 0.291656 18.7425 0.670823 18.7425 1.13749L18.7425 5.07499C18.7425 6.35832 19.7867 7.40832 21.0759 7.40832L25.0075 7.40832C25.4742 7.40832 25.8592 7.78749 25.8592 8.25416L25.8592 7.88666C25.8592 7.57749 25.7309 7.27999 25.515 7.06416L19.0809 0.62999C18.865 0.414156 18.5675 0.291656 18.2584 0.291656Z" fill="url(#paint_linear_1)" fill-rule="evenodd" />
+			</g>
+			<path id="path5" d="M6.48071 20.1075L15.7324 20.1075C16.2224 20.1075 16.6074 19.7225 16.6074 19.2325C16.6074 18.7425 16.2224 18.3575 15.7324 18.3575L6.48071 18.3575C5.99071 18.3575 5.60571 18.7425 5.60571 19.2325C5.60571 19.7225 5.99071 20.1075 6.48071 20.1075ZM6.48071 14.3267L12.2615 14.3267C12.7515 14.3267 13.1365 13.9417 13.1365 13.4517C13.1365 12.9617 12.7515 12.5767 12.2615 12.5767L6.48071 12.5767C5.99071 12.5767 5.60571 12.9617 5.60571 13.4517C5.60571 13.9417 5.99071 14.3267 6.48071 14.3267Z" fill="url(#paint_linear_2)" fill-rule="evenodd" />
+		</g>
+	</g>
+</svg>

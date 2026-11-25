@@ -1,0 +1,221 @@
+<svg viewBox="0 0 402 32" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402.000000" height="32.000000" fill="none" customFrame="#000000">
+	<defs>
+		<clipPath id="clipPath_5">
+			<rect width="354.000000" height="32.000000" x="0.000000" y="0.000000" rx="4.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+		<clipPath id="clipPath_6">
+			<rect width="418.000000" height="12.000000" x="-2.001953" y="10.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+		<clipPath id="clipPath_7">
+			<rect width="12.000000" height="32.000000" x="358.000000" y="0.000000" rx="4.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+		<g id="pixso_custom_effect_0">
+			<effect visibility="visible" effectType="gaussianBlur" stdDeviation="8" />
+		</g>
+		<filter id="filter_0" width="156.000000" height="8.000000" x="357.998047" y="12.000000" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_0)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feBlend result="shape" in="SourceGraphic" in2="BackgroundImageFix" mode="normal" />
+			<feGaussianBlur stdDeviation="2.66666675" result="effect_layerBlur_1" />
+		</filter>
+		<clipPath id="clipPath_8">
+			<rect width="281.000000" height="12.000000" x="357.998047" y="0.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+		<clipPath id="clipPath_9">
+			<rect width="12.000000" height="32.000000" x="374.000000" y="0.000000" rx="4.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+		<g id="pixso_custom_effect_1">
+			<effect visibility="visible" effectType="gaussianBlur" stdDeviation="8" />
+		</g>
+		<filter id="filter_1" width="156.000000" height="8.000000" x="373.998047" y="12.000000" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_1)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feBlend result="shape" in="SourceGraphic" in2="BackgroundImageFix" mode="normal" />
+			<feGaussianBlur stdDeviation="2.66666675" result="effect_layerBlur_1" />
+		</filter>
+		<clipPath id="clipPath_10">
+			<rect width="281.000000" height="12.000000" x="373.998047" y="0.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+		<clipPath id="clipPath_11">
+			<rect width="12.000000" height="32.000000" x="390.000000" y="0.000000" rx="4.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+		<g id="pixso_custom_effect_2">
+			<effect visibility="visible" effectType="gaussianBlur" stdDeviation="8" />
+		</g>
+		<filter id="filter_2" width="156.000000" height="8.000000" x="389.998047" y="12.000000" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_2)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feBlend result="shape" in="SourceGraphic" in2="BackgroundImageFix" mode="normal" />
+			<feGaussianBlur stdDeviation="2.66666675" result="effect_layerBlur_1" />
+		</filter>
+		<clipPath id="clipPath_12">
+			<rect width="281.000000" height="12.000000" x="389.998047" y="0.000000" fill="rgb(255,255,255)" />
+		</clipPath>
+	</defs>
+	<rect id="容器 1113150" width="402.000000" height="32.000000" x="0.000000" y="0.000000" />
+	<g id="容器 1113117" clip-path="url(#clipPath_5)" customFrame="url(#clipPath_5)">
+		<rect id="容器 1113117" width="354.000000" height="32.000000" x="0.000000" y="0.000000" rx="4.000000" />
+		<rect id="矩形 553430" width="354.000000" height="12.000000" x="0.000000" y="10.000000" rx="4.000000" fill="rgb(9,170,113)" />
+		<g id="斜杆" opacity="0.199999988" clip-path="url(#clipPath_6)" customFrame="url(#clipPath_6)">
+			<path id="斜杆" d="M415.998 10L415.998 22L3.99805 22C0.684339 22 -2.00195 19.3137 -2.00195 16C-2.00195 12.6863 0.684339 10 3.99805 10L415.998 10Z" fill-rule="evenodd" />
+			<path id="39" d="M6.99805 10L-0.00195312 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="38" d="M17.998 10L10.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="37" d="M28.998 10L21.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="36" d="M39.998 10L32.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="35" d="M50.998 10L43.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="34" d="M61.998 10L54.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="33" d="M72.998 10L65.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="32" d="M83.998 10L76.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="40" d="M94.998 10L87.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="41" d="M105.998 10L98.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="42" d="M116.998 10L109.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="43" d="M127.998 10L120.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="44" d="M138.998 10L131.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="45" d="M149.998 10L142.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="46" d="M160.998 10L153.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="31" d="M171.998 10L164.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="30" d="M182.998 10L175.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="29" d="M193.998 10L186.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="28" d="M204.998 10L197.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="27" d="M215.998 10L208.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="26" d="M226.998 10L219.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="25" d="M237.998 10L230.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="24" d="M248.998 10L241.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="23" d="M259.998 10L252.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="22" d="M270.998 10L263.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="21" d="M281.998 10L274.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="20" d="M292.998 10L285.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="19" d="M303.998 10L296.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="18" d="M314.998 10L307.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="17" d="M325.998 10L318.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="16" d="M336.998 10L329.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="15" d="M347.998 10L340.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="14" d="M358.998 10L351.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="13" d="M369.998 10L362.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="12" d="M380.998 10L373.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="11" d="M391.998 10L384.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="10" d="M402.998 10L395.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+			<path id="09" d="M413.998 10L406.998 22.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="4.000000" />
+		</g>
+	</g>
+	<g id="容器 1113118" clip-path="url(#clipPath_7)" customFrame="url(#clipPath_7)">
+		<rect id="容器 1113118" width="12.000000" height="32.000000" x="358.000000" y="0.000000" rx="4.000000" />
+		<g opacity="0" filter="url(#filter_0)">
+			<rect id="矩形 553437" width="156.000000" height="8.000000" x="357.998047" y="12.000000" rx="4.000000" fill="rgb(9,170,113)" />
+		</g>
+		<rect id="矩形 553430" width="12.000000" height="12.000000" x="358.000000" y="10.000000" rx="4.000000" fill="rgb(32,112,243)" />
+		<g id="斜杆" opacity="0" clip-path="url(#clipPath_8)" customFrame="url(#clipPath_8)">
+			<path id="斜杆" d="M638.998 0L638.998 12L363.998 12C360.684 12 357.998 9.31371 357.998 6C357.998 2.68629 360.684 0 363.998 0L638.998 0Z" fill-rule="evenodd" />
+			<path id="39" d="M366.998 0L359.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="38" d="M375.998 0L368.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="37" d="M384.998 0L377.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="36" d="M393.998 0L386.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="35" d="M402.998 0L395.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="34" d="M411.998 0L404.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="33" d="M420.998 0L413.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="32" d="M429.998 0L422.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="31" d="M438.998 0L431.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="30" d="M447.998 0L440.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="29" d="M456.998 0L449.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="28" d="M465.998 0L458.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="27" d="M474.998 0L467.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="26" d="M483.998 0L476.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="25" d="M492.998 0L485.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="24" d="M501.998 0L494.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="23" d="M510.998 0L503.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="22" d="M519.998 0L512.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="21" d="M528.998 0L521.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="20" d="M537.998 0L530.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="19" d="M546.998 0L539.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="18" d="M555.998 0L548.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="17" d="M564.998 0L557.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="16" d="M573.998 0L566.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="15" d="M582.998 0L575.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="14" d="M591.998 0L584.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="13" d="M600.998 0L593.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="12" d="M609.998 0L602.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="11" d="M618.998 0L611.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="10" d="M627.998 0L620.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="09" d="M636.998 0L629.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+		</g>
+	</g>
+	<g id="容器 1113119" clip-path="url(#clipPath_9)" customFrame="url(#clipPath_9)">
+		<rect id="容器 1113119" width="12.000000" height="32.000000" x="374.000000" y="0.000000" rx="4.000000" />
+		<g opacity="0" filter="url(#filter_1)">
+			<rect id="矩形 553437" width="156.000000" height="8.000000" x="373.998047" y="12.000000" rx="4.000000" fill="rgb(9,170,113)" />
+		</g>
+		<rect id="矩形 553430" width="12.000000" height="12.000000" x="374.000000" y="10.000000" rx="4.000000" fill="rgb(244,132,12)" />
+		<g id="斜杆" opacity="0" clip-path="url(#clipPath_10)" customFrame="url(#clipPath_10)">
+			<path id="斜杆" d="M654.998 0L654.998 12L379.998 12C376.684 12 373.998 9.31371 373.998 6C373.998 2.68629 376.684 0 379.998 0L654.998 0Z" fill-rule="evenodd" />
+			<path id="39" d="M382.998 0L375.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="38" d="M391.998 0L384.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="37" d="M400.998 0L393.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="36" d="M409.998 0L402.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="35" d="M418.998 0L411.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="34" d="M427.998 0L420.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="33" d="M436.998 0L429.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="32" d="M445.998 0L438.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="31" d="M454.998 0L447.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="30" d="M463.998 0L456.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="29" d="M472.998 0L465.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="28" d="M481.998 0L474.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="27" d="M490.998 0L483.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="26" d="M499.998 0L492.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="25" d="M508.998 0L501.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="24" d="M517.998 0L510.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="23" d="M526.998 0L519.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="22" d="M535.998 0L528.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="21" d="M544.998 0L537.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="20" d="M553.998 0L546.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="19" d="M562.998 0L555.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="18" d="M571.998 0L564.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="17" d="M580.998 0L573.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="16" d="M589.998 0L582.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="15" d="M598.998 0L591.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="14" d="M607.998 0L600.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="13" d="M616.998 0L609.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="12" d="M625.998 0L618.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="11" d="M634.998 0L627.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="10" d="M643.998 0L636.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="09" d="M652.998 0L645.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+		</g>
+	</g>
+	<g id="容器 1113120" clip-path="url(#clipPath_11)" customFrame="url(#clipPath_11)">
+		<rect id="容器 1113120" width="12.000000" height="32.000000" x="390.000000" y="0.000000" rx="4.000000" />
+		<g opacity="0" filter="url(#filter_2)">
+			<rect id="矩形 553437" width="156.000000" height="8.000000" x="389.998047" y="12.000000" rx="4.000000" fill="rgb(9,170,113)" />
+		</g>
+		<rect id="矩形 553430" width="12.000000" height="12.000000" x="390.000000" y="10.000000" rx="4.000000" fill="rgb(224,33,40)" />
+		<g id="斜杆" opacity="0" clip-path="url(#clipPath_12)" customFrame="url(#clipPath_12)">
+			<path id="斜杆" d="M670.998 0L670.998 12L395.998 12C392.684 12 389.998 9.31371 389.998 6C389.998 2.68629 392.684 0 395.998 0L670.998 0Z" fill-rule="evenodd" />
+			<path id="39" d="M398.998 0L391.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="38" d="M407.998 0L400.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="37" d="M416.998 0L409.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="36" d="M425.998 0L418.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="35" d="M434.998 0L427.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="34" d="M443.998 0L436.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="33" d="M452.998 0L445.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="32" d="M461.998 0L454.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="31" d="M470.998 0L463.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="30" d="M479.998 0L472.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="29" d="M488.998 0L481.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="28" d="M497.998 0L490.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="27" d="M506.998 0L499.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="26" d="M515.998 0L508.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="25" d="M524.998 0L517.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="24" d="M533.998 0L526.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="23" d="M542.998 0L535.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="22" d="M551.998 0L544.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="21" d="M560.998 0L553.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="20" d="M569.998 0L562.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="19" d="M578.998 0L571.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="18" d="M587.998 0L580.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="17" d="M596.998 0L589.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="16" d="M605.998 0L598.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="15" d="M614.998 0L607.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="14" d="M623.998 0L616.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="13" d="M632.998 0L625.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="12" d="M641.998 0L634.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="11" d="M650.998 0L643.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="10" d="M659.998 0L652.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+			<path id="09" d="M668.998 0L661.998 12.3066" stroke="rgb(255,255,255)" stroke-linecap="round" stroke-width="3.000000" />
+		</g>
+	</g>
+</svg>

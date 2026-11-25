@@ -1,0 +1,6 @@
+interface:
+  display_name: "ADN L4P2 suit"
+  short_description: "生成智慧运维首页、事件详情与联动体验，复用白色首页、LUI、产物画布及离线构建"
+  default_prompt: "用 $adn-l4p2-suit 生成数据中心智能驾舱，默认白色首页和一张故障卡，支持进入事件详情并返回，用已有数据生成本地预览。"
+policy:
+  allow_implicit_invocation: true

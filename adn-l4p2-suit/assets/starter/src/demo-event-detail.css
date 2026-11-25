@@ -1,0 +1,4 @@
+.suite-author-demo{height:100%}
+.suite-author-demo>.ck-event{height:100%}
+.suite-demo-notice{position:absolute;left:50%;bottom:var(--spacing-6);z-index:50;display:flex;align-items:center;gap:var(--spacing-4);padding:var(--spacing-3) var(--spacing-4);transform:translateX(-50%);background:var(--ck-menu-bg);border:1px solid var(--ck-menu-border);border-radius:var(--radius-lg);box-shadow:var(--ck-menu-shadow);font-size:var(--font-size-md)}
+.suite-demo-notice>button{color:var(--ck-secondary)}

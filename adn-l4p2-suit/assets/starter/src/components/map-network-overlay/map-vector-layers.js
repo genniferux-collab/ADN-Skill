@@ -1,0 +1,22 @@
+import config from '../../business-config.js';
+import {sourceBranches,sourceConnections} from '../../source-map-layers.js';
+import lightTopologyArtwork from './light-topology-artwork.cjs';
+export const referenceCenters=config.objects.map(({id,name,x,y})=>({id,name,x,y}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const positions=Object.fromEntries(referenceCenters.map(c=>[c.id,c]));
+export const topologyArtworkKey=config.map.topologyArtwork===lightTopologyArtwork.key?lightTopologyArtwork.key:'';
+export const branchLayerSvg=topologyArtworkKey?lightTopologyArtwork.svg:config.map.useSourceArtwork?sourceBranches:'';
+const routes=(config.map.edges||[]).map(edge=>{const a=positions[edge.from],b=positions[edge.to];return a&&b?'<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="#8ba2ca" stroke-opacity=".45" stroke-width="1" vector-effect="non-scaling-stroke"/>':'';}).join('');
+const nodes=referenceCenters.map(c=>'<g data-center-id="'+esc(c.id)+'"><image href="./assets/uploads/business-building.svg" x="'+(c.x-27)+'" y="'+(c.y-27)+'" width="54" height="54"/><text x="'+c.x+'" y="'+(c.y+42)+'" fill="var(--home-text, #eee)" font-size="18" font-family="HarmonyOS Sans SC,sans-serif" text-anchor="middle">'+esc(c.name)+'</text></g>').join('');
+export const connectionLayerSvg=config.map.useSourceArtwork?sourceConnections:'<svg viewBox="0 0 '+config.map.width+' '+config.map.height+'" xmlns="http://www.w3.org/2000/svg">'+routes+nodes+'</svg>';
+
+// Normal light stations reuse the source building glyph without its anomaly glow filters.
+const lightStationGlyph="M947.581 416.261C949.328 416.261 950.761 417.606 950.902 419.317L950.903 430.15C950.903 430.423 951.099 430.65 951.358 430.697C951.665 430.697 952.014 430.457 952.014 430.15L952.015 419.33C953.715 419.482 955.047 420.911 955.047 422.65L955.046 434.594L955.358 434.594C955.819 434.594 956.192 434.968 956.192 435.428C956.192 435.888 955.819 436.261 955.358 436.261L937.025 436.261C936.565 436.261 936.192 435.888 936.192 435.428C936.192 434.968 936.565 434.594 937.025 434.594L937.307 434.594L937.308 425.983C937.308 424.238 938.65 422.805 940.358 422.662L940.358 432.372C940.358 432.679 940.607 432.928 940.914 432.928C941.221 432.928 941.469 432.679 941.469 432.372L941.469 419.594C941.469 417.754 942.962 416.261 944.803 416.261L947.581 416.261ZM947.581 429.039L947.025 429.039C946.565 429.039 946.192 429.412 946.192 429.872C946.192 430.332 946.565 430.706 947.025 430.706L947.581 430.706C948.041 430.706 948.414 430.332 948.414 429.872C948.414 429.412 948.041 429.039 947.581 429.039ZM946.469 425.15L944.803 425.15C944.343 425.15 943.969 425.523 943.969 425.983C943.969 426.444 944.343 426.817 944.803 426.817L946.469 426.817C946.93 426.817 947.303 426.444 947.303 425.983C947.303 425.523 946.93 425.15 946.469 425.15ZM947.581 422.372L944.803 422.372C944.343 422.372 943.969 422.745 943.969 423.206C943.969 423.666 944.343 424.039 944.803 424.039L947.581 424.039C948.041 424.039 948.414 423.666 948.414 423.206C948.414 422.745 948.041 422.372 947.581 422.372ZM945.358 419.594L944.803 419.594C944.343 419.594 943.969 419.968 943.969 420.428C943.969 420.888 944.343 421.261 944.803 421.261L945.358 421.261C945.819 421.261 946.192 420.888 946.192 420.428C946.192 419.968 945.819 419.594 945.358 419.594Z";
+const lightNodes=referenceCenters.map(c=>'<g data-center-id="'+esc(c.id)+'"><g transform="translate('+(c.x-946.19165)+' '+(c.y-426.261047)+')"><circle cx="946.19165" cy="426.261047" r="20" fill="var(--adn-home-map-site)"/><path d="'+lightStationGlyph+'" fill="var(--adn-home-map-site-icon)" fill-rule="evenodd"/></g><text class="map-station-label" x="'+c.x+'" y="'+(c.y+41)+'" text-anchor="middle">'+esc(c.name)+'</text></g>').join('');
+function withoutSourceStations(svg){
+ let output=svg,match;
+ const opening=/<g\b[^>]*\bdata-center-id="[^"]+"[^>]*>/;
+ while((match=opening.exec(output))){const scan=/<\/?g\b[^>]*>/g;scan.lastIndex=match.index+match[0].length;let depth=1,end=scan.lastIndex,tag;while(depth&&(tag=scan.exec(output))){depth+=tag[0].startsWith('</')?-1:1;end=scan.lastIndex;}if(depth)break;output=output.slice(0,match.index)+output.slice(end);}
+ return output;
+}
+export const lightConnectionLayerSvg=config.map.useSourceArtwork?withoutSourceStations(sourceConnections).replace('</svg>',lightNodes+'</svg>'):'<svg viewBox="0 0 '+config.map.width+' '+config.map.height+'" xmlns="http://www.w3.org/2000/svg">'+routes+lightNodes+'</svg>';

@@ -1,0 +1,69 @@
+{
+  "origin": "ict-coder",
+  "capturedAt": "2026-11-17",
+  "mode": "embedded lean build checks and token rules",
+  "sourceBuildSha256": "2027f51e6143eb89a5573a4ca85d711a8fdb4c100817955615c3d84138841978",
+  "adaptations": [
+    "Reuse existing Node JSX precompiler and bundled libraries",
+    "Check token references, antd component boundaries, icon imports and theme path",
+    "Recognize CSS variables assigned by existing runtime styles",
+    "No nested Skill installation, npm install or runtime Babel compilation"
+  ],
+  "references": [
+    {
+      "file": "references/ict-coder/design_system.md",
+      "source": "ict-coder/references/design_system.md",
+      "sha256": "b59330dc2c934e39a1133807b3082e3a14cb9539d13cbf47d7a766718c240c2a"
+    },
+    {
+      "file": "references/ict-coder/component/Icon.md",
+      "source": "ict-coder/references/component/Icon.md",
+      "sha256": "1667c6d23efc9f34be23ad3aa7f5a2ab54a25e2f4883b589a15a9c0c15315b5b"
+    },
+    {
+      "file": "references/ict-coder/component/Tooltip.md",
+      "source": "ict-coder/references/component/Tooltip.md",
+      "sha256": "18b6ffc34e9a53bbd544607990412c19378de6452988b0f0067f0cf2812ff7b3"
+    },
+    {
+      "file": "references/ict-coder/component/Button.md",
+      "source": "ict-coder/references/component/Button.md",
+      "sha256": "9667c5f1e0d37b0eaac6a7cc28f6ee4ea3a75569e4eab5f9c0f469f9325980fa"
+    },
+    {
+      "file": "references/ict-coder/component/Input.md",
+      "source": "ict-coder/references/component/Input.md",
+      "sha256": "9e89588b59c4f390ba328ff58f03336754032dd815b1a379930bd0ac208d51e7"
+    },
+    {
+      "file": "references/ict-coder/component/Table.md",
+      "source": "ict-coder/references/component/Table.md",
+      "sha256": "2a04fa9262d26d5b2f24a3a423dcea7310a60fa35013cbb52ca50c802fb4cf95"
+    },
+    {
+      "file": "references/ict-coder/component/Form.md",
+      "source": "ict-coder/references/component/Form.md",
+      "sha256": "b6d0784625190c175c011a22d7547ede46978acd9202515e7a4be7a0279ab5ee"
+    },
+    {
+      "file": "references/ict-coder/component/Dropdown.md",
+      "source": "ict-coder/references/component/Dropdown.md",
+      "sha256": "928a5383b9b2b1643fa5380b911cc2ae7497e061a17b260e8e317fca9c24144a"
+    },
+    {
+      "file": "references/ict-coder/component/Checkbox.md",
+      "source": "ict-coder/references/component/Checkbox.md",
+      "sha256": "7ccfc86d67dfc32e4dd41f6122f07048b09aaa015cd748268057ccaa861a33f9"
+    },
+    {
+      "file": "references/ict-coder/component/DatePicker.md",
+      "source": "ict-coder/references/component/DatePicker.md",
+      "sha256": "9bfe25867033529ed26cf2b1ad5e11cc5a0a2919f78d1707fa993556ab0bb719"
+    },
+    {
+      "file": "references/ict-coder/component/Empty.md",
+      "source": "ict-coder/references/component/Empty.md",
+      "sha256": "4c3e99f35fb7755bd071ec70d048a88575da7fc0c19ccc0c1e9f3107383ca2a1"
+    }
+  ]
+}

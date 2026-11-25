@@ -1,0 +1,625 @@
+{
+  "version": 1,
+  "id": "campus-four-cards",
+  "brand": {
+    "name": "园区智维",
+    "account": "体验演示"
+  },
+  "agent": {
+    "title": "园区运维智能体",
+    "name": "园区助手",
+    "greeting": "园区助手正在守护园区运行",
+    "welcomeName": "Aico",
+    "welcomeDescription": "我是Aico，可以帮你解决以下问题",
+    "sceneLabel": "园区智慧运维",
+    "summaryPrefix": "当前范围累计生成",
+    "welcomeLogo": "./assets/uploads/pixso-ai-welcome/brand.svg"
+  },
+  "labels": {
+    "object": "园区",
+    "objectView": "园区视图",
+    "allObjects": "全部园区",
+    "resource": "园区设施",
+    "objectDevices": "设施概览",
+    "alarm": "当前告警",
+    "taskNoun": "任务",
+    "report": "巡检报告",
+    "summaryTitle": "园区运维总览"
+  },
+  "capabilities": [
+    {
+      "id": "fault-auto",
+      "label": "故障自处置",
+      "glyph": "fault"
+    },
+    {
+      "id": "experience-assurance",
+      "label": "体验自保障",
+      "glyph": "inspection"
+    },
+    {
+      "id": "config-generation",
+      "label": "配置自生成",
+      "glyph": "generation"
+    },
+    {
+      "id": "security-protection",
+      "label": "安全自防护",
+      "glyph": "fault"
+    }
+  ],
+  "periods": [
+    {
+      "label": "最近三小时",
+      "hours": 3
+    },
+    {
+      "label": "最近一天",
+      "hours": 24
+    },
+    {
+      "label": "最近半个月",
+      "hours": 360
+    },
+    {
+      "label": "最近三天",
+      "hours": 72
+    },
+    {
+      "label": "最近一周",
+      "hours": 168
+    },
+    {
+      "label": "最近一个月",
+      "hours": 720
+    },
+    {
+      "label": "最近半年",
+      "hours": 4320
+    }
+  ],
+  "defaultPeriod": "最近一周",
+  "statusLabels": {
+    "awaiting-review": "待人工核验",
+    "analyzing": "分析中",
+    "running": "执行中",
+    "paused": "已暂停",
+    "completed": "已完成",
+    "cancelled": "已取消",
+    "queued": "待执行"
+  },
+  "stateGroups": {
+    "review": [
+      "awaiting-review"
+    ],
+    "processing": [
+      "running",
+      "analyzing",
+      "paused",
+      "queued"
+    ],
+    "completed": [
+      "completed"
+    ]
+  },
+  "map": {
+    "width": 1354.487061,
+    "height": 1000.278442,
+    "background": "./assets/uploads/pixso-home-map/map-geography.svg",
+    "useSourceArtwork": false,
+    "edges": [
+      {
+        "from": "beijing-campus",
+        "to": "shanghai-campus"
+      },
+      {
+        "from": "shanghai-campus",
+        "to": "shenzhen-campus"
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "beijing-campus",
+      "name": "北京园区",
+      "x": 946.19165,
+      "y": 426.261047,
+      "alarms": 2,
+      "resources": [
+        {
+          "id": "buildings",
+          "label": "楼宇",
+          "count": 8
+        },
+        {
+          "id": "cameras",
+          "label": "摄像机",
+          "count": 240
+        },
+        {
+          "id": "access-points",
+          "label": "门禁点位",
+          "count": 48
+        }
+      ],
+      "resourceTotal": null
+    },
+    {
+      "id": "shanghai-campus",
+      "name": "上海园区",
+      "x": 1012.19067,
+      "y": 672.260315,
+      "alarms": 1,
+      "resources": [
+        {
+          "id": "buildings",
+          "label": "楼宇",
+          "count": 6
+        },
+        {
+          "id": "cameras",
+          "label": "摄像机",
+          "count": 180
+        },
+        {
+          "id": "access-points",
+          "label": "门禁点位",
+          "count": 36
+        }
+      ],
+      "resourceTotal": null
+    },
+    {
+      "id": "shenzhen-campus",
+      "name": "深圳园区",
+      "x": 930,
+      "y": 846,
+      "alarms": 3,
+      "resources": [
+        {
+          "id": "buildings",
+          "label": "楼宇",
+          "count": 5
+        },
+        {
+          "id": "cameras",
+          "label": "摄像机",
+          "count": 160
+        },
+        {
+          "id": "access-points",
+          "label": "门禁点位",
+          "count": 32
+        }
+      ],
+      "resourceTotal": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "campus-task-1",
+      "category": "experience-assurance",
+      "objectId": "beijing-campus",
+      "title": "消防通道占用复核",
+      "type": "experience-assurance",
+      "typeLabel": "体验自保障",
+      "scope": "北京园区",
+      "status": "awaiting-review",
+      "progress": 100,
+      "phase": "待人工复核",
+      "prompt": "消防通道占用复核",
+      "detail": "北门消防通道发现疑似占用，等待值班人员复核现场照片。",
+      "updatedAt": 1794818743897,
+      "result": {
+        "复核事项": "消防通道占用复核"
+      }
+    },
+    {
+      "id": "campus-task-2",
+      "category": "config-generation",
+      "objectId": "shanghai-campus",
+      "title": "门禁策略变更审批",
+      "type": "config-generation",
+      "typeLabel": "配置自生成",
+      "scope": "上海园区",
+      "status": "awaiting-review",
+      "progress": 100,
+      "phase": "待人工复核",
+      "prompt": "门禁策略变更审批",
+      "detail": "已整理访客通行策略草案，等待确认适用楼宇和生效时段。",
+      "updatedAt": 1794815143897,
+      "result": {
+        "复核事项": "门禁策略变更审批"
+      }
+    },
+    {
+      "id": "campus-task-3",
+      "category": "fault-auto",
+      "objectId": "shenzhen-campus",
+      "title": "西门摄像机离线处置",
+      "type": "fault-auto",
+      "typeLabel": "故障自处置",
+      "scope": "深圳园区",
+      "status": "running",
+      "progress": 39,
+      "phase": "正在处理",
+      "prompt": "西门摄像机离线处置",
+      "detail": "正在核对摄像机供电、网络连接和最近的在线记录。",
+      "updatedAt": 1794811543897,
+      "result": {}
+    },
+    {
+      "id": "campus-task-4",
+      "category": "fault-auto",
+      "objectId": "beijing-campus",
+      "title": "空调机组温度巡检",
+      "type": "fault-auto",
+      "typeLabel": "故障自处置",
+      "scope": "北京园区",
+      "status": "running",
+      "progress": 46,
+      "phase": "正在处理",
+      "prompt": "空调机组温度巡检",
+      "detail": "正在检查机组温度与运行状态，核对异常读数。",
+      "updatedAt": 1794807943897,
+      "result": {}
+    },
+    {
+      "id": "campus-task-5",
+      "category": "experience-assurance",
+      "objectId": "shanghai-campus",
+      "title": "夜间照明策略编排",
+      "type": "experience-assurance",
+      "typeLabel": "体验自保障",
+      "scope": "上海园区",
+      "status": "running",
+      "progress": 53,
+      "phase": "正在处理",
+      "prompt": "夜间照明策略编排",
+      "detail": "正在按区域梳理照明启停时段和人员通行需求。",
+      "updatedAt": 1794804343897,
+      "result": {}
+    },
+    {
+      "id": "campus-task-6",
+      "category": "config-generation",
+      "objectId": "shenzhen-campus",
+      "title": "停车场道闸告警排查",
+      "type": "config-generation",
+      "typeLabel": "配置自生成",
+      "scope": "深圳园区",
+      "status": "running",
+      "progress": 60,
+      "phase": "正在处理",
+      "prompt": "停车场道闸告警排查",
+      "detail": "正在核对道闸控制器在线状态与车辆通行记录。",
+      "updatedAt": 1794800743897,
+      "result": {}
+    },
+    {
+      "id": "campus-task-7",
+      "category": "experience-assurance",
+      "objectId": "beijing-campus",
+      "title": "公共照明例行巡检",
+      "type": "experience-assurance",
+      "typeLabel": "体验自保障",
+      "scope": "北京园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "公共照明例行巡检",
+      "detail": "已完成照明点位检查，巡检结果已归档。",
+      "updatedAt": 1794797143897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    },
+    {
+      "id": "campus-task-8",
+      "category": "experience-assurance",
+      "objectId": "shanghai-campus",
+      "title": "访客通行策略核验",
+      "type": "experience-assurance",
+      "typeLabel": "体验自保障",
+      "scope": "上海园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "访客通行策略核验",
+      "detail": "示例策略核验已完成，适用范围与时段已记录。",
+      "updatedAt": 1794793543897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    },
+    {
+      "id": "campus-task-9",
+      "category": "experience-assurance",
+      "objectId": "shenzhen-campus",
+      "title": "摄像机离线告警复核",
+      "type": "experience-assurance",
+      "typeLabel": "体验自保障",
+      "scope": "深圳园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "摄像机离线告警复核",
+      "detail": "已完成在线状态复核，复核结果已归档。",
+      "updatedAt": 1794789943897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    },
+    {
+      "id": "campus-task-10",
+      "category": "config-generation",
+      "objectId": "beijing-campus",
+      "title": "配电间环境巡检",
+      "type": "config-generation",
+      "typeLabel": "配置自生成",
+      "scope": "北京园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "配电间环境巡检",
+      "detail": "已核验配电间温湿度及环境监测点位。",
+      "updatedAt": 1794786343897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    },
+    {
+      "id": "campus-task-11",
+      "category": "config-generation",
+      "objectId": "shanghai-campus",
+      "title": "周末照明时段核验",
+      "type": "config-generation",
+      "typeLabel": "配置自生成",
+      "scope": "上海园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "周末照明时段核验",
+      "detail": "示例照明时段核验已完成，核验结果已归档。",
+      "updatedAt": 1794782743897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    },
+    {
+      "id": "campus-task-12",
+      "category": "config-generation",
+      "objectId": "shenzhen-campus",
+      "title": "门禁通信恢复验证",
+      "type": "config-generation",
+      "typeLabel": "配置自生成",
+      "scope": "深圳园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "门禁通信恢复验证",
+      "detail": "已完成门禁通信状态与通行记录复核。",
+      "updatedAt": 1794779143897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    },
+    {
+      "id": "campus-task-13",
+      "category": "security-protection",
+      "objectId": "beijing-campus",
+      "title": "消防设备在线巡检",
+      "type": "security-protection",
+      "typeLabel": "安全自防护",
+      "scope": "北京园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "消防设备在线巡检",
+      "detail": "已完成消防设备在线状态检查，结果已归档。",
+      "updatedAt": 1794775543897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    },
+    {
+      "id": "campus-task-14",
+      "category": "security-protection",
+      "objectId": "shanghai-campus",
+      "title": "空调节能方案核验",
+      "type": "security-protection",
+      "typeLabel": "安全自防护",
+      "scope": "上海园区",
+      "status": "completed",
+      "progress": 100,
+      "phase": "已完成",
+      "prompt": "空调节能方案核验",
+      "detail": "示例方案核验已完成，影响范围与检查项已记录。",
+      "updatedAt": 1794771943897,
+      "result": {
+        "结果": "示例记录已归档"
+      }
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "任务完成率",
+      "unit": "%",
+      "source": {
+        "kind": "completionRate"
+      },
+      "help": "当前范围内已完成任务占比"
+    },
+    {
+      "label": "当前任务总量",
+      "source": {
+        "kind": "distributionTotal"
+      },
+      "help": "当前时间范围内环形图各分项的合计",
+      "visual": "distribution",
+      "chart": {
+        "label": "当前时间范围内的任务状态分布",
+        "segments": [
+          {
+            "label": "待复核",
+            "groups": [
+              "review"
+            ]
+          },
+          {
+            "label": "其余任务",
+            "groups": [
+              "processing",
+              "completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "处置中任务",
+      "source": {
+        "kind": "taskCount",
+        "group": "processing",
+        "executionState": "running"
+      },
+      "help": "当前范围内实际处置中的任务数量。待执行和已暂停可在关注列表与任务抽屉中查看。小图展示独立历史快照，变化标签比较绿色序列的最近两次快照。",
+      "visual": "trend",
+      "chart": {
+        "label": "处置中任务近七次独立业务快照，绿色为本组、蓝色为对比组（演示）",
+        "series": [
+          6,
+          5,
+          4,
+          5,
+          3,
+          3,
+          4
+        ],
+        "comparisonSeries": [
+          5,
+          6,
+          4,
+          4,
+          5,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "label": "待人工确认任务",
+      "source": {
+        "kind": "taskCount",
+        "group": "review"
+      },
+      "help": "需要人工确认的任务数量"
+    }
+  ],
+  "commands": [
+    {
+      "id": "inspect-campus",
+      "kind": "check",
+      "label": "设施巡检",
+      "capabilityId": "experience-assurance",
+      "prompt": "巡检北京园区的消防、照明和空调设施，整理异常与待人工复核事项。"
+    },
+    {
+      "id": "plan-access",
+      "kind": "change",
+      "label": "策略编排",
+      "capabilityId": "config-generation",
+      "prompt": "整理园区访客通行与照明时段策略，列出适用范围和待确认事项。"
+    },
+    {
+      "id": "handle-campus-alarm",
+      "kind": "document",
+      "label": "告警处置",
+      "capabilityId": "fault-auto",
+      "prompt": "关联园区摄像机、门禁与道闸告警，整理影响范围和下一步排查。"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "campus-scene-1",
+      "icon": "scenario-check",
+      "title": "巡检园区设施",
+      "description": "检查消防、照明与空调运行状态",
+      "prompt": "巡检北京园区的消防、照明和空调设施，整理异常与待人工复核事项。",
+      "commandId": "inspect-campus"
+    },
+    {
+      "id": "campus-scene-2",
+      "icon": "scenario-query",
+      "title": "复核摄像机离线",
+      "description": "核对供电、网络连接与影响范围",
+      "prompt": "复核西门摄像机离线告警，整理已有证据与待确认事项。",
+      "commandId": "handle-campus-alarm"
+    },
+    {
+      "id": "campus-scene-3",
+      "icon": "scenario-rule",
+      "title": "整理访客通行策略",
+      "description": "确认适用楼宇和生效时段",
+      "prompt": "整理园区访客通行与照明时段策略，列出适用范围和待确认事项。",
+      "commandId": "plan-access"
+    },
+    {
+      "id": "campus-scene-4",
+      "icon": "scenario-mining",
+      "title": "汇总待复核事项",
+      "description": "查看本班需要人工确认的任务",
+      "prompt": "汇总当前园区需要人工复核的巡检和策略任务，列出范围与当前状态。",
+      "commandId": "inspect-campus"
+    }
+  ],
+  "templates": [
+    {
+      "id": "campus-template-0",
+      "icon": "template-device",
+      "label": "巡检北京园区的消防、照明和空调设施，整理异常与待人工复核事项。",
+      "category": "设施巡检",
+      "prompt": "巡检北京园区的消防、照明和空调设施，整理异常与待人工复核事项。"
+    },
+    {
+      "id": "campus-template-1",
+      "icon": "template-change",
+      "label": "整理园区访客通行与照明时段策略，列出适用范围和待确认事项。",
+      "category": "策略编排",
+      "prompt": "整理园区访客通行与照明时段策略，列出适用范围和待确认事项。"
+    },
+    {
+      "id": "campus-template-2",
+      "icon": "template-query",
+      "label": "关联园区摄像机、门禁与道闸告警，整理影响范围和下一步排查。",
+      "category": "告警处置",
+      "prompt": "关联园区摄像机、门禁与道闸告警，整理影响范围和下一步排查。"
+    }
+  ],
+  "runtime": {
+    "demo": true,
+    "animateNumbers": true,
+    "autoAdvance": false,
+    "now": "2026-11-16T08:45:43.897Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "appearance": {
+    "preserveSource": true,
+    "beam": true,
+    "theme": "light"
+  },
+  "groupLabels": {
+    "review": "待复核",
+    "processing": "巡检中",
+    "completed": "已完成"
+  },
+  "homeCardIds": [
+    "fault-auto",
+    "experience-assurance",
+    "config-generation",
+    "security-protection"
+  ],
+  "experience": {
+    "detailPreview": "demo"
+  }
+}

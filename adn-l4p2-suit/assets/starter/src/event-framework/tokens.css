@@ -1,0 +1,236 @@
+/* ICT dark token snapshot (required dependency subset); scoped to cockpit and its portals.
+ * Keep original asset colors and confirmed cockpit geometry. No global page reset. */
+.ck-root,.ck-tags-popover,.ck-overlay-track{
+  --gray-0:#FFFFFF;
+  --color-text-primary:var(--gray-0);
+  --gray-20:#C9C9C9;
+  --color-text-secondary:var(--gray-20);
+  --gray-40:#939393;
+  --color-text-placeholder:var(--gray-40);
+  --brand-30:#5CA2E9;
+  --color-link:var(--brand-30);
+  --brand-20:#8ABEF3;
+  --color-link-hover:var(--brand-20);
+  --gray-10:#DFDFDF;
+  --color-icon-primary:var(--gray-10);
+  --gray-30:#AEAEAE;
+  --color-icon-secondary:var(--gray-30);
+  --color-icon-hover:var(--brand-20);
+  --gray-05:#F3F3F3;
+  --color-border-separator:rgb(from var(--gray-05) r g b / 0.15);
+  --gray-60:#595959;
+  --gray-70:#393939;
+  --gray-80:#2A2A2A;
+  --gray-90:#191919;
+  --gray-50:#777777;
+  --brand-50:#0067D1;
+  --on-surface:var(--color-text-primary);
+  --on-surface-variant:var(--color-text-secondary);
+  --text-placeholder:var(--color-text-placeholder);
+  --interactive-link:var(--color-link);
+  --interactive-link-hover:var(--color-link-hover);
+  --divider:var(--color-border-separator);
+
+  /* Cockpit semantic bridge and dedicated visual/geometry tokens. */
+  --ck-top-height: 48px;
+  --ck-rail-width:48px;
+  --ck-lui-width:clamp(360px,max(calc((100vw - var(--ck-rail-width)) * .3162393162),calc((100vh - var(--ck-top-height)) * .52)),min(720px,calc((100vw - var(--ck-rail-width)) * .5)));
+  --ck-shell:var(--gray-90);
+  --ck-lui:var(--gray-80);
+  --ck-answer:var(--color-bg-4);
+  --ck-text:var(--on-surface);
+  --ck-secondary:var(--on-surface-variant);
+  --ck-muted:var(--text-placeholder);
+  --ck-link:var(--interactive-link);
+  --ck-line:var(--divider);
+  --ck-card:rgba(42,42,42,.75);
+  --ck-card-hover:rgba(55.967,55.967,55.967,.7625);
+  --ck-title-size:1rem;
+  --ck-card-radius:1rem;
+  --ck-body-size:0.875rem;
+  --ck-body-line:1.375rem;
+  --ck-input-radius:1rem;
+  --ck-scroll-size:0.375rem;
+  --ck-scroll-opacity:.3;
+  --ck-scroll-color:var(--gray-60);
+  --ck-scroll-idle:rgb(from var(--gray-60) r g b / 0.3);
+  --ck-scroll-radius:0.25rem;
+  --ck-scroll-min:2rem;
+  --ck-icon-primary:var(--color-icon-primary);
+  --ck-icon-secondary:var(--color-icon-secondary);
+  --ck-icon-hover:var(--color-icon-hover);
+  --ck-text-hover:var(--interactive-link-hover);
+  --ck-font-family:'HarmonyOS Sans',sans-serif;
+  --ck-scroll-inset:0.25rem;
+  --ck-composer-line-height:1.75rem;
+  --ck-composer-min-height:1.75rem;
+  --ck-composer-max-height:7rem;
+  --ck-menu-bg:#292929;
+  --ck-menu-border:#494949;
+  --ck-menu-shadow-color:rgb(from var(--gray-100) r g b / 0.333333);
+  --ck-hover-overlay:#ffffff0d;
+  --ck-border-neutral:var(--gray-50);
+  --ck-user-message-bg:var(--color-select);
+  --color-tag-bg-none:rgb(from var(--gray-30) r g b / 0.15);
+  --ck-tag-bg:rgb(from var(--gray-30) r g b / 0.15);
+  --ck-divider-subtle:#ffffff15;
+  --ck-tag-hover-overlay:#2a2a2a4d;
+  --ck-final-glow-strong:rgba(49,99,244,.05);
+  --ck-final-glow-soft:rgba(49,99,244,.0125);
+  --ck-final-fill:rgb(from var(--gray-50) r g b / 0.15);
+  --ck-selected-action-bg:#5ca2e926;
+  --ck-input-border:#4d4d4d;
+  --ck-hover-overlay-subtle:#ffffff0a;
+  --ck-dot-color:rgba(255,255,255,.065);
+  --ck-highlight-blue:#669fff;
+  --ck-highlight-violet:#9566ff;
+  --ck-highlight-rose:#bc6467;
+  --ck-highlight-red:#cd5b5a;
+  --ck-mask-solid:#000;
+  --ck-highlight-fill:rgba(243,243,243,.1);
+  --ck-primary:var(--brand-50);
+  --ck-skeleton-base:#ffffff08;
+  --ck-skeleton-shine:#ffffff17;
+  --ck-popover-shadow-color:rgb(from var(--gray-100) r g b / 0.4);
+  --ck-tags-shadow-color:rgb(from var(--gray-100) r g b / 0.501961);
+  --ck-title-shine:#ffffffeb;
+  --ck-preparing-rose-core:rgba(244,114,182,.85);
+  --ck-preparing-rose-mid:rgba(244,114,182,.48);
+  --ck-preparing-rose-edge:rgba(244,114,182,.1);
+  --ck-preparing-rose-clear:rgba(244,114,182,0);
+  --ck-preparing-violet-core:rgba(167,139,250,.9);
+  --ck-preparing-violet-mid:rgba(167,139,250,.5);
+  --ck-preparing-violet-edge:rgba(167,139,250,.1);
+  --ck-preparing-violet-clear:rgba(167,139,250,0);
+  --ck-preparing-blue-core:rgba(77,130,255,.95);
+  --ck-preparing-blue-mid:rgba(77,130,255,.12);
+  --ck-preparing-blue-clear:rgba(77,130,255,0);
+  --ck-space-1:0.0625rem;
+  --ck-space-2:var(--spacing-0-5);
+  --ck-space-4:var(--spacing-1);
+  --ck-space-6:var(--spacing-1-5);
+  --ck-space-8:var(--spacing-2);
+  --ck-space-10:var(--spacing-2-5);
+  --ck-space-12:var(--spacing-3);
+  --ck-space-14:var(--spacing-3-5);
+  --ck-space-16:var(--spacing-4);
+  --ck-space-18:var(--spacing-4-5);
+  --ck-space-20:var(--spacing-5);
+  --ck-space-22:1.375rem;
+  --ck-space-24:var(--spacing-6);
+  --ck-space-28:var(--spacing-7);
+  --ck-space-32:var(--spacing-8);
+  --ck-radius-3:0.1875rem;
+  --ck-radius-4:var(--radius-base);
+  --ck-radius-6:var(--radius-md);
+  --ck-radius-8:var(--radius-lg);
+  --ck-radius-12:var(--radius-xl);
+  --ck-radius-16:1rem;
+  --ck-radius-999:62.4375rem;
+  --ck-font-size-12:var(--font-size-base);
+  --ck-font-size-14:var(--font-size-md);
+  --ck-font-size-16:var(--font-size-lg);
+  --ck-font-size-18:var(--font-size-xl);
+  --ck-font-size-24:var(--font-size-3xl);
+  --ck-line-height-20:1.25rem;
+  --ck-line-height-22:1.375rem;
+  --ck-line-height-24:1.5rem;
+  --ck-line-height-26:1.625rem;
+  --ck-line-height-36:2.25rem;
+  --ck-font-weight-400:var(--font-weight-normal);
+  --ck-font-weight-500:var(--font-weight-medium);
+  --ck-font-weight-700:var(--font-weight-bold);
+  --ck-menu-shadow:0 0.375rem 1.25rem var(--ck-menu-shadow-color);
+  --ck-popover-shadow:0 0.5rem 1.5rem var(--ck-popover-shadow-color);
+  --ck-tags-shadow:0 0.25rem 0.75rem var(--ck-tags-shadow-color);
+}
+
+/* ICT Select dependency closure; same dark scope as the framework. */
+.ck-root,.ck-tags-popover,.ck-overlay-track{
+  --radius-base:0.25rem;
+  --color-border:var(--gray-50);
+  --color-border-hover:var(--gray-05);
+  --brand-40:#2E86DE;
+  --color-border-focus:var(--brand-40);
+  --color-border-disabled:var(--gray-60);
+  --red-40:#E7434A;
+  --color-error:var(--red-40);
+  --red-30:#EE696F;
+  --color-error-hover:var(--red-30);
+  --gray-100:#000000;
+  --color-fill-subtle:rgb(from var(--gray-100) r g b / 0);
+  --yellow-40:#FCD72E;
+  --color-warning:var(--yellow-40);
+  --yellow-30:#FDE55C;
+  --color-warning-hover:var(--yellow-30);
+  --color-text-disabled:var(--gray-40);
+  --color-hover:rgb(from var(--gray-05) r g b / 0.2);
+  --color-fill-disabled-subtle:rgb(from var(--gray-05) r g b / 0.2);
+  --color-icon-disabled:var(--gray-40);
+  --font-size-md:0.875rem;
+  --font-size-base:0.75rem;
+  --radius-md:0.375rem;
+  --color-bg-4:var(--gray-70);
+  --shadow-base:0 0.25rem 0.75rem rgb(from var(--gray-100) r g b / 0.5);
+  --shadow-sm:0 0.0625rem 0.375rem rgb(from var(--gray-100) r g b / 0.5);
+  --color-select:rgb(from var(--brand-50) r g b / 0.4);
+  --color-text-on:var(--gray-0);
+  --brand-80:#002E6A;
+  --color-border-active:var(--brand-80);
+}
+
+.ck-root,.ck-tags-popover,.ck-overlay-track{
+  --red-50:#E02128;
+  --yellow-50:#FCC800;
+  --brand-05:#E6F2FD;
+  --brand-10:#B8D9F9;
+}
+
+.ck-root,.ck-tags-popover,.ck-overlay-track{
+  --color-icon-inverse:var(--gray-0);
+  --color-brand:var(--brand-50);
+  --ck-nav-selected-bg:var(--color-select);
+}
+
+.ck-root,.ck-tags-popover,.ck-overlay-track{--color-bg-3:var(--gray-80);--color-bg-5:rgb(from var(--gray-05) r g b / 0.1);}
+
+.ck-root,.ck-tags-popover,.ck-overlay-track{--color-bg-1:var(--gray-100);}
+
+.ck-root,.ck-tags-popover,.ck-overlay-track{--color-bg-2:var(--gray-90);}
+
+.ck-root{--color-border-separator-sbutle:rgb(from var(--gray-05) r g b / 0.1);}
+
+.ck-root{--ck-step-connector:var(--gray-60);}
+
+/* ICT primitive dimensions, copied with original names and values; no root-size media rules. */
+.ck-root,.ck-tags-popover,.ck-overlay-track{
+  --spacing-0-5:0.125rem;
+  --spacing-1:0.25rem;
+  --spacing-1-5:0.375rem;
+  --spacing-2:0.5rem;
+  --spacing-2-5:0.625rem;
+  --spacing-3:0.75rem;
+  --spacing-3-5:0.875rem;
+  --spacing-4:1rem;
+  --spacing-4-5:1.125rem;
+  --spacing-5:1.25rem;
+  --spacing-6:1.5rem;
+  --spacing-7:1.75rem;
+  --spacing-8:2rem;
+  --font-size-base:0.75rem;
+  --font-size-md:0.875rem;
+  --font-size-lg:1rem;
+  --font-size-xl:1.125rem;
+  --font-size-3xl:1.5rem;
+  --radius-base:4px;
+  --radius-md:6px;
+  --radius-lg:8px;
+  --radius-xl:12px;
+  --font-weight-normal:400;
+  --font-weight-medium:500;
+  --font-weight-bold:700;
+}
+
+.ck-root,.ck-tags-popover,.ck-overlay-track{--color-bg-6:rgb(from var(--gray-05) r g b / 0.1);--font-size-2xl:1.25rem;}
+
+.ck-root{--ck-parameter-bg:rgb(from var(--brand-50) r g b / 0.1);--ck-parameter-placeholder:var(--brand-20);}

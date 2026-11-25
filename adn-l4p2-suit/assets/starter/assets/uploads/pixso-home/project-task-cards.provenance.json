@@ -1,0 +1,24 @@
+{
+  "sourceProject": "FabricAI-Implementation",
+  "kind": "local-project-demo-snapshot",
+  "capturedAt": "2026-11-16T07:35:34.555Z",
+  "files": [
+    {
+      "file": "preview/src/mock/task-registry.js",
+      "sha256": "374847bee2a5a5f49ebc99fec205d41a2beffad171641c1f42083c194ba65624"
+    },
+    {
+      "file": "preview/src/components/network-agent-dashboard/index.jsx",
+      "sha256": "97f09f0595dd28a3c746275e95a4fc7a84d9010c60d397dd94ea2505002e75aa"
+    },
+    {
+      "file": "preview/src/components/network-agent-dashboard/index.css",
+      "sha256": "fce1c3b01e0a0d8f6060dbc1ba4786dc4b9765cb6ba882c5ce47e219c4573eb2"
+    },
+    {
+      "file": "preview/src/views/cockpit/light-theme.css",
+      "sha256": "4c8588c8177acb4a630541f8235fdc80f72acd45fe3a2b327bb5e37c6b3a677e"
+    }
+  ],
+  "notes": "智慧任务统计模块和关注任务采用项目数据与样式。故障23是源项目独立演示分布12/8/2/1/0，不等于台账里的3条故障明细；检查3/8、生成1/293来自项目初始309条台账，冻结演示时钟，不导入原项目自动推进。"
+}

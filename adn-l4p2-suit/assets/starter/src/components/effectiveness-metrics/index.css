@@ -1,0 +1,108 @@
+/* Pixso 首页全部参考图 / 数据总览 13:359657. Native desktop frame: 1232×130. */
+.pc-layout .effectiveness-metrics{position:absolute;isolation:isolate;overflow:hidden;z-index:3;top:24px;left:calc(var(--dashboard-width) + 24px);right:24px;width:auto;min-height:130px;box-sizing:border-box;margin:0;padding:var(--spacing-4);background:var(--gray-80);border-radius:1rem;color:var(--gray-0);container:metrics-panel / inline-size;text-shadow:0 1px 6px #0008;outline:none}
+.effectiveness-border-beam{position:absolute!important;inset:0!important;z-index:2;width:100%!important;height:100%!important;border-radius:1rem;pointer-events:none;opacity:0;transition:opacity .24s ease}
+.effectiveness-metrics:hover .effectiveness-border-beam,.effectiveness-metrics:focus-visible .effectiveness-border-beam{opacity:1}
+.effectiveness-metrics:focus-visible{outline:1px solid #d37cff;outline-offset:2px}
+.effectiveness-metrics h2{margin:0;font-size:var(--adn-home-font-group-title);font-weight:var(--adn-home-weight-title);line-height:var(--adn-home-line-group-title);color:var(--adn-home-text)}
+.effectiveness-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3)}
+.effectiveness-scope{font-size:var(--font-size-base);color:var(--adn-home-muted)}
+.effectiveness-metrics-grid{display:grid;grid-template-columns:minmax(0,534fr) 1px minmax(0,445fr);column-gap:clamp(var(--spacing-6),9.2cqw,6.875rem);align-items:center;min-height:64px;margin-top:var(--spacing-2);min-width:0}
+.effectiveness-metric-group{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-6);min-width:0;height:64px}
+.effectiveness-group-divider{display:block;width:1px;height:42px;border-radius:var(--radius-base);background:#f3f3f333}
+.effectiveness-metric{display:flex;align-items:center;gap:var(--spacing-2);min-width:0;flex:none;height:64px}
+.effectiveness-metric-copy{display:flex;flex-direction:column;justify-content:center;flex:none;min-width:0;height:54px}
+.effectiveness-metric-copy strong{display:flex;align-items:baseline;gap:var(--spacing-1);font-size:var(--adn-home-font-number);font-weight:var(--adn-home-weight-number);line-height:var(--adn-home-line-number);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--adn-home-text)}
+.effectiveness-metric-copy strong>span{font-size:var(--font-size-base);font-weight:var(--font-weight-medium);line-height:1.25rem;color:var(--gray-20)}
+.effectiveness-metric-copy>span{display:flex;align-items:center;gap:var(--spacing-1);font-size:var(--adn-home-font-label);font-weight:var(--adn-home-weight-title);line-height:var(--adn-home-line-body);color:var(--adn-home-muted);white-space:nowrap}
+.effectiveness-metric-copy>span img{width:14px;height:14px;flex:none}
+.effectiveness-workflow{width:322px}.effectiveness-compliance{width:233px}
+.effectiveness-distribution{display:block;width:142.65px;height:52px;flex:none;max-width:none}
+.effectiveness-trend{display:block;align-self:flex-start;width:101px;height:69.784px;flex:none;max-width:none}
+@container metrics-panel (max-width:1050px){
+ .effectiveness-metrics-grid{display:flex;flex-direction:column;gap:var(--spacing-4);align-items:center}
+ .effectiveness-metric-group{width:min(100%,534px);flex:none}
+ .effectiveness-metric-group:last-child{width:min(100%,445px)}
+ .effectiveness-group-divider{width:42px;height:1px;flex:none}
+}
+@container metrics-panel (max-width:480px){
+ .effectiveness-metric-group{gap:var(--spacing-4);flex-wrap:wrap;height:auto;justify-content:flex-start}
+ .effectiveness-metric-group:last-child{width:100%}
+}
+
+.effectiveness-workflow>.effectiveness-metric-copy{width:172px}
+.effectiveness-compliance>.effectiveness-metric-copy{width:124px}
+.effectiveness-ring-chart{display:flex;flex:none;align-items:center;gap:var(--spacing-3);max-width:100%}
+.effectiveness-ring-chart>:is(svg,img){display:block;width:49px;height:49px;flex:none}
+.effectiveness-ring-legend{display:grid;gap:var(--spacing-0-5);margin:0;padding:0;list-style:none;font-size:var(--adn-home-font-caption);line-height:var(--adn-home-line-caption);color:var(--adn-home-muted)}
+.effectiveness-ring-legend li{display:flex;align-items:center;gap:var(--spacing-1);white-space:nowrap}
+.effectiveness-ring-legend i{width:7px;height:7px;border-radius:var(--radius-full);flex:none}
+.effectiveness-ring-legend b{margin-left:auto;font-weight:var(--adn-home-weight-title);color:var(--adn-home-text)}
+
+.has-leading-trend .effectiveness-metrics-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-6)}
+.has-leading-trend .effectiveness-metric-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-6);width:100%;align-items:center}
+.has-leading-trend .effectiveness-group-divider{position:absolute;inset-inline-start:50%;transform:translateX(-50%)}
+.has-leading-trend .effectiveness-workflow{width:auto}
+.has-leading-trend .effectiveness-workflow>.effectiveness-metric-copy{width:auto}
+.has-leading-trend .effectiveness-metric-group:first-child .effectiveness-compliance{width:auto}
+.has-leading-trend .effectiveness-metric-group:first-child .effectiveness-compliance>.effectiveness-metric-copy{width:auto}
+.has-leading-trend .effectiveness-metric-group:first-child .effectiveness-trend{width:108px;height:auto;align-self:center}
+@container metrics-panel (max-width:1120px){
+ .has-leading-trend .effectiveness-metrics-grid{grid-template-columns:minmax(0,1fr);row-gap:var(--spacing-3)}
+ .has-leading-trend .effectiveness-group-divider{position:static;width:100%;height:1px;transform:none}
+ .has-leading-trend .effectiveness-metric-group,.has-leading-trend .effectiveness-metric-group:last-child{width:100%;height:auto}
+}
+@container metrics-panel (max-width:540px){
+ .has-leading-trend .effectiveness-metric-group{grid-template-columns:minmax(0,1fr);row-gap:var(--spacing-3)}
+}
+@media(prefers-reduced-motion:reduce){.effectiveness-border-beam{display:none;transition:none}}
+
+/* White data-center homepage: three source metric groups, without invented series. */
+.is-design-reference .effectiveness-metrics-grid{display:grid;grid-template-columns:minmax(0,345fr) minmax(0,244fr) minmax(0,503fr);gap:var(--spacing-6)}
+.is-design-reference .effectiveness-metric{width:auto;height:auto;min-height:64px;min-width:0;gap:var(--spacing-3)}
+.is-design-reference .effectiveness-metric-copy{width:auto;flex:none}
+.is-design-reference .effectiveness-metric-copy strong>span{font-size:var(--adn-home-font-caption);line-height:var(--adn-home-line-caption)}
+.effectiveness-reference-chart{min-width:0;flex:1;display:flex;align-items:center;gap:var(--spacing-2)}
+.effectiveness-reference-chart>img{display:block;min-width:0;width:100%;height:auto;max-height:60px}
+.effectiveness-reference-chart.distribution{flex:none}
+.effectiveness-reference-chart.distribution>img{width:49px;height:49px;flex:none}
+.effectiveness-reference-chart ul{margin:0;padding:0;list-style:none;font-size:var(--adn-home-font-label);line-height:var(--adn-home-line-body);font-weight:var(--adn-home-weight-title);color:var(--adn-home-muted)}
+.effectiveness-reference-chart li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.effectiveness-reference-chart li i{width:6px;height:6px;border-radius:50%;flex:none}
+.effectiveness-reference-chart li b{font-weight:var(--adn-home-weight-title);color:var(--adn-home-text);margin-left:auto}
+.effectiveness-reference-chart.bar{flex-direction:column;align-items:stretch;gap:8px}
+.effectiveness-reference-chart.bar>img{height:6px;object-fit:fill}
+.is-design-reference .effectiveness-reference-chart.bar ul{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:0 var(--spacing-2)}
+@container metrics-panel (max-width:1050px){
+ .is-design-reference .effectiveness-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+ .is-design-reference .effectiveness-metric:last-child{grid-column:1/-1}
+}
+@container metrics-panel (max-width:600px){
+ .is-design-reference .effectiveness-metrics-grid{grid-template-columns:minmax(0,1fr)}
+ .is-design-reference .effectiveness-reference-chart.bar ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--spacing-3)}
+}
+
+/* Fault design snapshot: right side is handling mode + fault categories. */
+.is-fault-reference .effectiveness-metrics-grid{grid-template-columns:minmax(0,370fr) 1px minmax(0,780fr);column-gap:var(--spacing-6)}
+.is-fault-reference .effectiveness-metric-group{gap:var(--spacing-4);width:100%;height:auto;min-height:64px}
+.is-fault-reference .effectiveness-workflow{width:auto;gap:var(--spacing-2)}
+.is-fault-reference .effectiveness-workflow>.effectiveness-metric-copy{width:auto}
+.is-fault-reference .effectiveness-distribution{width:110px;height:52px}
+.is-fault-reference .effectiveness-metric-group:last-child{display:grid;grid-template-columns:minmax(216px,.95fr) minmax(0,2.05fr);gap:var(--spacing-6)}
+.is-fault-reference .effectiveness-category{width:100%;min-width:0;gap:var(--spacing-4)}
+.effectiveness-category-chart{position:relative;display:grid;grid-template-rows:32px auto;flex:1;min-width:0;min-height:54px;color:var(--chart-label,var(--adn-home-muted))}
+.effectiveness-category-track{display:flex;align-items:center;min-width:0}
+.effectiveness-category-bar{display:flex;gap:var(--spacing-1);width:100%;height:var(--spacing-1)}
+.effectiveness-category-bar>span{display:block;min-width:var(--spacing-1);border-radius:var(--radius-xs)}
+.effectiveness-category-chart ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--spacing-0-5) var(--spacing-2);margin:0;padding:0;list-style:none;font-size:var(--adn-home-font-label);line-height:var(--adn-home-line-body);font-weight:var(--adn-home-weight-title)}
+.effectiveness-category-chart li{display:flex;align-items:center;gap:var(--spacing-0-5);white-space:nowrap}
+.effectiveness-category-chart li i{width:var(--spacing-1);height:var(--spacing-1);border-radius:var(--radius-full);flex:none}
+.effectiveness-category-chart li b{font-weight:var(--font-weight-medium)}
+.effectiveness-category-empty{position:absolute;inset:0;display:grid;place-items:center;font-size:var(--font-size-base)}
+@container metrics-panel (max-width:1100px){
+ .is-fault-reference .effectiveness-metrics-grid{display:flex;flex-direction:column;gap:var(--spacing-4);align-items:stretch}
+ .is-fault-reference .effectiveness-group-divider{align-self:center}
+ .is-fault-reference .effectiveness-metric-group:last-child{width:100%}
+}
+@container metrics-panel (max-width:650px){
+ .is-fault-reference .effectiveness-metric-group:last-child{grid-template-columns:minmax(0,1fr)}
+}

@@ -1,0 +1,45 @@
+{
+  "source": "awaken_dark_180.webp",
+  "source_sha256": "2f7de091092850ffe92c920bf581bdeb867f731f5c82d79f41b3340478d9e3a7",
+  "source_frames": 286,
+  "source_duration_ms": 5860,
+  "retained_source_frames_zero_based": [
+    30,
+    261
+  ],
+  "method": "Lossless RIFF/ANMF remux; original compressed frame payloads unchanged; transparent ANIM background.",
+  "width": 180,
+  "height": 180,
+  "frames": 232,
+  "duration_ms": 4640,
+  "loop": 0,
+  "validation": {
+    "decoded_visible_pixels_match_source": true,
+    "decoded_rgba_byte_exact": true,
+    "first_frame_independent_no_blend": true,
+    "alpha_threshold": 128,
+    "first_bbox": [
+      28,
+      28,
+      152,
+      150
+    ],
+    "last_bbox": [
+      27,
+      27,
+      153,
+      149
+    ],
+    "maximum_frame_bbox_size": [
+      142,
+      137
+    ],
+    "union_bbox": [
+      18,
+      21,
+      162,
+      158
+    ]
+  },
+  "output_sha256": "3b092958f5a5e0a1919429e86cb15526cb34ea6dd0c3ad8bc24d9417b2d36b67"
+}

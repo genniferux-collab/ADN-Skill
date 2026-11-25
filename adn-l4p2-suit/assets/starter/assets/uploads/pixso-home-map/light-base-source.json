@@ -1,0 +1,50 @@
+{
+  "fileKey": "EK7Fip1D5gCfj8ZkWp3wzQ",
+  "frameId": "3:83086",
+  "digitalMapId": "3:83088",
+  "nativeBaseNodeId": "3:83091",
+  "geographyNodeId": "3:83094",
+  "sourceBaseRect": {
+    "x": -668.1552734375,
+    "y": -276.74407958984375,
+    "width": 2540.14990234375,
+    "height": 1427.593994140625
+  },
+  "sourceGeographyFrameRect": {
+    "x": -79,
+    "y": -11,
+    "width": 1398,
+    "height": 1009
+  },
+  "nativeSvgFrameOrigin": [
+    3.729248,
+    2.130371
+  ],
+  "nativeSvgViewBox": "0 0 1403.78 1013.13",
+  "registeredGeographyOrigin": [
+    -39.76757846875002,
+    -25.10223415624998
+  ],
+  "projectionOffset": [
+    42.96166953124998,
+    -11.97186315624998
+  ],
+  "sourceBaseSha256": "40e87df452ee2254a748929f9e741b6c253a536914c6615a839fb6882039f940",
+  "sourceGeographySha256": "ddebbea3b2605253bfe3cbdbc7a4a497104a818dc47fc5d044deb8ca669636c9",
+  "sourceHiddenUnderpaint": "#D5E4FA",
+  "visibleOcean": "#E6EFFC",
+  "vectorLand": "#E7ECF1",
+  "vectorBoundary": "#9AC2F5",
+  "nativeStrokeWidthCounts": {
+    "0.5": 31,
+    "2.0": 2,
+    "1.0": 10
+  },
+  "geographyOpacity": 0.8,
+  "notes": [
+    "Source geography copied as native SVG via the Pixso editor; all original contour geometry and 0.5/1/2px stroke hierarchy retained.",
+    "Native image241 PNG is unchanged; no tint filter.",
+    "Only geography has the source frame opacity 0.8; business routes, stations, popups and controls remain independent.",
+    "Established source-to-logical translation preserves all existing business anchors."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A87009",
+  "fileKey": "EK7Fip1D5gCfj8ZkWp3wzQ",
+  "panelNode": "3:87009",
+  "artNode": "3:87108",
+  "exportedAt": "2026-11-16",
+  "format": "PNG",
+  "scale": 4,
+  "transparent": true,
+  "pixelWidth": 624,
+  "pixelHeight": 611,
+  "sourceFrame": {
+    "width": 121.939056,
+    "height": 124,
+    "x": 397,
+    "y": 8
+  },
+  "frameOffsetInExport": {
+    "x": 2.755493,
+    "y": 19.308716
+  },
+  "displayExport": {
+    "width": 156,
+    "height": 152.75
+  },
+  "sha256": "bc0973076ff257e8d3fc29f4f7f3ed2fed7b6d2680c52c8dd67f9dd12f1f611d"
+}

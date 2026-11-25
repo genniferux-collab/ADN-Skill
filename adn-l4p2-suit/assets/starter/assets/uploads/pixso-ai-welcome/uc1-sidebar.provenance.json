@@ -1,0 +1,12 @@
+{
+  "reference": "https://pixso.net/app/design/v0ssSa5uEPmc2W4raTIzdA?page-id=0%3A1&item-id=2%3A272089",
+  "page": "UC1-3",
+  "node": "2:272089",
+  "brandSourceNode": "2:1296260",
+  "geometry": "592x1032 sidebar; Aico 140x60 at x226,y170; four scenario cards 472x76 with 12px gaps",
+  "lightAdaptation": "Only the root wordmark path fill changes to #191919; all path data and orb colors retained.",
+  "sha256": {
+    "brand.svg": "5e42fd65c89539e918ab5c5cc5f05b4a1db26b712a6896b025f60472d597c5c4",
+    "brand-light.svg": "d6b5f560a95b4e74a6b0317faa16ffb89aee64a42d0b4ac7bf4827d4fa485c94"
+  }
+}

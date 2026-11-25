@@ -1,0 +1,745 @@
+{
+  "key": "pixso-light-3-83086",
+  "fileKey": "EK7Fip1D5gCfj8ZkWp3wzQ",
+  "frameId": "3:83086",
+  "sourceNodes": [
+    "3:83258",
+    "3:83299",
+    "3:83308"
+  ],
+  "logicalSize": [
+    1354.487061,
+    1000.278442
+  ],
+  "counts": {
+    "normalRoutes": 40,
+    "outerBranches": 8,
+    "internalBranches": 12,
+    "aggregates": 4,
+    "quantityLabels": 0,
+    "smallDots": 2
+  },
+  "excludedHiddenQuantityIds": [
+    "3:83309",
+    "3:83326",
+    "3:83327",
+    "3:83328",
+    "3:83330",
+    "3:83331"
+  ],
+  "excludedAnomalyIds": [
+    "3:83372",
+    "3:83375",
+    "3:83378",
+    "3:83408",
+    "3:83416",
+    "3:83424"
+  ],
+  "sourceDigitalMapAbsoluteOrigin": [
+    -3532.0,
+    1090
+  ],
+  "projectionOffset": [
+    42.96166953124998,
+    -11.97186315624998
+  ],
+  "sourceDataCenterAnchors": {
+    "xisanqi": [
+      903.22998046875,
+      438.23291015625
+    ],
+    "jiading": [
+      995.22900390625,
+      684.232177734375
+    ],
+    "waigaoqiao": [
+      1034.796875,
+      700.4052734375
+    ]
+  },
+  "retainedBusinessDataCenterAnchors": {
+    "xisanqi": [
+      946.19165,
+      426.261047
+    ],
+    "jiading": [
+      1012.19067,
+      672.260315
+    ],
+    "waigaoqiao": [
+      1103.75854,
+      688.433411
+    ]
+  },
+  "endpointShifts": {
+    "xisanqi": [
+      0.0,
+      0.0
+    ],
+    "jiading": [
+      -26.000003437500027,
+      4.218749722895154e-07
+    ],
+    "waigaoqiao": [
+      25.999995468750058,
+      7.187499591054802e-07
+    ]
+  },
+  "anchoredEndpointCounts": {
+    "xisanqi": 11,
+    "jiading": 12,
+    "waigaoqiao": 18
+  },
+  "endpointAdjustments": [
+    {
+      "nodeId": "3:83259",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 13.684474128670635,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83260",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 17.557340953768392,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83261",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 17.77005383750366,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83262",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 17.770524756341008,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83263",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "jiading",
+          "sourceDistance": 7.56180162652361,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83264",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 16.368918571239462,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83265",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 12.784080007362187,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83266",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 12.78374649249121,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83267",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 12.783971602000525,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83268",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 12.884550837664893,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83269",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 13.755462550281225,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83270",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 13.004262312898739,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83271",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 12.883839900564405,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83272",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "xisanqi",
+          "sourceDistance": 15.305804918003389,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83273",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 16.817656970504373,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83274",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 18.43810264766302,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83275",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 13.84023122436181,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83276",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "xisanqi",
+          "sourceDistance": 10.328703204776886,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83277",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "xisanqi",
+          "sourceDistance": 12.658982300464647,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83278",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 12.08098570637694,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83279",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 12.082370747120157,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83280",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 12.082799475759158,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83281",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 12.081793707835137,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83282",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 12.081991477429714,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83283",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "jiading",
+          "sourceDistance": 12.082848911879227,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83284",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 7.856760018484232,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83285",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "xisanqi",
+          "sourceDistance": 6.176266833909515,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83286",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "xisanqi",
+          "sourceDistance": 6.17687772008737,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83287",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "xisanqi",
+          "sourceDistance": 6.1769822633997205,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83288",
+      "adjustments": [
+        {
+          "end": 0,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 7.03360318966395,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        },
+        {
+          "end": 1,
+          "centerId": "xisanqi",
+          "sourceDistance": 17.155647105443133,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83289",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "xisanqi",
+          "sourceDistance": 16.78600546367883,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83290",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "xisanqi",
+          "sourceDistance": 1.2408642571019697,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83291",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "xisanqi",
+          "sourceDistance": 18.28654684832269,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83292",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "jiading",
+          "sourceDistance": 9.86585924566346,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83293",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 15.276296988447868,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83294",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 15.276039126124969,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83295",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "waigaoqiao",
+          "sourceDistance": 15.276086178052045,
+          "delta": [
+            25.999995468750058,
+            7.187499591054802e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83296",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "jiading",
+          "sourceDistance": 10.241893615554547,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83297",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "xisanqi",
+          "sourceDistance": 6.161400053533972,
+          "delta": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3:83298",
+      "adjustments": [
+        {
+          "end": 1,
+          "centerId": "jiading",
+          "sourceDistance": 6.0848180492254755,
+          "delta": [
+            -26.000003437500027,
+            4.218749722895154e-07
+          ]
+        }
+      ]
+    }
+  ],
+  "restoredNativeBranchGlyphs": 0,
+  "branchBuildingSourceVisibility": {
+    "instanceId": "3:83300",
+    "buildingPathId": "I3:83300;3:120683",
+    "visible": false,
+    "opacity": 1,
+    "verification": "Direct Plugin API readback and 160px PNG export show only the source green point"
+  },
+  "normalRouteOpacity": 0.5,
+  "normalRouteStrokeWidth": 1,
+  "normalRouteColor": "#09AA71",
+  "sourceLayerOrigins": {
+    "3:83299": [
+      254.5,
+      250
+    ],
+    "3:83308": [
+      569.22802734375,
+      337.23291015625
+    ]
+  },
+  "sourceExportRenderSizes": {
+    "3:83258": "0 0 934.487 715.008",
+    "3:83299": "0 0 951 619",
+    "3:83308": "0 0 500.916 533.172"
+  },
+  "notes": [
+    "The current source has nine visible quantity badges: eight frame badges and visible instance 3:83329.",
+    "Branch geometry is translated from the current source; only route endpoints inside the three source DC disks follow existing business anchors. Link quantity capsules are explicitly removed by user request.",
+    "Existing Jiading and Waigaoqiao anchors retain their prior -26/+26 horizontal separation.",
+    "The source frame 3:83308 exports visible overflow to height 533.172; do not crop it to its declared frame height 463.313.",
+    "All nine link quantity capsules and their empty blur export wrappers are excluded from the final SVG by explicit user override; circular aggregates remain.",
+    "Native small-branch building glyphs are hidden in the current source; their exported opacity-zero paths remain excluded. A direct Plugin API readback and enlarged PNG confirm green-point rendering."
+  ],
+  "sourceCounts": {
+    "normalRoutes": 40,
+    "outerBranches": 8,
+    "internalBranches": 12,
+    "aggregates": 4,
+    "quantityLabels": 9,
+    "smallDots": 2
+  },
+  "renderedCounts": {
+    "normalRoutes": 40,
+    "outerBranches": 8,
+    "internalBranches": 12,
+    "aggregates": 4,
+    "quantityLabels": 0,
+    "smallDots": 2
+  },
+  "sourceQuantityLabelIds": [
+    "3:83310",
+    "3:83312",
+    "3:83314",
+    "3:83316",
+    "3:83318",
+    "3:83320",
+    "3:83322",
+    "3:83324",
+    "3:83329"
+  ],
+  "quantityLabelIds": [],
+  "userOverrides": [
+    {
+      "rule": "remove-link-quantity-capsules",
+      "sourceCount": 9,
+      "renderedCount": 0,
+      "removedSourceNodeIds": [
+        "3:83310",
+        "3:83312",
+        "3:83314",
+        "3:83316",
+        "3:83318",
+        "3:83320",
+        "3:83322",
+        "3:83324",
+        "3:83329"
+      ],
+      "reason": "Explicit user request: 链路上的胶囊删除，不需要"
+    }
+  ]
+}
