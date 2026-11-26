@@ -46,6 +46,8 @@
 
 2.0.0 统一版的 LUI、步骤／产物、公共动效及详情专项规范来源为用户提供的 `cockpit-3-framework` 3.2.91 包（2026-11-18 导入，原基线说明为 2026-10-29 framework updates; adaptive LUI）。只提取事件工作区及其依赖；旧独立 Shell 不接入套件公共导航。
 
+2026-11-26 按独立详情收尾版本 [v3.2.92](https://github.com/1564252776-dev/Cockpit-3.0-Framework/tree/v3.2.92/cockpit-3-framework) 对齐生成占位、画布产物排布、七枚浅色图标、正文显现和浅色步骤扫光。后续详情改动在融合版的事件工作区和 `references/detail/` 维护。
+
 详情组件保留在 `assets/starter/src/event-framework`，图标、引导素材及效果位于 `assets/starter/assets/event-framework`。相同运行库、三档字体及可复用文件由套件统一引用；原始许可随资源保留。该来源不包含真实步骤台账、报告业务正文或业务后端；首页记录未提供真实详情时不补造流程。
 
 ## 2.0.1 模块与浅色角色校正

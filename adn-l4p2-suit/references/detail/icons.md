@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | artifact | assets/event-framework/icons/artifact.svg | generic artifact #DFDFDF |
 | assistant | assets/event-framework/icons/assistant.png | shell-assistant.png |
-| attachment | assets/event-framework/icons/attachment.svg | lui-input-actions.svg |
+| attachment | 深色 attachment.svg，浅色 attachment-light.svg | 原始 SVG |
 | back | assets/event-framework/icons/back.svg | lui-back.svg |
 | brand | assets/event-framework/icons/brand.svg | shell-brand.svg |
 | chat | assets/event-framework/icons/chat.svg | shell-chat.svg |
@@ -16,23 +16,23 @@
 | command-check | assets/event-framework/icons/command-check.svg | lui-command-check.svg |
 | command-document | assets/event-framework/icons/command-document.svg | lui-command-document.svg |
 | completed | assets/event-framework/icons/completed.svg | lui-completed.svg |
-| copy | assets/event-framework/icons/copy.svg | lui-response-tools.svg |
-| dislike | assets/event-framework/icons/dislike.svg | lui-response-tools.svg |
+| copy | 深色 copy.svg，浅色 copy-light.svg | 原始 SVG |
+| dislike | 深色 dislike.svg，浅色 dislike-light.svg | 原始 SVG |
 | expand | assets/event-framework/icons/expand.svg | canvas-area original path |
 | file | assets/event-framework/icons/file.svg | lui-report-file.svg |
 | help | assets/event-framework/icons/help.svg | shell-help.svg |
 | home | assets/event-framework/icons/home.svg | shell-home.svg |
 | info | assets/event-framework/icons/info.svg | lui-disclaimer.svg |
-| like | assets/event-framework/icons/like.svg | lui-response-tools.svg |
+| like | 深色 like.svg，浅色 like-light.svg | 原始 SVG |
 | locate | assets/event-framework/icons/locate.svg | lui-step-locate.svg |
 | menu | assets/event-framework/icons/menu.svg | shell-menu.svg |
-| microphone | assets/event-framework/icons/microphone.svg | lui-input-actions.svg |
+| microphone | 深色 microphone.svg，浅色 microphone-light.svg | 原始 SVG |
 | more | assets/event-framework/icons/more.svg | lui-more.svg |
 | navigation | assets/event-framework/icons/navigation.svg | shell-navigation.svg |
 | open-tab | assets/event-framework/icons/open-tab.svg | artifact-open-tab.svg |
-| panorama | assets/event-framework/icons/ic_ict_deployment.svg | 用户2026-10-29确认的全景画布固定图标，14×14 |
+| panorama | 深色 ic_ict_deployment.svg，浅色 ic_ict_deployment-light.svg | 原始 SVG |
 | processing | assets/event-framework/icons/result_dark_180.webp | 用户提供深色进行中动效 |
-| regenerate | assets/event-framework/icons/regenerate.svg | lui-response-tools.svg |
+| regenerate | 深色 regenerate.svg，浅色 regenerate-light.svg | 原始 SVG |
 | remarks | assets/event-framework/icons/ic_public_remarks.svg | Pixso 浅色「意图响应阶段-过程」会话卡 3:93286 / 3:93356 |
 | resource | assets/event-framework/icons/resource.svg | shell-resource.svg |
 | restore | assets/event-framework/icons/restore.svg | canvas-area original path |
@@ -53,9 +53,9 @@ artifact为通用系统产物图标；file为兼容资源。结论卡片及同�
 画布卡片右新开页签：图标与点击区均14×14。标题栏的放大/还原是20，二者不可混淆。
 思考光云资源在assets/effects/generating-glow.svg；可选流光依赖及LICENSE在assets/runtime/border-beam。
 
-全景画布panorama使用原工程实心版：上方横条、下方左窄右宽分区；不可替换成Lucide线框三个矩形版。
+全景画布保留各主题原始的 14×14px SVG 轮廓。
 
-全景画布图标固定为用户提供的ic_ict_deployment.svg；panorama.svg保留相同原图作为旧路径兼容副本。
+panorama.svg 保留为深色图标的兼容资源；主题资产见上表。
 
 「信秒贷业务会话详情」「IFIT会话信息」标题使用 Pixso 原始 14px 会话线框资产。故障记录画布中的「事件线索」和状态对应的核验建议使用同一图标及产物标题组件。思考节点保留 `thought.svg` 和次要图标色。多色步骤状态及质感结论产物沿用原始资产颜色。[Pixso 意图响应阶段-过程](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A91855)
 

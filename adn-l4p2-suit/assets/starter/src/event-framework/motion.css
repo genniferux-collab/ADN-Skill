@@ -3,7 +3,7 @@
 .ck-motion-title.is-streaming:after{content:attr(data-text);content:attr(data-text) / '';position:absolute;inset:0;color:transparent;background:linear-gradient(90deg,transparent 38%,var(--ck-title-shine) 50%,transparent 62%) 100% 0/300% 100% no-repeat;background-clip:text;-webkit-background-clip:text;animation:ck-title-sweep 1.6s linear infinite;pointer-events:none}
 .ck-step.is-running{animation:ck-step-appear .38s cubic-bezier(.22,1,.36,1) both}
 .ck-stream-text>span{min-width:0;overflow-wrap:break-word}
-.ck-stream-unit{display:inline;animation:ck-word-appear .3s cubic-bezier(.22,1,.36,1) both}
+.ck-stream-unit{display:inline;animation:ck-word-appear .42s cubic-bezier(.22,1,.36,1) both}
 .ck-stream-caret{display:inline-block;width:0.3125rem;height:0.3125rem;vertical-align:.08em;margin-left:var(--spacing-1);border-radius:50%;background:var(--ck-icon-primary);animation:ck-stream-pulse 1s ease-in-out infinite}
 .ck-motion-height{overflow:clip;transition:height .36s cubic-bezier(.22,1,.36,1)}
 .ck-motion-inner{display:flow-root}
@@ -17,7 +17,7 @@
 @keyframes ck-title-appear{from{opacity:0;transform:none}to{opacity:1;transform:translateY(0)}}
 @keyframes ck-step-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ck-title-sweep{from{background-position:100% 0}to{background-position:0% 0}}
-@keyframes ck-word-appear{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:blur(0)}}
+@keyframes ck-word-appear{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
 @keyframes ck-stream-pulse{50%{opacity:.4;transform:scale(.6)}}
 @media(prefers-reduced-motion:reduce){.ck-step.is-running,.ck-motion-title,.ck-stream-unit,.ck-stream-caret,.ck-generating-cloud{animation:none!important}.ck-motion-title.is-streaming:after{display:none}.ck-motion-height{transition:none}}
 

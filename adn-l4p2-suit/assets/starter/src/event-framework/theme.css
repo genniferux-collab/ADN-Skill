@@ -49,7 +49,7 @@ html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){
   --ck-highlight-fill:rgba(0,103,209,.06);
   --ck-skeleton-base:var(--color-fill);
   --ck-skeleton-shine:rgba(25,25,25,.12);
-  --ck-title-shine:rgba(25,25,25,.7);
+  --ck-title-shine:rgba(255,255,255,.82);
   --ck-tags-shadow-color:rgb(from var(--gray-100) r g b / 0.16);
 }
 .ck-root{color-scheme:dark}
@@ -57,6 +57,23 @@ html:not(.dark) .ck-root{color-scheme:light}
 html:not(.dark) .ck-tab.is-active{color:var(--ck-text)}
 
 html:not(.dark) .ck-root{--ck-nav-selected-bg:var(--color-select)}
+
+/* Original light artwork for the detail toolbar and panorama tab. */
+html:not(.dark) .ck-mask-icon[data-icon="regenerate"] { --ck-action-mask: url("./assets/event-framework/icons/regenerate-light.svg"); }
+html:not(.dark) .ck-mask-icon[data-icon="copy"] { --ck-action-mask: url("./assets/event-framework/icons/copy-light.svg"); }
+html:not(.dark) .ck-mask-icon[data-icon="like"] { --ck-action-mask: url("./assets/event-framework/icons/like-light.svg"); }
+html:not(.dark) .ck-mask-icon[data-icon="dislike"] { --ck-action-mask: url("./assets/event-framework/icons/dislike-light.svg"); }
+html:not(.dark) .ck-mask-icon[data-icon="attachment"] { --ck-action-mask: url("./assets/event-framework/icons/attachment-light.svg"); }
+html:not(.dark) .ck-mask-icon[data-icon="microphone"] { --ck-action-mask: url("./assets/event-framework/icons/microphone-light.svg"); }
+html:not(.dark) .ck-mask-icon[data-icon="panorama"] { --ck-action-mask: url("./assets/event-framework/icons/ic_ict_deployment-light.svg"); }
+html:not(.dark) .ck-mask-icon:is([data-icon="regenerate"], [data-icon="copy"], [data-icon="like"], [data-icon="dislike"], [data-icon="attachment"], [data-icon="microphone"], [data-icon="panorama"]) {
+  mask-image: var(--ck-action-mask) !important;
+  -webkit-mask-image: var(--ck-action-mask) !important;
+}
+html:not(.dark) .ck-composer-actions .ck-mask-icon:is([data-icon="attachment"], [data-icon="microphone"]) {
+  mask-size: 1.25rem;
+  -webkit-mask-size: 1.25rem;
+}
 
 /* ICT linear assets for light navigation. */
 html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="home"]{mask-image:url('./assets/event-framework/icons/home-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/home-light.svg')!important}
@@ -121,9 +138,7 @@ html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not
   --ck-process-rose:#F56796;
   --ck-process-orange:#FF935C;
   --ck-process-accent:conic-gradient(from -90deg,var(--ck-process-violet),var(--ck-process-rose) 29%,var(--ck-process-orange) 50%,var(--ck-process-blue) 78%,var(--ck-process-violet));
-  --ck-process-preparing-height:17.5rem;
   --ck-step-connector:var(--ck-process-border);
-  --ck-title-shine:var(--brand-20);
 }
 
 html:not(.dark) .ck-event[data-phase="running"] .ck-step-heading>button:first-child{
@@ -139,73 +154,6 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
 html:not(.dark) .ck-event[data-phase="running"] .ck-canvas-step-heading h2{
   color:var(--ck-secondary);
 }
-html:not(.dark) .ck-event[data-phase="running"] .ck-artifact-slot[data-compact] .ck-demo-content{
-  min-height:0;
-}
-
-@container ck-canvas (min-width: 740px){
-  html:not(.dark) .ck-event[data-phase="running"] .ck-canvas-step{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:var(--spacing-4);
-  }
-  html:not(.dark) .ck-event[data-phase="running"] .ck-canvas-step>:is(.ck-canvas-step-heading,.ck-artifact-slot){
-    grid-column:1 / -1;
-    min-width:0;
-    margin-bottom:0;
-  }
-  html:not(.dark) .ck-event[data-phase="running"] .ck-artifact-slot>.ck-artifact-card{
-    height:100%;
-    margin-bottom:0;
-  }
-  html:not(.dark) .ck-event[data-phase="running"] :is(
-    .ck-artifact-slot[data-compact]:not([hidden]):has(+.ck-artifact-slot[data-compact]:not([hidden])),
-    .ck-artifact-slot[data-compact]:not([hidden])+.ck-artifact-slot[data-compact]:not([hidden])
-  ){
-    grid-column:auto;
-  }
-}
-
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-preparing-outline{
-  position:absolute;
-  display:block;
-  z-index:1;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-}
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-preparing{
-  height:var(--ck-process-preparing-height);
-  min-height:var(--ck-process-preparing-height);
-}
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-preparing-outline rect{
-  width:calc(100% - 1.5px);
-  height:calc(100% - 1.5px);
-  rx:var(--ck-radius-16);
-}
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-preparing-orb{
-  mix-blend-mode:multiply;
-  opacity:.23;
-}
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .orb-blue{
-  right:auto;
-  left:0;
-}
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .orb-rose{
-  left:auto;
-  right:5%;
-  opacity:.16;
-}
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-preparing-label{
-  font-size:var(--font-size-md);
-  line-height:var(--ck-line-height-22);
-  color:var(--ck-secondary);
-}
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-preparing-spark{
-  display:none;
-}
-
 html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-composer{
   position:relative;
   box-shadow:-0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-violet) 17%,transparent),

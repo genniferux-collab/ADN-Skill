@@ -297,5 +297,33 @@
   "step-selected-light": {
     "file": "step-selected-light.svg",
     "source": "用户确认的浅色步骤状态原始SVG"
+  },
+  "regenerate-light": {
+    "file": "regenerate-light.svg",
+    "source": "Pixso 34:159042 · 重新生成"
+  },
+  "copy-light": {
+    "file": "copy-light.svg",
+    "source": "Pixso 34:159042 · 复制"
+  },
+  "like-light": {
+    "file": "like-light.svg",
+    "source": "Pixso 34:159042 · 点赞"
+  },
+  "dislike-light": {
+    "file": "dislike-light.svg",
+    "source": "Pixso 34:159042 · 点踩"
+  },
+  "attachment-light": {
+    "file": "attachment-light.svg",
+    "source": "Pixso 3:102397"
+  },
+  "microphone-light": {
+    "file": "microphone-light.svg",
+    "source": "Pixso 3:102399"
+  },
+  "panorama-light": {
+    "file": "ic_ict_deployment-light.svg",
+    "source": "用户提供的 ic_ict_deployment (1).svg"
   }
 }

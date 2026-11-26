@@ -19,4 +19,3 @@
 .ck-preparing .ck-preparing-orb,.ck-preparing .ck-preparing-spark *{animation-play-state:var(--generation-play-state,running)}
 
 .ck-root .ck-artifact-card.is-preparing{padding:0;background:transparent}.ck-root .ck-artifact-card.is-preparing:hover{background:transparent}.ck-artifact-card.is-preparing .ck-artifact-body{padding-top:0!important}
-.ck-preparing-outline{display:none}
