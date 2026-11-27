@@ -16,13 +16,35 @@ function validateEventDetail(detail, eventId) {
   const unique = (items, label) => {need(items.every(item => object(item) && text(item.id) && text(item.title)), label + '需要非空 id/title'); need(new Set(items.map(item => item?.id)).size === items.length, label + ' ID 不可重复');};
   unique(steps, '步骤'); unique(artifacts, '产物');
   const ids = new Set(artifacts.map(artifact => artifact?.id)), owners = new Set();
+  const validEvidence = refs => Array.isArray(refs) && new Set(refs).size === refs.length && refs.every(id => ids.has(id));
+  if (detail.canvasVariant !== undefined) need(detail.canvasVariant === 'intent-process', 'canvasVariant 使用 intent-process');
+  if (detail.canvasHeadingStepId !== undefined) need(steps.some(step => step?.id === detail.canvasHeadingStepId) && text(detail.canvasHeadingStepId), 'canvasHeadingStepId 必须引用已有步骤');
+  const conclusion = detail.event?.processConclusion;
+  if (conclusion !== undefined) {
+    need(object(conclusion) && text(conclusion.text), 'processConclusion 需要来源结论 text');
+    if (conclusion?.emphasis !== undefined) need(text(conclusion.emphasis) && text(conclusion.text) && conclusion.text.includes(conclusion.emphasis), 'processConclusion.emphasis 必须是结论原文的片段');
+    if (conclusion?.artifactIds !== undefined) need(validEvidence(conclusion.artifactIds), 'processConclusion.artifactIds 必须引用已有产物且不重复');
+  }
+  if (detail.finalArtifactId !== undefined) need(text(detail.finalArtifactId) && ids.has(detail.finalArtifactId), 'finalArtifactId 必须引用已有产物');
   for (const step of steps) {
     if (!object(step)) continue;
     need(!(step.artifactId !== undefined && step.artifactIds !== undefined), '步骤不同时提供 artifactId 和 artifactIds');
     const refs = step.artifactIds !== undefined ? step.artifactIds : step.artifactId !== undefined ? [step.artifactId] : [];
-    need(Array.isArray(refs) && new Set(refs).size === refs.length && refs.every(id => ids.has(id)), '步骤产物引用必须存在且不重复');
+    need(validEvidence(refs), '步骤产物引用必须存在且不重复');
     for (const id of Array.isArray(refs) ? refs : []) {need(!owners.has(id), '同一产物不能属于多个步骤'); owners.add(id);}
     if (step.completed !== undefined) need(typeof step.completed === 'boolean', '步骤 completed 必须为布尔值');
+    if (step.initiallyExpanded !== undefined) need(typeof step.initiallyExpanded === 'boolean', '步骤 initiallyExpanded 必须为布尔值');
+    if (step.history !== undefined) {
+      need(Array.isArray(step.history), '步骤 history 使用来源记录数组');
+      if (Array.isArray(step.history)) {
+        unique(step.history, '步骤历史记录');
+        for (const row of step.history) {
+          need(typeof row?.description === 'string', '步骤历史记录需要 description 文本');
+          if (row?.emphasis !== undefined) need(text(row.emphasis) && text(row.description) && row.description.includes(row.emphasis), '步骤历史记录 emphasis 必须是原文的片段');
+          if (row?.artifactIds !== undefined) need(validEvidence(row.artifactIds), '步骤历史记录的 artifactIds 必须引用已有产物且不重复');
+        }
+      }
+    }
     for (const field of ['description','runningText']) if (step[field] !== undefined) need(typeof step[field] === 'string', '步骤 ' + field + ' 必须为文本');
   }
   if (detail.phase === 'running') need(Number.isInteger(detail.activeIndex) && detail.activeIndex >= 0 && detail.activeIndex < steps.length, 'running 详情需要有效的 activeIndex');
@@ -37,8 +59,20 @@ function validateEventDetail(detail, eventId) {
   for (const artifact of artifacts) {
     if (!object(artifact)) continue;
     if (artifact.kind !== undefined) need(['ordinary','report','table','editor','alarm'].includes(artifact.kind), '产物 kind 无效');
-    if (artifact.artifactType !== undefined) need(['report','alarm'].includes(artifact.artifactType), 'artifactType 使用 report / alarm');
-    if (artifact.artifactType === 'alarm' || artifact.kind === 'alarm') need(['pending','processing','closed'].includes(artifact.dispositionStatus), '告警产物需要 dispositionStatus: pending / processing / closed');
+    if (artifact.artifactType !== undefined) need(['document','report','alarm'].includes(artifact.artifactType), 'artifactType 使用 document / report / alarm');
+    const resultType = artifact.artifactType || (artifact.kind === 'alarm' ? 'alarm' : 'report');
+    if (resultType === 'alarm') need(['pending','processing','closed'].includes(artifact.dispositionStatus), '告警产物需要 dispositionStatus: pending / processing / closed');
+    for (const field of ['summary','timestamp']) if (artifact[field] !== undefined) need(text(artifact[field]), '产物 ' + field + ' 需要来源文本');
+    if (artifact.summaryEmphasis !== undefined) {
+      const summary = artifact.summary || artifact.subtitle;
+      need(text(artifact.summaryEmphasis) && text(summary) && summary.includes(artifact.summaryEmphasis), 'summaryEmphasis 必须是产物当前摘要原文中的连续片段');
+    }
+    if (artifact.statusLabel !== undefined) need(resultType === 'document' && text(artifact.statusLabel), '文档 statusLabel 需要来源状态文本');
+    if (artifact.evidenceIds !== undefined) need(resultType === 'alarm' && validEvidence(artifact.evidenceIds) && !artifact.evidenceIds.includes(artifact.id), '告警 evidenceIds 必须引用同一详情中其他已有产物且不重复');
+    if (artifact.actions !== undefined) {
+      const actions = artifact.actions;
+      need(resultType !== 'document' && Array.isArray(actions) && actions.every(action => object(action) && text(action.id) && text(action.label)) && new Set(actions.map(action => action.id)).size === actions.length, '报告或告警 actions 需要非重复的 id 和来源 label');
+    }
     if (artifact.surface !== undefined) need(['plain','dots'].includes(artifact.surface), '产物 surface 使用 plain / dots');
     if (artifact.loadingStage !== undefined) need(['preparing','skeleton','content'].includes(artifact.loadingStage), 'loadingStage 使用 preparing / skeleton / content');
     if (artifact.iconSrc !== undefined) need(assetPath(artifact.iconSrc), '产物 iconSrc 必须为本地 ./assets/ 路径');
@@ -113,13 +147,77 @@ function eventRecord(config, events, tasks, eventId) {
   return {event, object:config.objects.find(item => item.id === event.objectId) || null, tasks:(event.taskIds || []).map(id => byId.get(id)).filter(Boolean), missingTaskIds:(event.taskIds || []).filter(id => !byId.has(id)), statusLabel:event.statusLabel || config.statusLabels[event.rawStatus] || ({manual:'待人工核验', processing:'处置中', queued:'待执行', paused:'已暂停', closed:'已关闭'})[event.status] || event.status};
 }
 
-function normalizeEventDetail(record, detail) {
+function sourceEventPrompt(record) {
+  if (text(record?.event?.prompt)) return record.event.prompt;
+  const tasks = record?.tasks || [];
+  const prompt = tasks[0]?.prompt;
+  return text(prompt) && tasks.every(task => task.prompt === prompt) ? prompt : '';
+}
+
+// Only upgrade the original static Jiading example. Adapter data owns its own step ordering.
+function upgradeBundledFaultProcess(detail) {
+  if (detail.canvasVariant !== undefined || detail.event.id !== 'attention-demo-fault-running-0' ||
+      detail.phase !== 'running' || detail.activeIndex !== 2 || detail.activeArtifactIndex !== 2 ||
+      detail.steps.map(step => step.id).join(',') !== 'fault-skill,fault-session,fault-impact,fault-verification') return detail;
+  const [skill,session,impact,verification] = detail.steps;
+  if (impact.artifactIds?.join(',') !== 'fault-business-session,fault-ifit-session,fault-packet-loss' ||
+      !text(detail.event.intent) || !text(detail.event.summary) || !text(session.description)) return detail;
+  const [businessId,ifitId,lossId] = impact.artifactIds;
+  const {intent,...event} = detail.event;
+  const ifitTitle = '查询IFIT会话与丢包信息';
+  const progress = impact.runningText?.split(' · ').at(-1);
+  const lossCount = detail.artifacts.find(item => item.id === ifitId)?.content?.fields?.find(field => field.label === '丢弃包数/总包数')?.emphasis;
+  const highlight = text(lossCount) && event.summary.includes(lossCount) ? {emphasis:lossCount} : {};
+  const conclusion = {text:event.summary,artifactIds:[ifitId],...highlight};
+  const historicalRows = [
+    {id:'session',title:session.title,description:session.description,artifactIds:[businessId]},
+    {id:'ifit',title:ifitTitle,description:session.description,artifactIds:[ifitId]},
+    {id:'observation',title:'结论',description:conclusion.text,...highlight}
+  ];
+  return {
+    ...detail,
+    canvasVariant:'intent-process',canvasHeadingStepId:impact.id,
+    event:{...event,processConclusion:conclusion},
+    artifacts:detail.artifacts.map(artifact => {
+      if (artifact.id !== businessId || artifact.content?.type !== 'facts') return artifact;
+      const fields = artifact.content.fields.map(field => field.label === 'IP地址规则数' ? {...field,label:'IP地址规划数'} : field);
+      return {...artifact,content:{...artifact.content,fields}};
+    }),
+    steps:[
+      skill,
+      {id:impact.id,title:impact.title,description:intent,history:historicalRows,completed:true,initiallyExpanded:true},
+      {...session,artifactIds:[businessId],initiallyExpanded:true},
+      {id:'fault-ifit',title:ifitTitle,runningText:[session.description,progress].filter(Boolean).join(' · '),artifactIds:[ifitId,lossId]},
+      verification
+    ],
+    activeIndex:3,activeArtifactIndex:1
+  };
+}
+
+function normalizeExampleSnapshot(detail) {
+  if (!detail) return null;
+  // The original bundled inspection example put its findings after its report.
+  const legacyInspection = detail.event.id === 'dc-event-inspection' &&
+    detail.finalArtifactId === undefined && detail.completeBehavior === 'expanded' &&
+    detail.artifacts.length === 2 && detail.artifacts[0].id === 'inspection-summary' &&
+    detail.artifacts[1].id === 'inspection-findings';
+  if (legacyInspection) return {...detail,finalArtifactId:'inspection-summary',completeBehavior:'collapsed'};
+  return upgradeBundledFaultProcess(detail);
+}
+
+function normalizeEventDetail(record, detail, {example = false} = {}) {
   if (!detail) return null;
   const errors = validateEventDetail(detail, record.event.id);
   if (errors.length) throw new Error(errors.join('；'));
-  return {...detail, event:{title:record.event.title, prompt:'', summary:'', ...detail.event}, activeIndex:detail.activeIndex || 0, activeArtifactIndex:detail.activeArtifactIndex || 0};
+  if (example) detail = normalizeExampleSnapshot(detail);
+  return {
+    ...detail,
+    event:{title:record.event.title, prompt:sourceEventPrompt(record), summary:'', ...detail.event},
+    activeIndex:detail.activeIndex || 0,
+    activeArtifactIndex:detail.activeArtifactIndex || 0
+  };
 }
 
 function workspaceId(eventId, detail) {return JSON.stringify([eventId, detail?.executionId || null]);}
 
-module.exports = {validateEventDetail, validateExperience, initialEventId, initialRoute, eventRecord, normalizeEventDetail, workspaceId};
+module.exports = {validateEventDetail, validateExperience, initialEventId, initialRoute, eventRecord, sourceEventPrompt, normalizeExampleSnapshot, normalizeEventDetail, workspaceId};

@@ -1,53 +1,36 @@
 # 事件详情使用指南
 
-本文件是 `detail` 模式和 `linked` 模式中详情部分的入口；整体模式、命令和默认主题见[主入口](../SKILL.md)，公共外壳与输入变体见[公共规范](shared-spec.md)。只改首页时不用读详情专项。
+`linked` 与 `detail` 共用事件工作区。详情使用宿主顶栏、导航、离线资产和完整 Composer。来源决定展示的步骤、产物、时间和状态，业务正文通过 `renderArtifact` 接入。生成命令见[套件入口](../SKILL.md)。
 
-## 先选择演示或真实来源
+## 先选择来源
 
-- **数据中心项目示例。** 默认从首页点事件时，按事件 ID 加载中文 Fabric AI 项目数据或套件已有演示任务记录。字段来源见[数据中心事件详情](data-center-fields.md#事件详情)。
-- **原作者完整演示。** 用 `--detail-preview demo --detail-case original` 体验思考、逐步执行、多产物、柔光占位、报告／表格骨架、流式文字、结论卡和标准表格。24／3／2 和演示计时沿用原作者的流程。
-- **待发送命令。** 欢迎页的命令、斜杠菜单和推荐场景进入可编辑工作区；选择不提交。显式发送后才登记请求，并按 demo／source 呈现。失败保留原页面、草稿、附件和命令。
-- **真实业务工作区。** `experience.detailPreview:'source'`，或存在任一业务适配器时，使用 `eventDetails[eventId]`、详情适配器与权威回执；仅呈现实际来源的步骤、产物与时间。
-- **source 记录态。** source 缺少完整详情时显示已有事件、对象及关联任务；缺内容用空态。它是实际接入的回退，不替代原作者演示入口。
+| 入口 | 取数与行为 |
+| --- | --- |
+| 首页关注卡或「更多」 | 按事件 ID 打开同一详情。优先业务适配器或 `eventDetails[eventId]`。数据中心演示可使用同 ID 的项目快照。[字段来源](data-center-fields.md#事件详情) |
+| 真实业务 `source` | 仅呈现来源中的阶段、证据和回执。缺完整详情时，用相同对话栏展示事件及关联任务。无事件保留空态。回看已有记录不启动执行。 |
+| 快捷命令或推荐场景 | 先打开待发送工作区。显式发送后登记请求并保留请求身份；匹配的数据中心命令演示使用对应事件预置，真实接口使用请求回执。失败保留草稿和附件。[三条入口](page-linking.md#三条工作区入口) |
+| 原作者演示 | `--mode detail --detail-preview demo --detail-case original` 运行完整时序。另有 `content`、`empty-step`、`overflow`、`parallel`、`paused`、`welcome`，覆盖生成进度、无产物步骤、标签溢出、并行、暂停和指令模板。24／3／2 和演示计时仅用于作者示例。 |
 
-原作者演示与真实业务来源分别维护。演示只推进自己的呈现状态，不修改任务、事件、成效或真实报告；真实记录不借用示例的完成结论。详情能力、标准皮肤与公共动效均须保留可执行预览，验收见[详情验收](acceptance.md#详情验收)。
-
-界面字段、文案和控件以原稿、原 Skill 示例或用户提供的业务来源为准；缺失不自行推导或补写。演示沿用原报告内的「演示数据」标识及预览说明，公共顶栏下直接接原详情工作区，不新增来源说明、原事件／请求状态、用例名称等技术横栏或额外按钮。
-
-已有静态 `eventDetails` 或业务适配器时优先真实来源，演示不能盖住已提供的材料。`experience.detailDemoCase` 默认 `original`，可选 `content / empty-step / overflow / parallel / paused / welcome`，对应内容生成、无产物步骤、标签溢出、并行、暂停及原作者五类指令与参数模板。生成时用 `--detail-case`；这些用例只在显式 demo 中生效，不向默认首页增加调试工具栏。
+业务状态以来源为准。生成结束和 100% 进度均可与待人工核验并存。演示沿用原报告的来源标识；页面只使用原稿或业务配置提供的控件、文案和数值。
 
 ## 故障治理事件
 
-从首页关注卡或「更多」的右侧抽屉打开已有故障事件时，按原事件 ID 和关联任务进入详情。界面参考[意图响应阶段-过程](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A91855)。左侧显示事件记录及来源已有的执行过程，右侧以并列的简明证据卡呈现已知内容。来源明确提供正在生成的产物时，该占位独占一行。窄画布改为单列。
+内置 `fault` 能力按事件所属站点、任务阶段和关联对象组织分析。从关注卡或抽屉进入嘉定故障时，按[过程画板](detail/integration.md#过程画板与阶段结论)展示已完成证据、正在生成的内容及来源中的阶段结论。视觉基准为 [Pixso「意图响应阶段-过程」](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A91855)。
 
-套件用 `capabilityIds` 中的 `fault` 标识内置网络故障治理能力。生成样例时按每个事件的站点、范围、任务阶段与状态组织详情。已知的异常时间、影响和观测值写进事实卡。根据现象推演的检查路径放入核验建议，例如先按同一时段对齐业务失败、接口丢弃和告警，再决定是否核对路径。待执行写接管后的检查计划，已暂停写恢复前的复核，待人工核验写处置记录与业务回验的核对项。数据中心具体快照见[字段来源](data-center-fields.md#事件详情)。
-
-真实接入优先显示适配器或 `eventDetails[eventId]` 提供的步骤与产物。详情缺失时用同一画布视觉显示已有事件、对象和关联任务，并提供明确命名的核验建议。站点、数值、根因、处置状态和完成时间由来源提供。Aico 主动发起请求仍走待发送草稿与显式提交。
-
-## 使用模式
-
-```bash
-node "<skill-dir>/scripts/create-project.cjs" --out ./cockpit-detail --mode detail --detail-preview demo --detail-case original
-```
-
-打开生成目录中的 `index.page.html`。本地文件受限时，运行 `node ./cockpit-detail/scripts/preview.cjs` 并打开输出的同一页面地址。
-
-`--event` 引用已有独立关注事件，省略时选择当前事件。demo 无事件时也能预览独立作者示例，source 空事件源保持真实空态。真实接入用 `--detail-preview source`。linked 从首页进入详情，home 保留首页流程。三种模式共用生成器。
-
-公共顶栏和导航由首页外壳提供，详情仅接业务工作区，不再导入旧独立 Shell。详情内部组件、步骤和产物引用统一的离线库与字体。工程接入时保留宿主路由和构建方式。
-
-欢迎态复用详情完整 Composer、面板、字体、间距与按钮，保留 Aico、业务配置文案、推荐场景和模板；首页 48px 紧凑入口不变。home 模式保留原首页导航和提交流程，不强制跳到详情工作区。
+其他故障按各自记录展示。处置中的事件读取可用证据；待执行、暂停或待人工核验分别采用接管检查、恢复前复核或处置回验建议。真实输入提供的时间、数值与根因进入事实卡，建议只说明下一步可核验的内容。[数据中心快照](data-center-fields.md#事件详情)
 
 ## 按改动读取
 
-| 本次工作 | 参考 |
-| --- | --- |
-| 业务字段、详情来源、返回及回调 | [页面联动](page-linking.md)，这是数据契约唯一入口 |
-| 区域与子组件名称 | [术语表](detail/terminology.md) |
-| LUI、画布、输入、步骤、标签和产物尺寸 | [组件视觉](detail/components.md) |
-| 步骤与产物同步、展开、定位、页签及滚动 | [内部交互](detail/integration.md) |
-| 局部主题与图标角色 | [Token](detail/tokens.md)、[图标](detail/icons.md) |
-| 表格、只读字段或参数模板 | [标准组件](detail/standard-components.md) |
-| 工程与减少动态偏好 | [工程原则](detail/engineering.md)、组件视觉第 9 节 |
+先用[术语表](detail/terminology.md)区分左侧生成卡、最终结论卡和右侧画布产物。下表给出各模块的规则、实现和可复现的浏览器入口，详细核对项见[详情验收](acceptance.md#详情验收)。
 
-首次真实执行可按权威来源逐步展示，历史回看只展示已有记录；进入详情本身不启动后端。步骤状态、产物可见性和业务事件关闭状态各有含义，精确边界见页面联动。验收统一到[验收清单](acceptance.md)的详情与联动两组，不把静态脚本通过当成视觉验收。
+| 修改模块 | 规则 | 实现 | 浏览器验收入口 |
+| --- | --- | --- | --- |
+| 事件来源、只读记录、回调与返回 | [字段与返回](page-linking.md#字段来源与返回对照) | [来源校验](../assets/starter/src/event-experience.js)、[事件入口](../assets/starter/src/event-detail.jsx) | 首页和「更多」打开同一事件；核对状态、关联任务和返回焦点 |
+| 共享对话栏、步骤和结果卡 | [LUI 视觉](detail/components.md#4-落地版-lui)、[步骤状态](detail/integration.md#2-执行状态与展开行为)、[结果卡片图例](detail/result-cards.md) | [对话组件](../assets/starter/src/event-framework/conversation.jsx)、[工作区](../assets/starter/src/event-framework/event-workspace.jsx) | 逐张打开运行、完成、暂停和待核验事件；核对气泡、步骤胶囊、最终大卡和画布定位 |
+| 产物可见性、定位、页签与滚动 | [内部交互](detail/integration.md)、[公共画布](detail/components.md#7-公共画布) | [状态模型](../assets/starter/src/event-framework/model.js)、[工作区](../assets/starter/src/event-framework/event-workspace.jsx) | 在原作者示例定位辅助产物、打开最终报告页签并返回全景 |
+| 故障过程画板 | [过程与阶段结论](detail/integration.md#过程画板与阶段结论) | [过程组件](../assets/starter/src/event-framework/intent-process.jsx)、[画板样式](../assets/starter/src/event-framework/intent-process.css) | 从首页与匹配的演示指令进入嘉定故障；核对历史、活动步骤、证据和「仅看结论」 |
+| 欢迎、参数模板和发送 | [Aico 引导页](detail/components.md#6-aico引导页)、[公共输入](shared-spec.md#首页紧凑入口与统一完整输入) | [Composer](../assets/starter/src/event-framework/composer.jsx)、[请求回执](../assets/starter/src/request-detail.jsx) | 选择模板、编辑后返回、重进、显式发送；核对草稿、附件和回执 |
+| 业务表格、只读字段和报告 | [标准组件](detail/standard-components.md)、[配置检查](config-check-implementation.md) | [业务正文渲染](../assets/starter/src/event-detail.jsx) | 周期检查报告与辅助明细分别定位，核对字段、表格和当前审核状态 |
+| 主题、图标与公共动效 | [Token](detail/tokens.md)、[图标](detail/icons.md)、[动效](detail/components.md#9-公共动效与交互视觉) | [主题](../assets/starter/src/event-framework/theme.css)、[动效](../assets/starter/src/event-framework/motion.jsx)、[占位](../assets/starter/src/event-framework/preparing.jsx) | 同一事件切换主题；以作者生成、暂停用例核对动效及减少动态偏好 |
+
+现有工程接入包内实现时遵循[工程原则](detail/engineering.md)。跨模块贡献按[协作合并](runtime-and-distribution.md#协作合并)保留双方的用例和视觉证据。

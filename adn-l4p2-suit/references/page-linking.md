@@ -100,8 +100,12 @@ H14 业务扩展统一按[网络运维基础](network-ops-basics.md) N01–N06 �
 | `event` | 必填对象，`id` 等于索引键；可提供来源中的 `title / prompt / thought / summary / intent`，`conclusionBlocks` 为 `{as:'p'或'h3', text}` 数组 |
 | `executionId` | 可选，来源提供的非空稳定执行 ID；同事件的新执行可重置工作区局部状态，路由与来源 `event.id` 保持原值 |
 | `steps` | 必填数组，可为空；项含稳定 `id / title`，可有 `description / runningText / completed`；`artifactId` 或 `artifactIds[]` 引用本条目已有产物 |
-| `artifacts` | 必填数组，可为空；项含稳定 `id / title`，`kind` 为 `ordinary / report / table / editor / alarm`；`artifactType` 可为 report 或 alarm |
-| 产物状态与表面 | 告警的 `dispositionStatus` 为 `pending / processing / closed`；`surface` 为 `plain / dots`，报告使用 plain；`loadingStage` 为 `preparing / skeleton / content` |
+| `artifacts` | 必填数组，可为空。项含稳定 `id / title`。`kind` 为 `ordinary / report / table / editor / alarm`，决定正文布局。左侧最终产物的 `artifactType` 见[结果卡片](detail/result-cards.md)。 |
+| `canvasVariant / canvasHeadingStepId` | 过程画板可指定 `intent-process` 与一个已存在的诊断步骤 ID。产物归属仍取各步骤的 artifactIds。 |
+| `event.processConclusion` | 可选阶段结论含 text、可选原文 emphasis 和 artifactIds。引用的证据全部就绪后才可展示。 |
+| `step.history / initiallyExpanded` | 来源历史项含 id、title、description 和可选的 emphasis、artifactIds。已完成步骤可在运行快照中指定首次展开。 |
+| `finalArtifactId` | 可选，引用 `artifacts` 中一个已有 ID，指定左侧最终大卡和双向定位目标；右侧产物排列独立于此字段 |
+| 产物状态与表面 | 告警从业务 `dispositionStatus` 取状态。`surface` 为 `plain / dots`，报告使用 plain。`loadingStage` 为 `preparing / skeleton / content`。 |
 | 产物正文 `content` | 文本 `{type:'text', text}`、结构化值 `{type:'json', value}`、只读表格 `{type:'table', columns:[{key,title}], rows:[对象]}`、原文键值卡 `{type:'facts', fields:[{label,value,wide?,emphasis?,indicator?}]}`。`wide` 指定跨列，`emphasis` 为着错误色的原文前缀。来源提供分段结果时可使用 `indicator:{segments,highlighted}`，其中 `segments` 为 1–24 的整数，`highlighted` 为从左开始标红的段数，`value` 提供可读描述。该字段独立于 `emphasis`。 |
 | 图标 `iconSrc` | 可选有效本地素材路径 `./assets/...`，不依赖作者目录或外部图标服务 |
 | `phase` | 必填 `thinking / running / complete`，来自真实详情状态；running 时必填有效的零基 `activeIndex` |

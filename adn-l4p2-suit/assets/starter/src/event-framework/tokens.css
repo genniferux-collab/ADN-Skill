@@ -78,6 +78,15 @@
   --ck-final-glow-strong:rgba(49,99,244,.05);
   --ck-final-glow-soft:rgba(49,99,244,.0125);
   --ck-final-fill:rgb(from var(--gray-50) r g b / 0.15);
+  --ck-result-surface:color-mix(in srgb,var(--gray-80) 74%,var(--gray-60));
+  --ck-result-hover-surface:color-mix(in srgb,var(--gray-70) 78%,var(--gray-60));
+  --ck-result-line:transparent;
+  --ck-result-meta:var(--gray-30);
+  --ck-result-info:var(--brand-30);
+  --ck-result-pending:var(--red-30);
+  --ck-result-summary-gradient:linear-gradient(90deg,var(--blue-30),var(--purple-30) 46%,var(--orange-30));
+  --ck-result-resolved:var(--mint-40);
+  --ck-result-spot:12%;
   --ck-selected-action-bg:#5ca2e926;
   --ck-input-border:#4d4d4d;
   --ck-hover-overlay-subtle:#ffffff0a;

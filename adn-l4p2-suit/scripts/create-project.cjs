@@ -140,7 +140,11 @@ function main(args) {
   try {
     const project = path.join(staging, 'project');
     const generated = new Set(['index.page.html', 'build-report.json', '__pycache__']);
-    fs.cpSync(starter, project, { recursive: true, filter: source => !generated.has(path.basename(source)) });
+    const compiledConfig = path.join(starter, 'src', 'business-config.js');
+    fs.cpSync(starter, project, {
+      recursive: true,
+      filter: source => source !== compiledConfig && !generated.has(path.basename(source)),
+    });
     fs.copyFileSync(config, path.join(project, 'business.config.json'));
     const businessFile = path.join(project, 'business.config.json');
     const business = JSON.parse(fs.readFileSync(businessFile, 'utf8'));

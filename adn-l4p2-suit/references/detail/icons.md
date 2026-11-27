@@ -64,7 +64,7 @@ panorama.svg 保留为深色图标的兼容资源；主题资产见上表。
 思考节点统一使用原始thought.svg静态图标，包括正在思考和已思考；保持#AEAEAE、14×14尺寸和原位置。上方总过程五色动效作为视觉焦点，不同时为思考子节点添加运动。
 
 ### 最终结论卡片固定图标
-原稿SVG均28×28，保留原始渐变和颜色，不用通用文件图标或单色mask替代。artifactType表示业务产物类型，与kind（report/table/editor内容布局）分开。报告artifactType:report使用final-report.svg，不存在处置状态；即使传入dispositionStatus也不影响报告图标。告警artifactType:alarm必须提供dispositionStatus：pending待处置→final-alarm-pending.svg，processing处置中→final-alarm-processing.svg，closed已闭环→final-alarm-closed.svg。缺失/未知告警状态不得猜测为已闭环，接入时须补齐有效值。最终卡片默认报告图标；同一最终产物的结论卡片、画布标题和内部页签共用该资产及状态，尺寸按对应组件规范。步骤内及溢出产物标签继续使用系统图标（artifact.icon/iconSrc，默认artifact），不使用质感资产。普通产物标签与画布标题共用系统图标。交互时序及定位行为统一见[integration.md](integration.md)。业务状态更新后图标随同一产物对象更新，不从步骤running/complete推断告警状态。
+原稿 SVG 为 28×28px，保留原始渐变。最终产物按[结果卡片图例](result-cards.md)取类型和业务状态，报告使用原始文件图标，告警使用对应的处置态资产。告警接入时必须提供来源中有效的处置状态。结论卡、同一产物的画布标题和内部页签共用资产，按容器调整尺寸。步骤内及溢出标签使用系统图标（`artifact.icon / iconSrc`，默认 `artifact`），普通产物标签与画布标题共用系统图标。业务状态随来源更新。[定位与时序](integration.md)
 
 五色进行中资源实际为动画WebP，原文件240帧、无限循环，最后一帧完全透明。播放层仅对已确认的该240帧资源跳过末尾ANMF空白帧，避免循环闪空；原文件字节保持不变，其他帧/时间不变。组件卸载取消请求并释放Blob URL；完成、暂停和减少动态偏好规则仍保留。
 

@@ -43,6 +43,15 @@ html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){
   --ck-divider-subtle:var(--gray-10);
   --ck-tag-hover-overlay:rgba(25,25,25,.04);
   --ck-final-fill:var(--color-hover);
+  --ck-result-surface:var(--gray-0);
+  --ck-result-hover-surface:var(--ck-card-hover);
+  --ck-result-line:var(--color-border-separator);
+  --ck-result-meta:var(--color-text-secondary);
+  --ck-result-info:var(--brand-50);
+  --ck-result-pending:var(--red-50);
+  --ck-result-summary-gradient:linear-gradient(90deg,var(--blue-60),var(--purple-60) 46%,var(--orange-60));
+  --ck-result-resolved:var(--mint-60);
+  --ck-result-spot:5%;
   --ck-input-border:var(--color-border);
   --ck-hover-overlay-subtle:rgba(25,25,25,.03);
   --ck-dot-color:rgba(25,25,25,.08);
@@ -124,13 +133,13 @@ html:not(.dark) .ck-root{--ck-step-connector:var(--gray-20);}
 /* Original 16px light step-status assets; never recolor with a monochrome filter. */
 html:not(.dark) .ck-step-node.is-running>.ck-icon{content:url('./assets/event-framework/icons/step-running-light.svg')}
 html:not(.dark) .ck-step-node.is-running[data-selected="true"]>.ck-icon{content:url('./assets/event-framework/icons/step-running-selected-light.svg')}
-html:not(.dark) .ck-step-node:not(.is-running)>.ck-icon{content:url('./assets/event-framework/icons/step-done-light.svg')}
-html:not(.dark) .ck-step-node:not(.is-running)[data-selected="true"]>.ck-icon{content:url('./assets/event-framework/icons/step-selected-light.svg')}
+html:not(.dark) .ck-step-node:not(.is-running):not([data-node-state="record"])>.ck-icon{content:url('./assets/event-framework/icons/step-done-light.svg')}
+html:not(.dark) .ck-step-node:not(.is-running):not([data-node-state="record"])[data-selected="true"]>.ck-icon{content:url('./assets/event-framework/icons/step-selected-light.svg')}
 
 html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-6:rgb(from var(--gray-20) r g b / 0.2);}
 
-/* Pixso 3:91855, light intent response while thinking or running. */
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation){
+/* Pixso 3:91855. Attention events share the light conversation surfaces across states. */
+html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation){
   --ck-process-border:var(--gray-10);
   --ck-process-current:var(--color-link);
   --ck-process-violet:#9566FF;
@@ -141,7 +150,7 @@ html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not
   --ck-step-connector:var(--ck-process-border);
 }
 
-html:not(.dark) .ck-event[data-phase="running"] .ck-step-heading>button:first-child{
+html:not(.dark) :is(.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event) .ck-step-heading>:first-child{
   font-weight:var(--font-weight-medium);
 }
 html:not(.dark) .ck-event[data-phase="running"] .ck-step.is-running .ck-step-heading>button:first-child:not(:hover,:focus-visible) .ck-motion-title{
@@ -178,12 +187,12 @@ html:not(.dark) .ck-event[data-phase="running"] .ck-artifact-slot[data-compact] 
   }
 }
 
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-composer{
+html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer{
   position:relative;
   box-shadow:-0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-violet) 17%,transparent),
     0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-orange) 17%,transparent);
 }
-html:not(.dark) .ck-event:is([data-phase="thinking"],[data-phase="running"]):not(.is-new-conversation) .ck-composer::after{
+html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer::after{
   content:"";
   position:absolute;
   inset:0;

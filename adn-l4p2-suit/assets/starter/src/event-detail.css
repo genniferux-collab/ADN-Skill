@@ -14,12 +14,6 @@
 .suite-record-workspace .ck-canvas-head h2{margin:0;font-size:var(--font-size-md);font-weight:var(--font-weight-medium)}
 .suite-event-record h2{font-size:var(--font-size-lg);margin:var(--spacing-3) 0}
 .suite-event-record p,.suite-record-card p{line-height:1.8;overflow-wrap:anywhere}
-.suite-record-response-heading{display:flex;align-items:baseline;justify-content:space-between;gap:var(--spacing-2) var(--spacing-4);flex-wrap:wrap}
-.suite-record-response-heading>h2,.suite-record-phases h3{margin:0;font-size:var(--font-size-md);font-weight:var(--font-weight-medium)}
-.suite-record-status,.suite-record-phases p{font-size:var(--font-size-md);color:var(--ck-secondary)}
-.suite-record-phases{list-style:none;margin:0;padding:0}
-.suite-record-phases > .ck-step::before{content:none}
-.ck-root .suite-record-phases p,.suite-record-response > .ck-process > p:last-child{margin-bottom:0}
 .suite-record-workspace .ck-canvas .suite-fact-card[tabindex]:focus{outline:var(--border-width-thin) solid var(--ck-link);outline-offset:-1px}
 .suite-record-card{margin-bottom:var(--spacing-4);padding:var(--spacing-5);border-radius:var(--radius-lg);background:var(--ck-answer)}
 .suite-record-card>h2{margin:0 0 var(--spacing-4);font-size:var(--font-size-lg)}
@@ -74,40 +68,11 @@
   .suite-fault-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* FabricAI 2026-11-23 completed workspaces share the tag tokens with the floating menu. */
-html:not(.dark) :is(
-  .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-lui,
-  .ck-tags-popover[data-artifact-tag-appearance="attention-complete"]
-){
-  --ck-answer:var(--color-bg-1);
-  --ck-tag-bg:var(--color-bg-2);
-  --ck-tag-hover-overlay:var(--color-hover);
-}
+/* The task links on separate source records do not represent sequential execution. */
+.suite-record-workspace .ck-step::before{content:none}
 
-html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-lui{
-  --ck-user-message-bg:var(--color-select);
-  background:var(--color-bg-2);
-}
-
-html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event:not(.is-new-conversation) > .ck-lui .ck-final-artifact{
-  background:var(--color-bg-2)!important;
-  border:var(--border-width-thin) solid var(--color-border-separator);
-}
-
-:is([data-artifact-tag-appearance="attention"],[data-artifact-tag-appearance="attention-complete"]) .ck-artifact-tag{
+[data-artifact-tag-appearance="attention"] .ck-artifact-tag{
   border-radius:var(--ck-radius-999);
-}
-
-.suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"]:not(.is-new-conversation) > .ck-lui .ck-response-title{
-  font-weight:var(--font-weight-normal);
-}
-
-.suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"]:not(.is-new-conversation) > .ck-lui .ck-capsules{
-  margin-bottom:var(--spacing-2);
-}
-
-.suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"]:not(.is-new-conversation) > .ck-lui .ck-composer{
-  box-shadow:inset 0 0 0 var(--border-width-thin) var(--ck-input-border);
 }
 
 html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-canvas{

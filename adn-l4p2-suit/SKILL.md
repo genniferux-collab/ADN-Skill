@@ -2,66 +2,46 @@
 name: adn-l4p2-suit
 description: "生成、复用或修改智慧运维智能驾驶舱（智能驾舱）的首页、事件详情、LUI 或产物画布，包括任务卡、关注事件、成效和首页与详情联动。适用于数据中心、机房、园区、运营商、网络和算力运维；不用于普通营销首页、独立报表或完整业务后台。"
 metadata:
-  version: "2.0.30"
+  version: "2.0.33"
 ---
 
 # ADN L4P2 suit
 
-复用随包视觉、组件与数据结构。首页让值班人员识别异常、理解影响并选择事件；详情呈现已有证据、关联任务或业务提供的执行过程。业务差异优先落在配置与数据，不重做公共外壳。
+生成智慧运维首页和事件详情。公共框架负责外壳、视觉、步骤、产物和导航，业务配置或适配器提供对象、任务、事件、成效、报告正文及回调。已有项目沿用原结构、构建和入口。只要求分析或评审时，交付分析。
 
-## 1. 判断范围和入口
+## 选择入口
 
-只要求分析、方案或评审时，不生成或修改项目。已有项目先定位受影响的配置、接口和组件，沿用原技术栈、构建方式与未要求改变的交互。新建项目才用随包模板。上下文已指向该驾舱时可理解省略的页面名；用途仍不明确时，先确认是否为智慧运维驾舱，以及要的是首页、详情还是联动。
-
-| 模式 | 选择条件 | 首屏与首读规范 |
+| 新建模式 | 用途 | 首读 |
 | --- | --- | --- |
-| `linked` | 新建时未限制页面范围，或明确需要首页进入详情并返回 | 首页；读[首页指南](references/home-guide.md)的相关部分和[页面联动](references/page-linking.md) |
-| `home` | 只生成首页，或本次仅修改已有首页 | 首页；只读首页相关规范，不加载详情专项。修改已有联动项目时，不把项目入口改成 home |
-| `detail` | 只生成事件详情、LUI 或产物画布，或本次仅修改这些区域 | 独立新建时直接显示指定事件，使用 `--event <event-id>`；显式 demo 可用作者示例。读[详情指南](references/detail-guide.md)。修改现有项目时不擅自切换首屏 |
+| `linked`（默认） | 首页点事件进入详情，返回时恢复筛选、位置和焦点 | [首页指南](references/home-guide.md)、[页面联动](references/page-linking.md) |
+| `home` | 独立首页与原任务摘要 | [首页模块索引](references/home-guide.md#首页模块索引) |
+| `detail` | 独立 LUI 与画布，用 `--event <event-id>` 指定首屏事件 | [详情模块索引](references/detail-guide.md#按改动读取) |
 
-对跨页面变动，再读页面联动。修改范围和交付入口是两回事：仅修改一个页面不意味着移除、隐藏或改写其余路径。
+修改已有联动项目时，保留原模式和其他入口。先定位受影响的模块，再读对应规则。
 
-## 2. 按改动找到唯一的规范来源
+## 按模块修改
 
-先读命中的一行；只有跨模块变动才并行打开多个专项。若入口、索引与专项写法不一致，核对当前配置和实现，指出冲突，不在多处补写同一条规则。
-
-| 改动范围 | 唯一主入口与补充条件 |
+| 工作范围 | 规则及入口 |
 | --- | --- |
-| 首页视觉、布局、模块和交互 | [首页模块索引](references/home-guide.md#首页模块索引)定位受影响模块；历史 H01–H15／C01–C04 查[规则索引](references/component-spec.md)。关注卡文案查[用户待关注](references/home-modules/attention.md#生成事件卡描述)，用已有信息，默认宽度尽量自然占两行 |
-| 首页数据、卡片及业务范围 | [业务配置](references/business-config.md)；数据中心字段及来源查[字段来源](references/data-center-fields.md)，改网络业务数据时再读[网络运维基础](references/network-ops-basics.md) |
-| 公共顶栏、导航、主题、字体、图标、运行库及输入 | [公共规范](references/shared-spec.md)，再到其中指定的主题、Token 或组件。浅色欢迎页视觉与验收按 [Aico 引导页](references/detail/components.md#6-aico引导页) |
-| 详情步骤、定位、产物及页签 | [详情指南](references/detail-guide.md)与 `references/detail/` 对应专项；只读记录态不需要完整执行流。从关注卡或「更多」打开故障治理事件，按[故障治理事件](references/detail-guide.md#故障治理事件)整理该事件的证据、状态和核验建议 |
-| 事件进入详情、回调及返回；字段与状态映射 | [页面联动](references/page-linking.md)，不在其他规范另抄状态映射 |
-| 驾舱内配置检查命令、报告、证据审阅或周期历史 | [配置检查工程参考](references/config-check-implementation.md)；只改首页检查统计卡时仍走首页规范 |
-| 运行、分发和验收 | [运行与分发](references/runtime-and-distribution.md)；[验收清单](references/acceptance.md)按模式与改动选择 |
+| 首页模块、图表和交互 | [首页模块索引](references/home-guide.md#首页模块索引)。默认浅色、一个故障任务卡、综合态。明确要求四卡时使用 2×2 简洁数值布局。点卡联动摘要、事件、成效和地图，再点同卡或空白处恢复综合态。[任务统计](references/home-modules/task-statistics.md)、[关注卡文案](references/home-modules/attention.md#生成事件卡描述) |
+| 首页业务配置与扩展 | [业务配置](references/business-config.md)、[数据中心字段](references/data-center-fields.md)。任务、独立关注事件和成效使用各自来源，按能力、对象与任务 ID 关联。扩展网络运维业务时查[网络运维基础](references/network-ops-basics.md)。 |
+| 品牌、导航、主题和输入 | [公共规范](references/shared-spec.md)。智慧边栏、智慧中台与智慧沙盘共用一个外壳。首页用紧凑输入，欢迎与详情复用完整 Composer。 |
+| 事件分析、LUI、画布、产物和动效 | [详情模块索引](references/detail-guide.md#按改动读取)定位规则、源码和验收入口。左侧辅助产物用步骤胶囊，最终产物按[结果卡片图例](references/detail/result-cards.md)选型。配置检查的报告与周期历史见[配置检查工程参考](references/config-check-implementation.md)。 |
+| 首页、事件、命令之间的联动 | [页面联动](references/page-linking.md)。事件、任务和执行会话各有自己的 ID 与状态。欢迎场景或斜杠指令先打开草稿，显式发送后才登记请求，失败保留输入与附件。 |
+| 协作与分发 | [协作合并](references/runtime-and-distribution.md#协作合并)记录上游贡献、适用范围和回归证据。[运行与分发](references/runtime-and-distribution.md)用于环境与打包。 |
 
-### 跨模式必须保留的约束
+详情按来源呈现。接入业务适配器或指定 `source` 时，完整详情使用真实步骤与产物；缺材料时保留事件记录。数据中心示例可按事件 ID 加载对应快照。显式作者演示保留原流程、时序和报告，示例计时和指标只属于演示会话。旧业务缺独立事件时沿用任务摘要，主动命令仍可发起。
 
-- **首页基线。** 默认白色、一张故障主任务卡。列举能力不等于要展示多卡；明确要求四卡时，使用 2×2 等尺寸简洁数值卡。默认无选中为综合态；点卡切换业务，再点同卡或点 [H15 规定的空白区域](references/home-modules/task-statistics.md#h15-选择与收起的界面边界)恢复综合态。各卡保留自身计数；摘要、事件、成效、地图随业务范围联动，不另加范围工具栏或卡片明细按钮。
-- **公共外壳。** 智慧边栏为左导航；智慧中台为左业务侧栏，包含工作摘要、任务统计和待关注；智慧沙盘为右地图及顶部整体成效。首页保留约 48px 紧凑输入；欢迎页复用完整 Composer，业务文案、场景和模板从配置读取。详情复用外壳，不另挂导航或覆写全局主题。
-- **权威数据。** 任务、独立事件、成效来自各自权威数据，通过能力、对象与任务 ID 关联，不强行对齐计数。新增可见能力前核对事件来源和范围成效。缺失来源要说明，正常空数据保留空态，不用无关业务或示例数字补齐。旧样例没有独立事件时，保留任务摘要；source 既有事件入口为空态，主动命令仍可进入工作区。
-- **业务状态。** 不混用事件、任务和会话 ID；100% 或步骤完成不等于事件关闭。草稿独立保留，返回原首页恢复筛选及位置。预览尺寸改变只影响视口，不重置已开事件、首页筛选或输入草稿。
+## 生成、预览与验收
 
-### 详情来源与发送语义
-
-- **来源：** `source` 用于接业务来源或已接任一业务适配器的项目；缺真实材料时显示记录态，不补造结果。随包数据中心可按事件 ID 展示原项目快照。`demo` 用于显式体验作者原流程，清楚标识演示来源，步骤、加载、报告和表格应可运行；演示进度、24／3／2 示例指标和演示时间不回写首页台账。
-- **发送：** linked／detail 的欢迎命令、斜杠菜单、推荐场景只打开双栏待发送工作区，不因选择而新建任务或事件。必须显式发送；成功后 demo 展示作者流程，source 展示真实请求与结果；失败原地保留输入和附件。未接后端的 queued 请求仍等待接管；demo 不执行设备操作。
-
-## 3. 生成、预览与交付
-
-运行需要 Node.js 18+ 和浏览器，依赖、字体与动效随包提供；不先装 Python、其他 Skill、图表库或配置 API Key。环境不确定时先跑 `node "<skill-dir>/scripts/doctor.cjs"`。已有项目按项目自己的构建方式修改和预览。
-
-**新建时**优先选随包数据中心、园区或算力配置，只改本次字段与记录。先用模板构建，不预先全读参考、重写组件或重新找设计稿。
+运行需要 Node.js 18+ 和浏览器，依赖、字体及动效随包离线提供。已有项目用原构建命令。新建时选数据中心、园区或算力配置，在 Skill 目录外指定新目录或空目录。
 
 ```bash
 node "<skill-dir>/scripts/create-project.cjs" --out ./cockpit-demo --mode linked
 ```
 
-- 仅首页：`--mode home`；独立详情：`--mode detail --event <event-id>`。
-- 作者原演示：`--detail-preview demo --detail-case original`；业务来源：`--detail-preview source`。
-- 自定义业务配置：`--config ./business.config.json`；自有素材：`--assets ./my-assets`。
-- 输出目录在 Skill 目录之外，且新建或为空。校验和构建通过后再交付；若失败，先读错误与相关规范，不覆盖原项目或用另一种模板掩盖失败。修改副本后重新构建并刷新。
+- 作者原流程用 `--detail-preview demo --detail-case original`，权威业务详情用 `--detail-preview source`。
+- 自定义配置用 `--config ./business.config.json`，补充素材用 `--assets ./my-assets`。环境不确定时运行 `node "<skill-dir>/scripts/doctor.cjs"`。
+- 修改生成项目后运行 `node ./cockpit-demo/scripts/build.cjs`。三种模式共用一个 `index.page.html`。若浏览器限制本地文件，用 `node ./cockpit-demo/scripts/preview.cjs` 打开同一预览。调整视口时保留当前会话和草稿。
 
-保留 ICT 的 `app.jsx`、`src/` 和本地 `assets/` 分层；三种模式只交付同一个 `index.page.html` 作为预览入口。若本地打开受限，用 `node ./cockpit-demo/scripts/preview.cjs`，打开终端给出的同一页面 HTTP 地址。预览可切换常用尺寸、铺满窗口或输入自定义宽高。
-
-**验收：** 按[验收清单](references/acceptance.md)选受影响项。真实打开 1920×1080 页面并保存截图；涉及响应式再验证较小尺寸。首页变动核对综合态与选择/取消，联动变动核对进入详情及返回状态，详情变动核对 source/demo 边界和发送状态。交付源码、配置、唯一的预览入口链接、截图及实际验证范围；说明真实接口缺口和未跑的检查。发布、上传或另处安装只在用户要求时执行。
+按[验收清单](references/acceptance.md)检查本次范围。视觉改动优先从真实入口打开 1920×1080 页面，对照用户确认的画板保存实拍。响应式变更另查较小视口。交付源码、配置、唯一预览及截图，说明已测场景、尚缺的接口和未验证项。上传、发布或另处安装按用户授权执行。

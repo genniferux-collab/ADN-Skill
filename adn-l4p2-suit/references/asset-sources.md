@@ -28,7 +28,7 @@
 
 用户本轮最终确认以原先白色版布局同步黑色版，并默认只显示一个任务主卡。白色顶盖以原 PNG 保留圆角与光晕，切片下缘用透明蒙版与连续正文渐变重叠，消除原先从切片边缘突然开始的白色覆盖条。右上右侧字段按用户截图恢复为近期检查合规率90%及累计检查设备3280，复用 `pixso-home-map/trend-light.svg / trend.svg` 同源趋势图。
 
-性能整理移除了未被源码、配置或素材引用的四份历史 network-regions/network-hcs1 大图、旧 map-base.svg 和未使用的 site-ai-processing.gif。现用地图、对象层、orbit 动画及所有示例均保留；维护目录存有移出文件及 SHA256。完整 Lucide 节点库仍随包，构建只将使用的图标嵌入页面，许可声明保持不变。
+未使用的四份历史 network-regions/network-hcs1 大图、旧 map-base.svg、site-ai-processing.gif 和 site-ai-processing-orbit.gif 已移入维护归档，附 SHA256 校验值。站点任务提示中的轨道动画由 SVG 和 CSS 绘制。分发包保留现用地图、对象层、所有示例、Lucide 节点库及许可声明，构建时只将使用的图标嵌入页面。
 
 当前欢迎页沿用 UC1-3 页面「UC1」中 2:272089 的侧栏基线，尺寸为 592×1032px。随包 Aico 彩色图形与字标源自同一文件的 2:1296260；brand-light.svg 将最外层字标路径改为深色，来源与两份素材 SHA256 见 uc1-sidebar.provenance.json。浅色欢迎页下一次视觉核对使用 [Aico 引导页画板](detail/components.md#6-aico引导页)指定的来源。
 
@@ -49,6 +49,8 @@
 2026-11-26 按独立详情收尾版本 [v3.2.92](https://github.com/1564252776-dev/Cockpit-3.0-Framework/tree/v3.2.92/cockpit-3-framework) 对齐生成占位、画布产物排布、七枚浅色图标、正文显现和浅色步骤扫光。后续详情改动在融合版的事件工作区和 `references/detail/` 维护。
 
 2026-11-26 后续确认：画布产物排布采用共享融合版 `ed0e70b` 的条件双列规则；生成占位、七枚浅色图标、正文显现和浅色步骤扫光继续采用独立详情 `v3.2.92`。
+
+2026-11-27 对照从 Pixso 导出的 1920×1080「意图响应阶段-过程」画板（3:91855）。通用详情继续复用 11 月 26 日贡献的原始图标、正文动效、加载占位和条件双列排布。嘉定案例及采用同一结构的业务通过 intent-process 启用专用生成框及结论筛选。两份上游贡献可分别追溯至 [50b7d5a](https://github.com/genniferux-collab/ADN-Skill/commit/50b7d5aebca2f71efd5357867c23868454a3e4bd) 和 [3f35624](https://github.com/genniferux-collab/ADN-Skill/commit/3f35624ff68de37c56fe0e7a267b79503167d873)。
 
 详情组件保留在 `assets/starter/src/event-framework`，图标、引导素材及效果位于 `assets/starter/assets/event-framework`。相同运行库、三档字体及可复用文件由套件统一引用；原始许可随资源保留。该来源不包含真实步骤台账、报告业务正文或业务后端；首页记录未提供真实详情时不补造流程。
 

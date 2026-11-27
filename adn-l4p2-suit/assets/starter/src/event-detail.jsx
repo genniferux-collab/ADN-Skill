@@ -3,12 +3,13 @@ import {Table} from 'antd';
 import {useApp} from './context.jsx';
 import {adapters} from './adapters.js';
 import {previewSearch} from './lib/preview-search.js';
-import {eventRecord,normalizeEventDetail,workspaceId} from './event-experience.js';
+import {eventRecord,normalizeEventDetail,sourceEventPrompt,workspaceId} from './event-experience.js';
 import {businessShortcuts} from './command-experience.js';
 import {authorDemoPrompt,detailPreviewMode,resolveDemoCase} from './author-demo.js';
 import DemoEventDetail from './demo-event-detail.jsx';
-import EventWorkspace,{ArtifactTitle,CanvasExpandButton} from './event-framework/event-workspace.jsx';
+import EventWorkspace,{ArtifactTag,ArtifactTitle,CanvasExpandButton} from './event-framework/event-workspace.jsx';
 import LuiPanel,{LuiHeader} from './event-framework/lui-panel.jsx';
+import {ConversationResponse,ConversationStep,ProcessMenu} from './event-framework/conversation.jsx';
 import Composer from './event-framework/composer.jsx';
 import ScrollArea from './event-framework/scroll-area.jsx';
 import {scrollToTarget} from './event-framework/scroll-to.js';
@@ -21,6 +22,7 @@ import './event-detail.css';
 const display = value => value == null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value);
 const updatedAt = (value, config) => Number.isFinite(value) ? new Date(value).toLocaleString('zh-CN',{timeZone:config.runtime.timezone||'Asia/Shanghai'}) : '未提供更新时间';
 const isNetworkFault = record => record?.event.capabilityIds?.includes('fault') === true;
+const attentionStatusIcons={manual:'thought',queued:'nav-history',paused:'nav-history'};
 const impactChecks = {
   title:'影响核验建议',
   items:['按异常时段对齐业务失败记录、网络告警和相关接口计数。', '若丢弃与业务失败同时上升，再核对对应路径与接口。若时间不一致，分别排查。'],
@@ -109,39 +111,46 @@ function FaultRecordCards({record,config}){
 
 export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer}) {
   const [full,setFull]=useState(false),left=useRef(null),right=useRef(null),relatedTasks=useRef(null);
+  const [expanded,setExpanded]=useState(true),[closedSteps,setClosedSteps]=useState({});
   if(!record)return <section className="suite-event-empty" aria-label="事件详情空态"><h1>暂无可查看的事件</h1><p>当前数据来源未提供事件记录。</p><button type="button" onClick={onBack}>返回首页</button></section>;
   const {event,object,tasks,missingTaskIds,statusLabel}=record;
   const fault=isNetworkFault(record);
   const relatedObject=event.location||object?.name;
-  return <div className={'ck-event suite-record-workspace'+(full?' is-full':'')} data-event-id={event.id} data-detail-state="record">
-    <LuiPanel areaRef={left} composer={composer} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页"/>}>
-      <article className="ck-generated suite-record-response" aria-label="事件记录">
-        <header className="suite-record-response-heading">
-          <h2 className="ck-response-title"><Icon name="remarks" size={14}/>事件记录</h2>
-          <span className="suite-record-status">{statusLabel}</span>
-        </header>
-        {(event.detail||tasks.length>0||loadPending||loadError)&&<div className="ck-process">
-          {event.detail&&<p className="suite-source-text">{event.detail}</p>}
-          {tasks.length>0&&<>
-            <ul className="suite-record-phases">
-              {tasks.map(task=><li className="ck-step" key={task.id}>
-                <span className="ck-step-node"><Icon name="remarks"/></span>
-                <h3>{task.phase||task.title}</h3>
-                {task.phase&&task.phase!==task.title&&<p>{task.title}</p>}
-              </li>)}
-            </ul>
-            <div className="ck-artifact-tags" data-artifact-tag-appearance="attention">
-              <button type="button" className="ck-artifact-tag" onClick={()=>{
-                const target=relatedTasks.current;
-                target?.focus({preventScroll:true});
-                scrollToTarget(right.current,target);
-              }}><Icon name="locate" size={12}/><span>关联任务</span></button>
-            </div>
-          </>}
-          {loadPending&&<p className="suite-record-note" role="status">正在读取事件详情。</p>}
-          {loadError&&<p className="suite-detail-error" role="alert">详情加载失败，已保留事件记录。{loadError}</p>}
-        </div>}
-      </article>
+  const hasProcess=!!event.detail||tasks.length>0;
+  const toggleProcess=()=>setExpanded(value=>!value);
+  const locateTask=id=>{
+    const group=relatedTasks.current;
+    const target=tasks.length===1?group:Array.from(group?.querySelectorAll('[data-related-task-id]')||[]).find(row=>row.dataset.relatedTaskId===id);
+    target?.focus({preventScroll:true});
+    scrollToTarget(right.current,target);
+  };
+  return <div className={'ck-event suite-record-workspace'+(full?' is-full':'')} data-event-id={event.id} data-detail-state="record" data-phase="record">
+    <LuiPanel areaRef={left} composer={composer} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页">
+      {hasProcess&&<ProcessMenu expanded={expanded} onToggle={toggleProcess}/>}
+    </LuiHeader>}>
+      <ConversationResponse prompt={sourceEventPrompt(record)} title={statusLabel}
+        icon={attentionStatusIcons[event.status]||'thought'}
+        expanded={expanded} onToggle={toggleProcess}
+        process={hasProcess&&<>
+          {event.detail&&<p>{event.detail}</p>}
+          <div className="ck-steps">{tasks.map(task=>{
+            const stage=task.phase||task.title;
+            const status=config.statusLabels[task.status]||task.status;
+            const facts=[task.scope,Number.isFinite(task.progress)?'任务进度 '+task.progress+'%':null].filter(Boolean);
+            return <ConversationStep key={task.id} id={task.id} title={stage} recorded
+              nodeIcon={task.status==='queued'||task.status==='paused'?'nav-history':'remarks'} stateLabel={status}
+              expanded={!closedSteps[task.id]} onToggle={()=>setClosedSteps(current=>({...current,[task.id]:!current[task.id]}))}
+              onLocate={()=>locateTask(task.id)}>
+              {facts.length>0&&<span>{facts.join(' · ')}</span>}
+              <div className="ck-artifact-tags" data-artifact-tag-appearance="attention">
+                <ArtifactTag artifact={{id:task.id,title:tasks.length===1?'关联任务':task.title,icon:'remarks'}} onLocate={locateTask}/>
+              </div>
+            </ConversationStep>;
+          })}</div>
+        </>}>
+        {loadPending&&<p className="suite-record-note" role="status">正在读取事件详情。</p>}
+        {loadError&&<p className="suite-detail-error" role="alert">详情加载失败，已保留事件记录。{loadError}</p>}
+      </ConversationResponse>
     </LuiPanel>
     <section className="ck-canvas" aria-label="事件记录画布"><header className="ck-canvas-head"><h2 className="ck-tab ck-panorama is-active"><Icon name="panorama" size={14}/>全景画布</h2><CanvasExpandButton full={full} onToggle={()=>setFull(value=>!value)}/></header>
       <ScrollArea areaRef={right} label="事件详情画布滚动条">
@@ -158,7 +167,7 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
             <dl>{object.resources.map(resource=><div key={resource.id}><dt>{resource.label}</dt><dd>{resource.count}</dd></div>)}</dl>}
         </RecordSummaryCard>}
         <RecordSummaryCard title={`关联任务（${event.taskIds.length}）`} sectionRef={relatedTasks}>
-          {tasks.map(task=><article className="suite-related-task" key={task.id} data-related-task-id={task.id}>
+          {tasks.map(task=><article className="suite-related-task" key={task.id} tabIndex={tasks.length>1?-1:undefined} data-related-task-id={task.id}>
             <header><h3>{task.title}</h3><span>{config.statusLabels[task.status]||task.status}</span></header>
             <p className="suite-source-text">{task.detail||task.phase}</p>
             <dl>
@@ -187,7 +196,7 @@ function EventDetailSession({eventId,active,entry}){
   const useExample=authorDemo&&config.runtime?.demo===true&&(fromAttention||config.experience?.useAuthorDemo!==true);
   const exampleDetail=useMemo(()=>{
     if(!useExample||!examples||!Object.hasOwn(examples,eventId))return null;
-    return normalizeEventDetail(record,examples[eventId]);
+    return normalizeEventDetail(record,examples[eventId],{example:true});
   },[useExample,examples,eventId,record]);
   const [loaded,setLoaded]=useState({id:null,detail:null,error:'',pending:false});
   const sequence=useRef(0),heading=useRef(null);
@@ -224,9 +233,12 @@ function EventDetailSession({eventId,active,entry}){
         key={detailWorkspaceId}
         {...detail}
         sourceSnapshot
+        responseIcon={fromAttention&&detail.phase==='complete'?attentionStatusIcons[record.event.status]:undefined}
         sourceNotice={sourceNotice}
-        artifactTagAppearance={fromAttention?(detail.phase==='complete'?'attention-complete':'attention'):undefined}
+        artifactTagAppearance={fromAttention?'attention':undefined}
         event={{...detail.event,id:detailWorkspaceId}}
+        actionEventId={record.event.id}
+        artifactActions={adapters.artifactActions}
         completedAt={detail.completedAt||''}
         duration={detail.duration||''}
         shortcuts={businessShortcuts(config)}

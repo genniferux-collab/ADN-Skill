@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useApp} from './context.jsx';
 import {businessShortcuts} from './command-experience.js';
+import {normalizeExampleSnapshot} from './event-experience.js';
 import {adapters} from './adapters.js';
 import {previewSearch} from './lib/preview-search.js';
 import {detailPreviewMode,resolveDemoCase} from './author-demo.js';
@@ -41,7 +42,7 @@ export function RequestReceiptSession({taskId,active}){
  const submit=({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false});
  if(detailPreviewMode(config,adapters)==='demo'){
   const scenario=!config.experience?.useAuthorDemo&&config.scenarios.find(item=>item.prompt===task.prompt&&item.commandId===receipt?.commandId&&item.exampleEventId);
-  const preset=scenario&&config.exampleEventDetails?.[scenario.exampleEventId];
+  const preset=scenario&&normalizeExampleSnapshot(config.exampleEventDetails?.[scenario.exampleEventId]);
   if(preset)return <div className="ck-root suite-event-content" data-detail-state="example-request">
    <EventWorkspace
     {...preset}
