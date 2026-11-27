@@ -1,73 +1,19 @@
 # 公共图标索引
 
-本文件列出公共图标名称及原始资产。完整可用名称以 assets/event-framework/icons/manifest.json 为准；几何来自原始资源，分组SVG按viewBox独立裁出。
+[图标清单](../../assets/starter/assets/event-framework/icons/manifest.json)记录名称、原始文件与素材来源。普通操作按名称查表；分组 SVG 按原 viewBox 裁出，单色图标以 mask/currentColor 接入[主题](tokens.md)。
 
-| name | 文件 | 来源 |
-| --- | --- | --- |
-| artifact | assets/event-framework/icons/artifact.svg | generic artifact #DFDFDF |
-| assistant | assets/event-framework/icons/assistant.png | shell-assistant.png |
-| attachment | 深色 attachment.svg，浅色 attachment-light.svg | 原始 SVG |
-| back | assets/event-framework/icons/back.svg | lui-back.svg |
-| brand | assets/event-framework/icons/brand.svg | shell-brand.svg |
-| chat | assets/event-framework/icons/chat.svg | shell-chat.svg |
-| checks | assets/event-framework/icons/checks.svg | shell-checks.svg |
-| close | assets/event-framework/icons/close.svg | original Lucide registry: x |
-| command-change | assets/event-framework/icons/command-change.svg | lui-command-change.svg |
-| command-check | assets/event-framework/icons/command-check.svg | lui-command-check.svg |
-| command-document | assets/event-framework/icons/command-document.svg | lui-command-document.svg |
-| completed | assets/event-framework/icons/completed.svg | lui-completed.svg |
-| copy | 深色 copy.svg，浅色 copy-light.svg | 原始 SVG |
-| dislike | 深色 dislike.svg，浅色 dislike-light.svg | 原始 SVG |
-| expand | assets/event-framework/icons/expand.svg | canvas-area original path |
-| file | assets/event-framework/icons/file.svg | lui-report-file.svg |
-| help | assets/event-framework/icons/help.svg | shell-help.svg |
-| home | assets/event-framework/icons/home.svg | shell-home.svg |
-| info | assets/event-framework/icons/info.svg | lui-disclaimer.svg |
-| like | 深色 like.svg，浅色 like-light.svg | 原始 SVG |
-| locate | assets/event-framework/icons/locate.svg | lui-step-locate.svg |
-| menu | assets/event-framework/icons/menu.svg | shell-menu.svg |
-| microphone | 深色 microphone.svg，浅色 microphone-light.svg | 原始 SVG |
-| more | assets/event-framework/icons/more.svg | lui-more.svg |
-| navigation | assets/event-framework/icons/navigation.svg | shell-navigation.svg |
-| open-tab | assets/event-framework/icons/open-tab.svg | artifact-open-tab.svg |
-| panorama | 深色 ic_ict_deployment.svg，浅色 ic_ict_deployment-light.svg | 原始 SVG |
-| processing | assets/event-framework/icons/result_dark_180.webp | 用户提供深色进行中动效 |
-| regenerate | 深色 regenerate.svg，浅色 regenerate-light.svg | 原始 SVG |
-| remarks | assets/event-framework/icons/ic_public_remarks.svg | Pixso 浅色「意图响应阶段-过程」会话卡 3:93286 / 3:93356 |
-| resource | assets/event-framework/icons/resource.svg | shell-resource.svg |
-| restore | assets/event-framework/icons/restore.svg | canvas-area original path |
-| search | assets/event-framework/icons/search.svg | shell-search.svg |
-| send | assets/event-framework/icons/send.svg | lui-input-actions.svg |
-| send-active | assets/event-framework/icons/send-active.svg | lui-input-active.svg |
-| step-done | assets/event-framework/icons/step-done.svg | lui-step-done.svg |
-| step-running | assets/event-framework/icons/step-running.svg | lui-step-running.svg |
-| step-selected | assets/event-framework/icons/step-selected.svg | lui-step-selected.svg |
-| tab-file | assets/event-framework/icons/tab-file.svg | original Lucide registry: file-text |
-| theme | assets/event-framework/icons/theme.svg | shell-sun.svg |
-| thought | assets/event-framework/icons/thought.svg | lui-thought.svg |
-| tools-more | assets/event-framework/icons/tools-more.svg | lui-response-tools.svg |
-| user | assets/event-framework/icons/user.svg | shell-user.svg |
+| 使用位置 | 素材与状态 |
+| --- | --- |
+| 全景画布 | `panorama` / `panorama-light` 分别对应 `ic_ict_deployment.svg` 和 `ic_ict_deployment-light.svg`，14×14px。选中用 `--ck-icon-primary`，未选中用 `--ck-icon-secondary`。`panorama.svg` 供旧深色引用。 |
+| 画布操作 | 右侧新开页签图标与点击区均为 14×14px，放大／还原为 20px。普通文档、会话及放大／还原使用主要图标色，浅色为 #191919。 |
+| 会话与线索 | `remarks` 对应 `ic_public_remarks.svg`，取自 Pixso 3:93286 / 3:93356 的 14px 会话线框。信秒贷、IFIT、故障线索及核验建议复用这个标题图标。[过程画板](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A91855) |
+| 标题、输入工具 | `regenerate`、`copy`、`like`、`dislike`、`attachment`、`microphone` 按主题取原文件及对应 `-light.svg`。 |
+| 思考节点 | 正在思考／已思考均使用静态 `thought.svg`，14×14px、次要图标色，深色 #AEAEAE。 |
+| 执行步骤 | 16×16px 原生 SVG。浅色按执行与选中态选 `step-running-light`、`step-running-selected-light`、`step-done-light`、`step-selected-light`；深色取相应原资产。保留多色与透明填充。 |
+| 参数模板 | [template-expand.svg](../../assets/starter/assets/event-framework/welcome/template-expand.svg) 向外展开、`template-collapse.svg` 向内收起，`parameter-chevron.svg` 用于 10px 参数选择箭头。分别以 mask 绑定 `color-link`。 |
 
-全景画布图标为 14px。未选中的全景画布使用 `--ck-icon-secondary`，选中时使用 `--ck-icon-primary`。普通文档、会话产物图标及画布放大／还原使用主要图标 Token，浅色对应 `#191919`。保留各自矢量轮廓。
-artifact为通用系统产物图标；file为兼容资源。结论卡片及同一最终产物的实际图标由下文固定类型映射决定，不用file代替。
-画布卡片右新开页签：图标与点击区均14×14。标题栏的放大/还原是20，二者不可混淆。
-思考光云资源在assets/effects/generating-glow.svg；可选流光依赖及LICENSE在assets/runtime/border-beam。
-
-全景画布保留各主题原始的 14×14px SVG 轮廓。
-
-panorama.svg 保留为深色图标的兼容资源；主题资产见上表。
-
-「信秒贷业务会话详情」「IFIT会话信息」标题使用 Pixso 原始 14px 会话线框资产。故障记录画布中的「事件线索」和状态对应的核验建议使用同一图标及产物标题组件。思考节点保留 `thought.svg` 和次要图标色。多色步骤状态及质感结论产物沿用原始资产颜色。[Pixso 意图响应阶段-过程](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A91855)
-
-进行中总过程图标processing使用用户提供的深色result_dark_180.webp（180×180、240帧），保持原文件、透明背景、彩色动态；动效显示18×18，静态回退14×14，共用14×14排版占位并居中溢出绘制，不添加旋转/滤镜或改成单色mask；适用于“正在执行处置步骤”左侧图标。完成切换completed。减少动态偏好、motion.enabled=false或paused时使用processing.svg静态回退。该资产只声明深色版本。动画有透明出血，不能与静态直接按相同图片尺寸替换；默认按18/14比例补偿，不裁切帧、不改变标题位置或行高。
-
-思考节点统一使用原始thought.svg静态图标，包括正在思考和已思考；保持#AEAEAE、14×14尺寸和原位置。上方总过程五色动效作为视觉焦点，不同时为思考子节点添加运动。
+总过程进行中用原始深色动画 [result_dark_180.webp](../../assets/starter/assets/event-framework/icons/result_dark_180.webp)，180×180、240 帧、透明循环。动图绘制 18×18px，静态回退 14×14px，在同一个 14×14px 占位中居中。减少动态偏好、`motion.enabled=false` 或暂停时用 `processing.svg`，完成切换 `completed`。播放层仅跳过此文件末尾完全透明的 ANMF 帧；保留原字节及其他帧时序，卸载时取消请求并释放 Blob URL。柔光[原始资源](../../assets/starter/assets/event-framework/effects/generating-glow.svg)及可选 [Border Beam 许可](../../assets/starter/assets/library/border-beam/LICENSE)随包提供。
 
 ### 最终结论卡片固定图标
-原稿 SVG 为 28×28px，保留原始渐变。最终产物按[结果卡片图例](result-cards.md)取类型和业务状态，报告使用原始文件图标，告警使用对应的处置态资产。告警接入时必须提供来源中有效的处置状态。结论卡、同一产物的画布标题和内部页签共用资产，按容器调整尺寸。步骤内及溢出标签使用系统图标（`artifact.icon / iconSrc`，默认 `artifact`），普通产物标签与画布标题共用系统图标。业务状态随来源更新。[定位与时序](integration.md)
 
-五色进行中资源实际为动画WebP，原文件240帧、无限循环，最后一帧完全透明。播放层仅对已确认的该240帧资源跳过末尾ANMF空白帧，避免循环闪空；原文件字节保持不变，其他帧/时间不变。组件卸载取消请求并释放Blob URL；完成、暂停和减少动态偏好规则仍保留。
-
-浅色步骤状态使用独立16×16原始SVG：step-running-light、step-running-selected-light、step-done-light、step-selected-light，按执行状态和选中状态切换；深色保持原资产。保留SVG自身多色与透明填充，不套普通图标hover或单色滤镜。
-
-模板输入专用资产：`assets/event-framework/welcome/template-expand.svg`（收起面板时向外展开）、`template-collapse.svg`（展开面板时向内收起）、`parameter-chevron.svg`（参数选择10px）。来自设计稿原始SVG，以mask绑定color-link；不要将双箭头整体旋转180度代替状态切换。
+结论卡、同一产物的画布标题和内部页签共用 28×28px 原始渐变 SVG，按容器调整尺寸。[结果卡类型及业务状态](result-cards.md)决定报告／文档用文件图标、告警用对应处置态图标。辅助产物标签与溢出标签使用 `artifact.icon` / `iconSrc`，默认 `artifact`；普通产物画布标题与其标签共用系统图标。`file` 为兼容资源。[定位与时序](integration.md)

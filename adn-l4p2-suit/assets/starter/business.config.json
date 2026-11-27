@@ -6154,6 +6154,24 @@
       "phase": "已暂停",
       "detail": "演示任务：故障处置已暂停，等待继续处理。",
       "updatedAt": 1794814294555
+    },
+    {
+      "id": "demo-fault-bgp-recovery-running",
+      "category": "fault",
+      "objectId": "waigaoqiao",
+      "title": "外高桥出口 BGP 邻居故障处置",
+      "type": "fault-governance",
+      "typeLabel": "网络故障治理",
+      "scope": "外高桥DC",
+      "status": "running",
+      "progress": 8,
+      "phase": "定位出口邻居中断",
+      "prompt": "请排查外高桥DC 主出口 BGP 邻居中断的原因，恢复后核对业务路由。",
+      "updatedAt": 1794814534555,
+      "result": {},
+      "attention": true,
+      "eventTitle": "【故障治理】外高桥DC 出口 BGP 邻居中断",
+      "detail": "主出口 BGP 邻居中断，正在定位受影响的互联链路。随后将核对接口记录和业务前缀，确定处置范围。"
     }
   ],
   "summaryMetrics": [
@@ -6458,6 +6476,23 @@
       "status": "processing",
       "rawStatus": "analyzing",
       "statusLabel": null,
+      "updatedAt": 1794814534555
+    },
+    {
+      "id": "dc-event-live-waigaoqiao-bgp",
+      "title": "【故障治理】外高桥DC 出口 BGP 邻居中断",
+      "detail": "主出口 BGP 邻居中断，正在定位受影响的互联链路。随后将核对接口记录和业务前缀，确定处置范围。",
+      "objectId": "waigaoqiao",
+      "location": "外高桥DC",
+      "taskIds": [
+        "demo-fault-bgp-recovery-running"
+      ],
+      "capabilityIds": [
+        "fault"
+      ],
+      "status": "processing",
+      "rawStatus": "running",
+      "statusLabel": "处置中",
       "updatedAt": 1794814534555
     }
   ],
@@ -7626,6 +7661,194 @@
         }
       ],
       "activeIndex": 2
+    },
+    "dc-event-live-waigaoqiao-bgp": {
+      "event": {
+        "id": "dc-event-live-waigaoqiao-bgp",
+        "title": "【故障治理】外高桥DC 出口 BGP 邻居中断",
+        "prompt": "请排查外高桥DC 主出口 BGP 邻居中断的原因，恢复后核对业务路由。",
+        "intent": "核对邻居状态、互联口两端记录和路由变化，再用恢复后的邻居状态与前缀数量交叉验证。",
+        "summary": "主出口 BGP 邻居中断，正在定位受影响的互联链路。随后将核对接口记录和业务前缀，确定处置范围。"
+      },
+      "demoExecution": true,
+      "phase": "running",
+      "activeIndex": 0,
+      "steps": [
+        {
+          "id": "wgq-bgp-alert",
+          "title": "定位出口邻居中断",
+          "runningText": "核对出口设备的邻居告警，确认中断时间、受影响的对等体和业务前缀范围。",
+          "description": "主出口邻居由 Established 转为 Idle，该邻居原通告的 12 条业务前缀撤回。",
+          "artifactIds": [
+            "wgq-bgp-alert-record"
+          ]
+        },
+        {
+          "id": "wgq-bgp-diagnose",
+          "title": "核对互联口与维护记录",
+          "runningText": "正在对齐互联口两端的接口事件、对端维护记录和 BGP 会话信息。",
+          "description": "对端互联口在维护后仍处于关闭状态，本端同时记录链路 Down，BGP 配置未发生变更。",
+          "artifactIds": [
+            "wgq-bgp-diagnostics"
+          ]
+        },
+        {
+          "id": "wgq-bgp-mitigate",
+          "title": "恢复互联口并核对邻居重建",
+          "runningText": "正在处理受影响的互联口，并等待对端接口状态与邻居会话回执。",
+          "description": "维护记录确认对端互联口已恢复，两端链路 Up。BGP 会话重建并重新接收业务前缀。",
+          "artifactIds": [
+            "wgq-bgp-change-record"
+          ]
+        },
+        {
+          "id": "wgq-bgp-verify",
+          "title": "验证邻居与业务前缀",
+          "runningText": "正在核对邻居稳定性、接收前缀数和出口可达性。",
+          "description": "连续三个采样周期内邻居保持 Established，全部 12 条业务前缀恢复，主出口业务探测可达。",
+          "artifactIds": [
+            "wgq-bgp-recovery-report"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "wgq-bgp-alert-record",
+          "title": "外高桥 BGP 告警记录",
+          "kind": "ordinary",
+          "surface": "plain",
+          "content": {
+            "type": "facts",
+            "fields": [
+              {
+                "label": "监测范围",
+                "value": "外高桥DC · 主出口"
+              },
+              {
+                "label": "告警时间",
+                "value": "2026/11/16 15:35:20"
+              },
+              {
+                "label": "邻居状态",
+                "value": "Established → Idle"
+              },
+              {
+                "label": "路由变化",
+                "value": "来自该邻居的 12 条业务前缀撤回"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wgq-bgp-diagnostics",
+          "title": "BGP 中断关联分析",
+          "kind": "ordinary",
+          "surface": "plain",
+          "content": {
+            "type": "facts",
+            "fields": [
+              {
+                "label": "关联对象",
+                "value": "主出口点对点互联"
+              },
+              {
+                "label": "本端接口",
+                "value": "链路 Down"
+              },
+              {
+                "label": "对端维护记录",
+                "value": "互联口维护后尚未恢复"
+              },
+              {
+                "label": "BGP 配置核对",
+                "value": "两端邻居配置无变更"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wgq-bgp-change-record",
+          "title": "互联口与邻居恢复记录",
+          "kind": "ordinary",
+          "surface": "plain",
+          "content": {
+            "type": "facts",
+            "fields": [
+              {
+                "label": "处置对象",
+                "value": "主出口对端互联口"
+              },
+              {
+                "label": "处置回执",
+                "value": "对端维护记录已确认互联口恢复"
+              },
+              {
+                "label": "链路核对",
+                "value": "两端接口均为 Up"
+              },
+              {
+                "label": "邻居重建",
+                "value": "会话状态转为 Established"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wgq-bgp-recovery-report",
+          "title": "外高桥DC BGP 邻居恢复验证报告",
+          "kind": "report",
+          "surface": "plain",
+          "content": {
+            "type": "table",
+            "columns": [
+              {
+                "key": "item",
+                "title": "验证项"
+              },
+              {
+                "key": "before",
+                "title": "处置前"
+              },
+              {
+                "key": "after",
+                "title": "恢复验证"
+              },
+              {
+                "key": "result",
+                "title": "结论"
+              }
+            ],
+            "rows": [
+              {
+                "item": "邻居状态",
+                "before": "Idle",
+                "after": "连续三个采样周期保持 Established",
+                "result": "邻居已稳定"
+              },
+              {
+                "item": "该邻居的业务前缀",
+                "before": "0 条",
+                "after": "12 / 12 条恢复",
+                "result": "与中断前一致"
+              },
+              {
+                "item": "主出口探测",
+                "before": "经该邻居的探测路径不可达",
+                "after": "经恢复的主出口路径可达",
+                "result": "转发恢复"
+              }
+            ]
+          },
+          "artifactType": "report",
+          "summary": "对端互联口恢复后，BGP 邻居重新进入 Established，12 条业务前缀全部恢复。连续三个采样周期邻居稳定，主出口业务探测可达。"
+        }
+      ],
+      "finalArtifactId": "wgq-bgp-recovery-report",
+      "completeBehavior": "collapsed",
+      "executionResult": {
+        "taskId": "demo-fault-bgp-recovery-running",
+        "summary": "对端互联口恢复后，BGP 邻居重新进入 Established，12 条业务前缀全部恢复。连续三个采样周期邻居稳定，主出口业务探测可达。"
+      }
     }
   },
   "experience": {

@@ -37,15 +37,15 @@ export function CanvasArtifact({artifact,children,onLocate,onOpen,highlight,stan
   <div className="ck-artifact-body" style={{paddingTop:standalone&&artifact.kind==='editor'?0:(artifact.contentGap??16)}}>{children}</div>
  </section>;
 }
-function Completion({event,artifact,artifacts,actionEventId,artifactActions,timestamp,speed,animate,onLocate,highlight,onPresented,forceReveal}){
- const lines=useMemo(()=>{let delay=0;return (event.conclusionBlocks||[{as:'p',text:event.summary||''}]).map(block=>{const line={...block,delay};delay+=streamDuration(block.text,speed)+80;return line;});},[event.conclusionBlocks,event.summary,speed]);
+function Completion({blocks,artifact,artifacts,actionEventId,artifactActions,timestamp,speed,animate,onLocate,highlight,onPresented,forceReveal}){
+ const lines=useMemo(()=>{let delay=0;return blocks.map(block=>{const line={...block,delay};delay+=streamDuration(block.text,speed)+80;return line;});},[blocks,speed]);
  const delay=lines.length?lines.at(-1).delay+streamDuration(lines.at(-1).text,speed)+180:0;
  const ready=useRevealAfter(delay,animate)||forceReveal;
  useEffect(()=>{if(ready)onPresented();},[ready,onPresented]);
  return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line,i)=><StreamText key={i} {...line} speed={speed} animate={animate}/>)}{ready&&artifact&&<FinalArtifact key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight}/>}</section>;
 }
 
-export default function EventWorkspace({event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,composerActive=true,sourceSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId}){
+export default function EventWorkspace({event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,composerActive=true,sourceSnapshot=false,replayingSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId}){
  const generatedAt=completedAt||(sourceSnapshot?'':'未提供完成时间');
  const lui=useRef(null),canvas=useRef(null),root=useRef(null),timer=useRef(null),pending=useRef(null),sequence=useRef(0),followed=useRef(false),scrollPositions=useRef(new Map()),followLui=useRef(true),followCanvas=useRef(true);
  const pauseFollow=side=>{(side==='lui'?followLui:followCanvas).current=false;cancelScroll(side==='lui'?lui.current:canvas.current);};
@@ -105,8 +105,15 @@ export default function EventWorkspace({event,actionEventId=event.id,artifactAct
  const toggleProcess=()=>{pauseFollow('lui');if(!expanded)setOpen({});setExpanded(!expanded);};
  const toggle=id=>{pauseFollow('lui');setSelected(id);setOpen(o=>({...o,[id]:!o[id]}));};
  const highlighted=(side,id,kind='artifact')=>kind==='artifact'&&highlight?.side===side&&highlight.id===id&&highlight.kind===kind?highlight.seq:0;
- const copy=async()=>{try{await navigator.clipboard.writeText(event.summary||'');setNotice('已复制回答');}catch{setNotice('复制暂不可用，请选择回答文字复制。');}};
- const stateFor=a=>artifactState(a,steps,phase,activeIndex,{activeArtifactIndex,generationMode});
+ const conclusionBlocks=useMemo(()=>event.conclusionBlocks??[{as:'p',text:event.summary||''}],[event.conclusionBlocks,event.summary]);
+ const copyText=conclusionBlocks.map(block=>block.text).filter(text=>text.trim()).join('\n');
+ const copy=async()=>{try{await navigator.clipboard.writeText(copyText);setNotice('已复制回答');}catch{setNotice('复制暂不可用，请选择回答文字复制。');}};
+ const stateFor=a=>{
+  const state=artifactState(a,steps,phase,activeIndex,{activeArtifactIndex,generationMode});
+  // The completed example's final payload is published only after its verification interval.
+  return replayingSnapshot&&a.id===final?.id&&state.visible?{...state,generating:true}:state;
+ };
+ const preparingWithoutEvidence=replayingSnapshot&&phase==='running'&&!artifacts.some(a=>stateFor(a).visible);
  const processCanvas=intentProcess&&!thinking;
  const filterActive=processCanvas&&conclusionsOnly&&!activeTab;
  const conclusion=intentProcess?visibleConclusion(event,phase,final,artifacts,stateFor):null;
@@ -133,24 +140,25 @@ export default function EventWorkspace({event,actionEventId=event.id,artifactAct
        const stepArtifacts=stepArtifactIds(step).map(id=>artifacts.find(a=>a.id===id)).filter(Boolean);
        const tags=stepArtifacts.filter(a=>(a.id!==final?.id||phase!=='complete'&&intentProcess)&&stateFor(a).visible&&!stateFor(a).generating);
        const description=state.running?(step.runningText||(sourceSnapshot?'':'正在处理…')):step.description;
+       const hasHistory=intentProcess&&step.history?.length>0;
        const highlight=highlighted('lui',step.id,'step');
        const row=<ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!open[step.id]}
          running={state.running} selected={state.selected} animate={state.running&&enabled}
          nodeIcon={state.running?'step-running':state.selected?'step-selected':'step-done'} stateLabel={state.running?'进行中':'已完成'}
          highlight={highlight} style={highlightStyle(highlight)}
-         onToggle={(!sourceSnapshot||running||description||tags.length>0)?()=>toggle(step.id):undefined}
+         onToggle={(!sourceSnapshot||running||description||tags.length>0||hasHistory)?()=>toggle(step.id):undefined}
          onLocate={stepArtifacts.some(a=>stateFor(a).visible)||sharedHeading?.id===step.id?()=>locateStep('canvas',step.id):undefined}>
          {description&&<StreamText text={description} animate={state.running&&enabled} speed={speed}/>}
          <ArtifactTags artifacts={tags} onLocate={locateCanvas} highlighted={id=>highlighted('lui',id)} highlightStyle={highlightStyle} appearance={artifactTagAppearance}/>
        </ConversationStep>;
-       if(!intentProcess||!step.history?.length)return row;
+       if(!hasHistory)return row;
        return <React.Fragment key={step.id}>
         {row}
         <ProcessHistory entries={step.history} visible={!!open[step.id]} artifacts={artifacts} stateFor={stateFor} onLocate={locateCanvas}/>
        </React.Fragment>;
      })}</div>
     </>}>
-    {phase==='complete'&&<><Completion key={event.id} event={event} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={completedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui',final?.id)} onPresented={onPresented} forceReveal={forceReveal}/>{presented&&<footer className="ck-response-footer">{(generatedAt||duration)&&<span>{generatedAt}{duration?'｜用时'+duration+'秒':''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20}/></button><button aria-label="复制回答" onClick={copy}><Icon name="copy" size={20}/></button>{['like','dislike'].map(value=><button key={value} aria-label={value==='like'?'点赞':'点踩'} aria-pressed={feedback===value} onClick={()=>{const next=nextFeedback(feedback,value);setFeedback(next);onFeedback?.(next);}}><Icon name={value} size={20}/></button>)}<details><summary aria-label="回答更多操作"><Icon name="tools-more" size={20}/></summary><div className="ck-menu"><button disabled={!final} onClick={()=>final&&locateCanvas(final.id)}>定位最终产物</button></div></details></div></footer>}</>}
+    {phase==='complete'&&<><Completion key={event.id} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={completedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui',final?.id)} onPresented={onPresented} forceReveal={forceReveal}/>{presented&&<footer className="ck-response-footer">{(generatedAt||duration)&&<span>{generatedAt}{duration?'｜用时'+duration+'秒':''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20}/></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20}/></button>{['like','dislike'].map(value=><button key={value} aria-label={value==='like'?'点赞':'点踩'} aria-pressed={feedback===value} onClick={()=>{const next=nextFeedback(feedback,value);setFeedback(next);onFeedback?.(next);}}><Icon name={value} size={20}/></button>)}<details><summary aria-label="回答更多操作"><Icon name="tools-more" size={20}/></summary><div className="ck-menu"><button disabled={!final} onClick={()=>final&&locateCanvas(final.id)}>定位最终产物</button></div></details></div></footer>}</>}
     {sourceNotice}
     {notice&&<p className="ck-notice" role="status">{notice}</p>}
    </ConversationResponse>}
@@ -174,7 +182,7 @@ export default function EventWorkspace({event,actionEventId=event.id,artifactAct
     <CanvasExpandButton full={full} onToggle={()=>setFull(value=>!value)}/>
    </header>
    <ScrollArea areaRef={canvas} label="画布内容滚动条" panelId={canvasPanelId} labelledBy={tabId(openedArtifacts.findIndex(artifact=>artifact.id===activeTab)+1)}>
-    {thinking&&!filterActive&&<div className="ck-preparing-card"><GeneratingArtifact paused={paused}/></div>}
+    {(thinking||preparingWithoutEvidence)&&!filterActive&&<div className="ck-preparing-card"><GeneratingArtifact paused={paused}/></div>}
     {canvasGroups.map((group,index)=>{
      const visible=group.artifacts.some(artifact=>stateFor(artifact).visible&&(!activeTab||artifact.id===activeTab));
      return <section key={intentProcess?'intent-process':group.step?.id||index} data-canvas-step={group.step?.id}
@@ -193,9 +201,9 @@ export default function EventWorkspace({event,actionEventId=event.id,artifactAct
        return <div key={artifact.id} className="ck-artifact-slot" data-compact={compact||undefined}
          data-canvas-owner={intentProcess?owningStep(steps,artifact.id)?.id:undefined}
          hidden={!state.visible||filtered||!!activeTab&&artifact.id!==activeTab}>
-        <CanvasArtifact artifact={artifact} final={artifact.id===final?.id&&(phase==='complete'||!intentProcess)}
+        <CanvasArtifact artifact={artifact} final={artifact.id===final?.id&&!replayingSnapshot&&(phase==='complete'||!intentProcess)}
          onLocate={locateLui} onOpen={openTab} highlight={highlighted('canvas',artifact.id)}
-         standalone={activeTab===artifact.id} interactive={ready} preparing={stage==='preparing'&&!artifact.showWhileGenerating}>
+         standalone={activeTab===artifact.id} interactive={ready} preparing={stage==='preparing'&&!artifact.showWhileGenerating||replayingSnapshot&&artifact.id===final?.id}>
          {showContent&&<div className="ck-content-reveal">{artifactContent(artifact)}</div>}
          {state.generating&&stage!=='content'&&!artifact.showWhileGenerating&&
            (stage==='skeleton'?<ArtifactSkeleton kind={artifact.kind}/>:<GeneratingArtifact label={artifact.generatingLabel} paused={paused}/>)}

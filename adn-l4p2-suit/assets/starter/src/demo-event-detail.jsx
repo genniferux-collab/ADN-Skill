@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Table} from 'antd';
 import EventWorkspace from './event-framework/event-workspace.jsx';
+import {orderedGroups,stepArtifactIds} from './event-framework/model.js';
 import {authorDemoPrompt,authorDemoRows,authorDemoSummary,createDemoState,nextDemoState,demoDelay,demoCaseData} from './author-demo.js';
 import {welcomeShortcuts} from './event-framework/welcome.jsx';
 import './demo-event-detail.css';
@@ -16,6 +17,55 @@ export const authorDemoColumns=[
 export function DemoArtifactContent({artifact}){
  const id=artifact.demoSourceId||artifact.id;
  return <div className="ck-demo-content"><p className="ck-demo-caption">演示数据</p>{artifact.kind==='report'&&<div className="ck-demo-metrics">{['已核对项','建议项','待确认项'].map((label,i)=><div key={label}><strong>{[24,3,2][i]}</strong>{label}</div>)}</div>}{artifact.kind==='table'?<div data-canvas-interactive><Table rowKey="id" columns={authorDemoColumns} dataSource={authorDemoRows} sortDirections={['ascend','descend','ascend']} showSorterTooltip={false} pagination={{showTotal:total=>'总记录数：'+total,showSizeChanger:true,showQuickJumper:{goButton:'跳转'}}}/></div>:<p>{id==='context'?'已汇总事件来源、影响范围和当前状态，可以结合关联记录进一步核对。':id==='context-note'?'已找到2条相关历史记录，关联资源状态正常。':'优先核对配置一致性，再确认策略覆盖范围。'}</p>}</div>;
+}
+
+// Replay an explicitly published local example using its own event, steps and artifacts.
+export function ExampleReplayWorkspace({event,steps,artifacts,generationMode='sequential',composerActive,finalArtifactId,executionState,executionResult,...workspace}){
+ const [replay,setState]=useState(createDemoState),[run,setRun]=useState(0);
+ const state=executionState||replay;
+ const clock=useRef(null);
+ const {phase,index,artifactIndex,completed,skeleton}=state;
+ useEffect(()=>{
+  if(executionState||!composerActive||phase==='complete')return;
+  const id=[run,phase,index,artifactIndex,completed].join(':');
+  if(clock.current?.id!==id)clock.current={id,elapsed:0};
+  const stage=clock.current,start=performance.now();
+  const delay=demoDelay(state);
+  const timer=setTimeout(()=>setState(previous=>nextDemoState(previous,steps,generationMode)),Math.max(0,delay-stage.elapsed));
+  const loadingTimer=phase==='running'&&!completed&&!skeleton?setTimeout(()=>{
+   setState(previous=>({...previous,skeleton:true}));
+  },Math.max(0,1600-stage.elapsed)):null;
+  return ()=>{
+   stage.elapsed+=performance.now()-start;
+   clearTimeout(timer);clearTimeout(loadingTimer);
+  };
+ },[executionState,composerActive,run,phase,index,artifactIndex,completed,steps,generationMode]);
+
+ const done=phase==='complete',verifying=!done&&completed&&index===steps.length-1;
+ const finalId=finalArtifactId||orderedGroups(steps,artifacts).flatMap(group=>group.artifacts).at(-1)?.id;
+ const liveSteps=done?steps:steps.map((step,position)=>{
+  const ready=position<index||(position===index&&completed&&!verifying);
+  const withholdResult=stepArtifactIds(step).includes(finalId);
+  return {...step,completed:ready,
+   description:ready&&!withholdResult?step.description:undefined,
+   history:ready&&!withholdResult?step.history:undefined,
+   runningText:verifying&&position===index?'正在核验结果…':step.runningText};
+ });
+ const completedEvent=executionState?{...event,responseTitle:'已处置',summary:executionResult.summary,conclusionBlocks:undefined}:event;
+ const liveEvent=done?completedEvent:{...event,summary:'',conclusionBlocks:undefined,processConclusion:undefined,
+  thought:event.thought||event.intent,intent:event.thought?event.intent:undefined,
+  responseTitle:phase==='thinking'?'正在思考':verifying?'正在核验结果':'正在执行处置步骤'};
+ const finalStep=steps.findIndex(step=>stepArtifactIds(step).includes(finalId));
+ const passedFinalSlot=finalStep>=0&&(finalStep<index||finalStep===index&&
+  (completed||stepArtifactIds(steps[index]).indexOf(finalId)<artifactIndex));
+ const liveArtifacts=done?artifacts:artifacts.map(artifact=>({...artifact,
+  loadingStage:skeleton||(artifact.id===finalId&&passedFinalSlot)?'skeleton':'preparing',showWhileGenerating:false}));
+ const restart=()=>{setRun(current=>current+1);setState(createDemoState());};
+ return <EventWorkspace {...workspace} key={run} replayingSnapshot={!done} event={liveEvent} steps={liveSteps} artifacts={liveArtifacts}
+  finalArtifactId={finalId} generationMode={generationMode} phase={phase} activeIndex={index} activeArtifactIndex={artifactIndex}
+  composerActive={composerActive} paused={!composerActive} responseIcon={done?workspace.responseIcon:undefined}
+  completedAt={done?(executionState?executionResult.completedAt:workspace.completedAt):''}
+  duration={done?(executionState?executionResult.duration:workspace.duration):''} onRegenerate={executionState?undefined:restart}/>;
 }
 
 export function DemoEventDetail({sessionId,prompt:initialPrompt=authorDemoPrompt,active=true,onBack,onSubmit,onNewConversation,shortcuts=[],demoCase='original'}){

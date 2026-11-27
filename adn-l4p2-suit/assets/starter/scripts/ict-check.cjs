@@ -18,6 +18,8 @@ function check(root,modules,styles){
  for(const [,text]of css)for(const m of text.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g))defined.add(m[1]);
  for(const file of modules){const text=fs.readFileSync(path.join(root,file),'utf8');for(const m of text.matchAll(/['"](--[a-zA-Z0-9-]+)['"]\s*:|setProperty\(['"](--[a-zA-Z0-9-]+)['"]/g))defined.add(m[1]||m[2]);}
  for(const [file,text]of css){
+  // @font-face descriptors require literal weights, even when the component uses a token.
+  if(/@font-face\s*\{[^}]*font-weight\s*:\s*var\(/i.test(text))errors.push(file+': invalid variable in @font-face weight');
   if(file.startsWith('assets/style/'))continue;
   if(!file.startsWith('assets/style/')&&/^\s*(?::root|\.dark)\s*\{/m.test(text))errors.push(file+': unscoped theme rule');
   for(const m of text.matchAll(/var\((--[a-zA-Z0-9-]+)/g))if(!defined.has(m[1]))errors.push(file+': unknown token '+m[1]);

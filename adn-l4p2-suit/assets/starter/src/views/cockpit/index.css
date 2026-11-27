@@ -1,4 +1,4 @@
-@font-face{font-family:"Material Symbols Rounded";src:url("./assets/uploads/material-symbols-rounded-filled.ttf") format("truetype");font-style:normal;font-weight:var(--font-weight-normal)}
+@font-face{font-family:"Material Symbols Rounded";src:url("./assets/uploads/material-symbols-rounded-filled.ttf") format("truetype");font-style:normal;font-weight:400}
 
 /* The Figma frame is fixed at 1920 × 1080.  Keeping the source canvas ratio
    prevents the sidebar from being laid over a map that has been cover-scaled. */

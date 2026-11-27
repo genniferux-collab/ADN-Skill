@@ -1,31 +1,19 @@
 # 标准组件离线接入
 
-本文件只覆盖当前已验证的Select、Table、只读表单及指令模板内联Input与分类Tabs，不等同完整ict-react-coder规范。
+详情中的 Table、只读表单及 Composer 内联控件复用包内 Ant Design。按本页处理详情特例，对应控件的完整规则见[ICT 精简层](../ict-coder.md)。
 
 ## 资源与皮肤
 
-套件共用既有 Ant Design／Day.js 运行时、皮肤和主题，不再导入旧框架 Shell，也不并行加载第二套完整皮肤。公共归属见[公共规范](../shared-spec.md)；新增控件按[ICT 精简层](../ict-coder.md)读取对应随包规范，详情局部组合按本文件。
-
-可选Token作用域为.ck-root及其深浅主题，不修改html根字号。Select弹层继续挂在.ck-root内；新增Portal同样挂主题容器或补齐Token作用域。不要将完整皮肤与默认Select皮肤同时加载。业务CSS继续写组件文件。
+共用宿主 Ant Design／Day.js、皮肤与主题。Select 浮层挂在 `.ck-root` 内，其他 Portal 继承同一套主题 Token。业务样式写在各组件内。[主题作用域](tokens.md#1-资源与作用域)
 
 ## Table
 
-- 使用Antd Table，不手画排序、筛选、分页或复选列；稳定rowKey。
-- 数字右对齐，其他及操作列左对齐；适用的数据列启用sorter，有限取值列启用filters/onFilter。
-- Table设置sortDirections=['ascend','descend','ascend']和showSorterTooltip=false。
-- pagination提供showTotal、showSizeChanger:true、showQuickJumper:{goButton:'跳转'}；选中数量来自受控rowSelection，不编造统计。
-- 关注事件的只读证据表沿用同一 Table 皮肤，直接展示来源提供的列和值。小型静态表保留原有行序，数值与百分比列右对齐。
-- 默认large，密集内容可middle。普通单元格文字统一语义色，链接/告警/状态使用对应Token。
-- 不使用Table title/footer，不同时固定左右两侧，不将普通行做成卡片；操作列用纯图标动作，不套Button，数据链接使用a元素。
+复用 [ICT Table](../ict-coder/component/Table.md) 的稳定 `rowKey`、排序、有限值筛选、分页和样式规则。选中数取受控 `rowSelection`。关注事件的小型只读证据表保留来源的列、行序和值，数字和百分比右对齐，其余与操作列左对齐。一般密度用 `large`，密集可用 `middle`。
 
 ## 表单
 
-- 禁止Antd Form/Form.Item；编辑表单采用HTML form/label/div及受控输入组件。
-- 只读表单采用dl/dt/dd或等价标签和值布局，不使用禁用输入框伪装，不出现保存/重置。
-- 标签左对齐，标签居上时与控件间距使用8px等值Token；多列横距32px，纵距按密度选16/24/32px并绑定Token。
-- 控件显式宽度；错误文案不推挤布局；只读内容不添加必填或校验状态。
-- 当前仅提供只读方案的接入原则；新增编辑输入、日期等控件时读取套件已有对应规范，未覆盖时说明缺失，不把本文件当完整控件规范，也不自动安装另一份 Skill。
+只读证据用 `dl/dt/dd` 或等价的标签－值网格，无必填标记、校验及保存操作。新增可编辑字段用 HTML form/label 和受控控件，按 [ICT Form](../ict-coder/component/Form.md) 接入；不用 Antd Form/Form.Item。标签居上时间距 8px，多列横距 32px、纵距按密度取 16/24/32px，控件显式宽度，错误反馈预留位置。
 
 ## 指令模板参数字段
 
-Composer复用Antd Input与Select构建内联参数化编辑器，模板分类复用Antd Tabs（middle/line），样式在模板面板作用域内按设计稿绑定Token，属于设计稿指定的非标组合；不使用Form/Form.Item。此能力不代表已提供全部编辑表单规范。字段样式见components，模板schema、校验和发送接口见integration。
+Composer 用受控 Antd Input／Select 编辑内联参数，分类用 Antd Tabs（middle/line）。画板的胶囊外观只作用于该编辑器，见[模板面板](components.md#所选指令与模板面板)。字段结构、校验及发送见[参数化模板](integration.md#指令选择与参数化模板)。

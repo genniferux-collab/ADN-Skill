@@ -1,6 +1,6 @@
 # Token 接入与主题映射
 
-本文件维护当前Token角色及映射，尺寸见[components.md](components.md)，行为见[integration.md](integration.md)，资产映射见[icons.md](icons.md)，工程与单位原则见[engineering.md](engineering.md)。不按历史版本追加覆盖规则。
+本页维护详情作用域的 Token 映射。尺寸见[组件视觉](components.md)，图标素材见[原始清单](icons.md)。
 
 ## 1. 资源与作用域
 
@@ -25,7 +25,7 @@
 | 生成卡片内结论分割线 | color-border-separator-sbutle | gray-05的10% | gray-05 |
 | 步骤/思考展开连线 | ck-step-connector | gray-60 | gray-20 |
 
-浅色画布卡片的 1px 实线描边绑定 `ck-line → divider → color-border-separator → gray-10`，贯穿卡片显示后的执行与完成阶段。浅色过程态的连线使用 `ck-process-border → gray-10`，当前执行步骤文字用 `ck-process-current → color-link`。输入轮廓沿用 `ck-process-violet / blue / rose / orange`。通用画布生成占位复用 PreparingCanvas 的 16.5rem 高度与三组柔光。浅色过程画板的高度用 ck-process-wait-height，渐变虚线和背景使用 intent-process.css 中的过程色角色。
+浅色画布卡片的 1px 实线描边绑定 `ck-line → divider → color-border-separator → gray-10`，贯穿卡片显示后的执行与完成阶段。浅色过程态的连线使用 `ck-process-border → gray-10`，当前执行步骤文字用 `ck-process-current → color-link`。输入轮廓沿用 `ck-process-violet / blue / rose / orange`。浅色过程画板的高度用 ck-process-wait-height，渐变虚线和背景使用 intent-process.css 中的过程色角色。
 
 `sbutle`为ICT原始Token拼写，保留以兼容；不能因为拼写而悄悄创建另一套分割线语义。完成勾的色值固定到主要图标角色，不参与hover；其他交互反馈见components.md。
 
@@ -38,7 +38,7 @@
 | 生成卡片 | ck-answer → color-bg-4，两种主题共用，分别#393939/#FFFFFF |
 | 发送气泡 | ck-user-message-bg：深色color-select（brand-50的40%），浅色brand-10（#B8D9F9） |
 | 指令胶囊 | 默认color-bg-4，hover为color-hover（ICT fill-hover角色），两页及两种主题共用 |
-| 输入框 | 深色color-bg-4，浅色color-bg-5；shadow-sm，无描边 |
+| 输入框 | 深色 color-bg-4、浅色 color-bg-5，共用 shadow-sm。浅色关注事件详情的多色细边见[LUI 视觉](components.md#4-落地版-lui)。 |
 | 引导页推荐卡 | 默认color-bg-5；hover/focus-visible由ck-welcome-card-hover在bg-5上叠加color-hover，不复用胶囊变量 |
 | 侧栏未选中hover | color-hover，图标仍保持主要色 |
 | 侧栏选中 | 深色color-select＋color-icon-inverse；浅色color-select＋color-brand |
@@ -61,7 +61,7 @@ ICT浅色bg-1为#F3F3F3，不能因为业务将白色称作bg1就修改全局Tok
 ## 5. 字体、单位与响应式
 
 - 字号、间距、行高、圆角、边框和阴影优先语义Token；仅转换成rem不等于完成语义绑定。当前公共框架以实测根字号16px保持等值尺寸，文档px为该基准下的验收值。
-- 需要转换时rem=原px÷实际根字号，不盲目按16计算未知宿主。例如14px=0.875rem、12px=0.75rem、96px=6rem、592px=37rem；输入28px行高=1.75rem、四行112px=7rem，不覆盖为普通正文行高。
+- 需要转换时rem=原px÷实际根字号，不盲目按16计算未知宿主。例如14px=0.875rem、输入28px行高=1.75rem、四行112px=7rem，不覆盖为普通正文行高。
 - 细边框、描边、地图/图形坐标、素材viewBox和原始绘制尺寸、动效几何、断点及运行时DOM测量按用途保留px；不批量改第三方皮肤和原资产。
 - 布局采用Flex/Grid、百分比、vw和断点，不覆盖宿主根字号，也不按视口改变根字号整体缩放。接入不同根字号宿主必须重测。
 - scroll-tokens.js把CSS rem值乘实际根字号转为CSS像素参与几何运算；computedStyle已解析为px的属性不重复换算。textarea自动增长读取计算后的min/max-height，不另复制一套常数。

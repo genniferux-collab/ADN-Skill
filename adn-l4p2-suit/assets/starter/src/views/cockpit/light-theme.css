@@ -46,7 +46,6 @@ html:not(.dark) .figma-network-page .fabric-home-tabs{background:var(--adn-home-
 html:not(.dark) .figma-network-page .fabric-home-tabs-indicator{background:var(--home-surface);box-shadow:var(--shadow-card)}
 html:not(.dark) .figma-network-page .fabric-home-tabs .manual{color:var(--adn-home-error)}
 html:not(.dark) .figma-network-page .fabric-home-tabs .processing{color:var(--adn-home-running)}
-html:not(.dark) .figma-network-page .fabric-home-event-review-state::before{background:var(--adn-home-review)}
 html:not(.dark) .figma-network-page .fabric-home-event[data-event-status="queued"] .fabric-home-event-review-state::before{background:var(--adn-home-running)}
 html:not(.dark) .figma-network-page .fabric-home-event[data-event-status="paused"] .fabric-home-event-review-state::before{background:var(--home-muted)}
 html:not(.dark) .figma-network-page .fabric-home-event[data-event-status="paused"] .fabric-home-event-head>img{filter:grayscale(1);opacity:.8}
@@ -209,6 +208,7 @@ html:not(.dark) .figma-network-page .fabric-home-sidebar{--home-border:var(--adn
 .fabric-home-sidebar .fabric-home-stat-detail>p{font-size:var(--adn-home-font-caption);line-height:var(--adn-home-line-caption)}
 html:not(.dark) .figma-network-page :is(.fabric-home-stat,.fabric-home-event,.fabric-home-metric-capsule){border-width:var(--adn-home-stroke)}
 .fabric-home-native-icon{--home-icon-source:none;display:inline-block;flex:none;width:var(--adn-home-icon-size);height:var(--adn-home-icon-size);background:var(--adn-home-icon);mask:var(--home-icon-source) center / contain no-repeat;-webkit-mask:var(--home-icon-source) center / contain no-repeat}
+.fabric-home-native-icon.closed{background:var(--adn-home-completed)}
 .fabric-home-native-icon.manual{background:var(--adn-home-icon-review)}
 .fabric-home-native-icon.paused{background:var(--adn-home-icon-muted)}
 html:not(.dark) .figma-network-page .fabric-home-event.is-map-focused:hover{border-color:var(--adn-home-hover)}

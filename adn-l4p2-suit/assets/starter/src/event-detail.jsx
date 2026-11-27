@@ -5,8 +5,8 @@ import {adapters} from './adapters.js';
 import {previewSearch} from './lib/preview-search.js';
 import {eventRecord,normalizeEventDetail,sourceEventPrompt,workspaceId} from './event-experience.js';
 import {businessShortcuts} from './command-experience.js';
-import {authorDemoPrompt,detailPreviewMode,resolveDemoCase} from './author-demo.js';
-import DemoEventDetail from './demo-event-detail.jsx';
+import {authorDemoPrompt,detailPreviewMode,allowsExamplePlayback,resolveDemoCase} from './author-demo.js';
+import DemoEventDetail,{ExampleReplayWorkspace} from './demo-event-detail.jsx';
 import EventWorkspace,{ArtifactTag,ArtifactTitle,CanvasExpandButton} from './event-framework/event-workspace.jsx';
 import LuiPanel,{LuiHeader} from './event-framework/lui-panel.jsx';
 import {ConversationResponse,ConversationStep,ProcessMenu} from './event-framework/conversation.jsx';
@@ -187,7 +187,7 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
 }
 
 function EventDetailSession({eventId,active,entry}){
-  const {config,attentionEvents,tasks,goCockpit,openNetworkTask,submitPrompt,startNewConversation}=useApp();
+  const {config,attentionEvents,tasks,goCockpit,openNetworkTask,submitPrompt,startNewConversation,demoExecutions}=useApp();
   const record=useMemo(()=>eventRecord(config,attentionEvents,tasks,eventId),[config,attentionEvents,tasks,eventId]);
   const fault=isNetworkFault(record);
   const fromAttention=entry==='attention';
@@ -214,6 +214,11 @@ function EventDetailSession({eventId,active,entry}){
   const source=loaded.id===record?.event.id?loaded:null;
   const detail=source?.detail||exampleDetail;
   const detailWorkspaceId=detail?workspaceId(record.event.id,detail):null;
+  const playExample=!!exampleDetail && detail===exampleDetail && exampleDetail.autoplay===true &&
+    exampleDetail.phase==='complete' && exampleDetail.steps.length>0 &&
+    allowsExamplePlayback(config,adapters);
+  const execution=!!exampleDetail&&detail===exampleDetail&&exampleDetail.demoExecution===true&&allowsExamplePlayback(config,adapters)&&demoExecutions?.[eventId];
+  const Workspace=playExample||execution?ExampleReplayWorkspace:EventWorkspace;
   const sourceNotice=!exampleDetail&&fromAttention&&<>
     {source?.pending&&<p className="suite-record-note" role="status">正在读取详情</p>}
     {source?.error&&<p className="suite-detail-error" role="alert">详情更新失败，保留上次记录。</p>}
@@ -228,10 +233,11 @@ function EventDetailSession({eventId,active,entry}){
         {source?.pending&&<span role="status">正在读取详情</span>}
         {source?.error&&<span role="alert">详情更新失败，保留上次记录。</span>}
       </div>}
-      <EventWorkspace
+      <Workspace
         composerActive={active}
         key={detailWorkspaceId}
         {...detail}
+        executionState={execution?.state}
         sourceSnapshot
         responseIcon={fromAttention&&detail.phase==='complete'?attentionStatusIcons[record.event.status]:undefined}
         sourceNotice={sourceNotice}

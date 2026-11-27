@@ -42,13 +42,13 @@ export function homeCapabilityIds(config){
 }
 
 // One shared homepage scope; keep the complete ledger available to task-center views.
-export function deriveHomeSnapshot(config,rawTasks,periodLabel,now,rawEvents=config.attentionEvents){
+export function deriveHomeSnapshot(config,rawTasks,periodLabel,now,rawEvents=config.attentionEvents, includeExampleReplays=false){
   const visible=new Set(homeCapabilityIds(config));
   const scopedEvents=Array.isArray(rawEvents)?rawEvents.filter(event=>event.capabilityIds.some(id=>visible.has(id))):undefined;
-  return deriveSnapshot(config,rawTasks.filter(task=>visible.has(task.category)),periodLabel,now,scopedEvents);
+  return deriveSnapshot(config,rawTasks.filter(task=>visible.has(task.category)),periodLabel,now,scopedEvents,includeExampleReplays);
 }
 
-export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=config.attentionEvents) {
+export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=config.attentionEvents, includeExampleReplays=false) {
   const hours = config.periods.find(period => period.label === periodLabel)?.hours ?? Infinity;
   const cutoff = now - hours * 3600000;
   const byRecentUpdate = (a, b) => b.updatedAt - a.updatedAt || a.id.localeCompare(b.id);
@@ -77,7 +77,7 @@ export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=con
   };
 
   const eventStatuses = {review: 'manual', running: 'processing', queued: 'queued', paused: 'paused'};
-  const eventOrder = {manual: 0, processing: 1, queued: 2, paused: 2};
+  const eventOrder = {manual: 0, processing: 1, closed: 1, queued: 2, paused: 2};
   const waitingLabels = {queued: '待执行', paused: '已暂停'};
   let events = tasks.filter(task => stateOf(task) !== 'completed' && task.attention !== false).map(task => {
     const status = eventStatuses[stateOf(task)];
@@ -89,7 +89,12 @@ export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=con
       status, rawStatus: task.status, updatedAt: task.updatedAt
     };
   }).sort((a, b) => eventOrder[a.status] - eventOrder[b.status] || byRecentUpdate(a, b));
-  if(Array.isArray(rawEvents))events=rawEvents.filter(event=>event.status!=='closed'&&event.updatedAt>=cutoff&&event.updatedAt<=now).map(event=>({
+  if(Array.isArray(rawEvents))events=rawEvents.filter(event=>{
+    if(event.updatedAt<cutoff||event.updatedAt>now)return false;
+    if(event.status!=='closed')return true;
+    const example=includeExampleReplays&&config.exampleEventDetails?.[event.id];
+    return example?.phase==='complete'&&example.autoplay===true||example?.phase==='running'&&example.demoExecution===true;
+  }).map(event=>({
     ...event,centerId:event.objectId||null,location:event.location||config.objects.find(object=>object.id===event.objectId)?.name||config.labels.allObjects,
     statusLabel:event.statusLabel||({manual:'待人工核验',queued:'待执行',paused:'已暂停'})[event.status]||null,
     rawStatus:event.rawStatus||event.status,

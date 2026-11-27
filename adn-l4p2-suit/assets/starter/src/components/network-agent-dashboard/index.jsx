@@ -18,9 +18,9 @@ const compactCards = homeCapabilities.length >= 4;
 const metricShortcuts = homeCapabilities.map(c=>({id:c.id,glyph:c.glyph,title:c.label}));
 const inspectionLabels = [{id:"completed",label:config.groupLabels?.completed||"已完成"},{id:"analyzing",label:config.groupLabels?.processing||"分析中"},{id:"verification",label:config.groupLabels?.review||"待验证"}];
 const waitingLabels = [{id:"queued",label:"待执行"},{id:"paused",label:"已暂停"}];
-const eventIcons = {manual:`${assetRoot}manual.svg`,processing:`${assetRoot}robot.svg`,queued:"./assets/uploads/pixso-site-tips/icons/timer.svg",paused:"./assets/uploads/pixso-site-tips/icons/timer.svg"};
+const eventIcons = {manual:`${assetRoot}manual.svg`,processing:`${assetRoot}robot.svg`,queued:"./assets/uploads/pixso-site-tips/icons/timer.svg",paused:"./assets/uploads/pixso-site-tips/icons/timer.svg",closed:"./assets/event-framework/icons/step-done.svg"};
 const lightAssetRoot = './assets/uploads/pixso-home-light/';
-const lightEventIcons = {manual:lightAssetRoot+'event-review.svg',processing:lightAssetRoot+'event-processing.svg',queued:lightAssetRoot+'event-processing.svg',paused:eventIcons.paused};
+const lightEventIcons = {manual:lightAssetRoot+'event-review.svg',processing:lightAssetRoot+'event-processing.svg',queued:lightAssetRoot+'event-processing.svg',paused:eventIcons.paused,closed:"./assets/event-framework/icons/step-done-light.svg"};
 const periods = config.periods.map(p=>({label:p.label,value:p.label}));
 
 // 首页统计和事件读取共享任务源；本组件只保留筛选、折叠等界面状态。

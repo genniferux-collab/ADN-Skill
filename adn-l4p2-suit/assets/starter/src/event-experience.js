@@ -13,6 +13,8 @@ function validateEventDetail(detail, eventId) {
   need(['thinking','running','complete'].includes(detail.phase), '详情必须显式提供 phase: thinking / running / complete；不从业务状态猜测');
   const steps = Array.isArray(detail.steps) ? detail.steps : [], artifacts = Array.isArray(detail.artifacts) ? detail.artifacts : [];
   need(Array.isArray(detail.steps) && Array.isArray(detail.artifacts), '详情必须显式提供 steps / artifacts 数组');
+  if (detail.autoplay !== undefined) need(typeof detail.autoplay === 'boolean', 'autoplay 必须为布尔值');
+  if (detail.demoExecution !== undefined) need(typeof detail.demoExecution === 'boolean', 'demoExecution 必须为布尔值');
   const unique = (items, label) => {need(items.every(item => object(item) && text(item.id) && text(item.title)), label + '需要非空 id/title'); need(new Set(items.map(item => item?.id)).size === items.length, label + ' ID 不可重复');};
   unique(steps, '步骤'); unique(artifacts, '产物');
   const ids = new Set(artifacts.map(artifact => artifact?.id)), owners = new Set();
@@ -109,6 +111,7 @@ function validateExperience(config) {
   if (experience?.detailDemoCase !== undefined && !['original','content','empty-step','overflow','parallel','paused','welcome'].includes(experience.detailDemoCase)) errors.push('experience.detailDemoCase 需要有效的作者演示用例');
   if (experience?.useAuthorDemo !== undefined && typeof experience.useAuthorDemo !== 'boolean') errors.push('experience.useAuthorDemo 必须为布尔值');
   const events = Array.isArray(config.attentionEvents) ? config.attentionEvents : [], ids = new Set(events.map(event => event.id));
+  const executionTasks = new Set();
   if (experience?.initialEventId !== undefined && (!text(experience.initialEventId) || !ids.has(experience.initialEventId))) errors.push('experience.initialEventId 必须引用现有 attentionEvents 的事件 ID，不能使用任务 ID');
   for (const scenario of Array.isArray(config.scenarios) ? config.scenarios : []) {
     if (scenario?.exampleEventId !== undefined && (!text(scenario.exampleEventId) || !Object.hasOwn(config.exampleEventDetails || {}, scenario.exampleEventId))) {
@@ -124,6 +127,23 @@ function validateExperience(config) {
     }
     for (const [id, detail] of Object.entries(details)) {
       if (!ids.has(id)) errors.push(field + ' 引用未知事件：' + id);
+      if (field === 'exampleEventDetails' && detail?.autoplay === true && (detail.phase !== 'complete' || !detail.steps?.length)) errors.push(field + '.' + id + ': autoplay 需要已完成且包含来源步骤的示例');
+      if (field === 'exampleEventDetails' && detail?.demoExecution === true) {
+        const label = field + '.' + id + ': ';
+        const result = detail.executionResult;
+        const event = events.find(item => item.id === id);
+        const task = Array.isArray(config.tasks) && config.tasks.find(item => item.id === result?.taskId);
+        if (detail.phase !== 'running' || detail.autoplay === true || !detail.steps?.length || !text(detail.finalArtifactId))
+          errors.push(label + 'demoExecution 需要进行中的来源步骤和最终产物 ID');
+        if (!object(result) || !text(result.summary) || !text(result.taskId) || !event?.taskIds?.includes(result.taskId) ||
+          event.status !== 'processing' || !task || !config.stateGroups?.processing?.includes(task.status) || ['paused','queued'].includes(task.status) ||
+          !config.stateGroups?.completed?.length)
+          errors.push(label + '本地执行需要处置中事件、明确关联的进行中任务、完成摘要和完成状态');
+        if (executionTasks.has(result?.taskId)) errors.push(label + '同一任务只能由一个本地事件推进');
+        executionTasks.add(result?.taskId);
+        for (const key of ['completedAt','duration']) if (result?.[key] !== undefined && !text(result[key]))
+          errors.push(label + 'executionResult.' + key + ' 必须使用来源文本');
+      }
       errors.push(...validateEventDetail(detail, id).map(error => field + '.' + id + ': ' + error));
     }
   }

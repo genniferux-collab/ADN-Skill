@@ -1,4 +1,4 @@
-@font-face{font-family:"Pixso Aico Sans";src:url("./assets/uploads/pixso-ai-welcome/HarmonyOS_Sans_Regular.ttf") format("truetype");font-weight:var(--font-weight-normal);font-style:normal;font-display:swap}
+@font-face{font-family:"Pixso Aico Sans";src:url("./assets/uploads/pixso-ai-welcome/HarmonyOS_Sans_Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 body:has(.stage-root) #lui.lui-welcome,body:has(.stage-root) #lui.lui-welcome *{font-family:"Pixso Aico Sans","PingFang SC","Microsoft YaHei",sans-serif!important;-webkit-font-smoothing:antialiased}
 /* UC1-3 / UC1 sidebar 2:272089; shared Aico assets and template interactions. */
 .stage-root #lui.lui-welcome{background:var(--gray-80) url("./assets/uploads/pixso-ai-welcome/panel-background.png") center top / 100% 100% no-repeat;container:ai-welcome / size}

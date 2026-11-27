@@ -31,7 +31,17 @@ function visit(id){if(id.endsWith('.css')){styles.add(id);return;}if(modules.has
  for(const match of code.matchAll(/\brequire\(["']([^"']+)["']\)/g)){const spec=match[1];if(spec.startsWith('.')){const dep=path.posix.normalize(path.posix.join(path.posix.dirname(id),spec));modules.get(id).deps[spec]=dep;visit(dep);}else if(spec==='border-beam'||spec==='generative-loaders'||spec==='generative-loaders/styles.css'){const dep=spec==='border-beam'?'assets/library/border-beam/index.cjs':spec==='generative-loaders'?'assets/library/generative-loaders/index.cjs':'assets/library/generative-loaders/styles.css';modules.get(id).deps[spec]=dep;visit(dep);}else if(!externals[spec])throw Error('Unsupported dependency '+spec+' in '+id);}}
 visit('app.jsx');
 const ictReport=ict.check(root,[...modules.keys()],[...styles]);
-const css=['base','light','theme','dark','ant'].map(n=>fs.readFileSync(path.join(root,'assets/style/'+n+'.css'),'utf8')).join('\n')+'\n'+[...styles].map(id=>'/* '+id+' */\n'+fs.readFileSync(path.join(root,id),'utf8')).join('\n');
+// The ICT stylesheet normally resolves ../font/ from assets/style/. Inline CSS
+// resolves URLs from the preview document, including inside its srcdoc frame.
+function inlineThemeSheet(name){
+ const sheet=fs.readFileSync(path.join(root,'assets/style',name+'.css'),'utf8');
+ return sheet.replace(/url\((['"]?)\.\.\/font\/([^'")]+)\1\)/g,(match,quote,font)=>{
+  const asset=path.posix.join('assets/font',font);
+  if(!fs.existsSync(path.join(root,asset)))throw Error('Missing ICT font: '+asset);
+  return "url('./"+asset+"')";
+ });
+}
+const css=['base','light','theme','dark','ant'].map(inlineThemeSheet).join('\n')+'\n'+[...styles].map(id=>'/* '+id+' */\n'+fs.readFileSync(path.join(root,id),'utf8')).join('\n');
 // Keep the complete offline library on disk, but ship only literal icon names used by
 // this project's modules/config. Computed icon names can opt into --all-icons.
 const iconLibrary=JSON.parse(fs.readFileSync(path.join(root,'assets/library/lucide-icon-nodes.json'),'utf8'));

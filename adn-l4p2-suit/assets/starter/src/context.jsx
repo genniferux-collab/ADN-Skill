@@ -1,8 +1,10 @@
 import {createContext,useContext,useState,useMemo,useEffect,useCallback,useRef,memo} from 'react';
 import config from './business-config.js';
-import {deriveSnapshot,deriveHomeSnapshot,assertTaskLedger,assertAttentionLedger,homeCapabilityIds} from './model.js';
+import {deriveSnapshot,deriveHomeSnapshot,assertTaskLedger,assertAttentionLedger,homeCapabilityIds,executionStateFor} from './model.js';
 import {resolveHomeScope} from './home-scope.js';
 import {adapters} from './adapters.js';
+import {allowsExamplePlayback} from './author-demo.js';
+import {startDemoExecution,nextExecutionTick,advanceDemoExecutions,demoExecutionLedgers} from './demo-execution.js';
 import {initialRoute} from './event-experience.js';
 import {businessShortcuts,sameDraftSeed} from './command-experience.js';
 const Context=createContext(null);
@@ -21,8 +23,27 @@ export function AppProvider({children}){
 
 const BusinessProvider=memo(function BusinessProvider({children}){
  const setPromptText=usePromptActions();
- const [tasks,setTasks]=useState(config.tasks),[period,setPeriod]=useState(config.defaultPeriod),[clock,setClock]=useState(()=>fixedTime??Date.now());
- const [attentionEvents,setAttentionEvents]=useState(config.attentionEvents);
+ const [baseTasks,setTasks]=useState(config.tasks),[period,setPeriod]=useState(config.defaultPeriod),[clock,setClock]=useState(()=>fixedTime??Date.now());
+ const [baseEvents,setAttentionEvents]=useState(config.attentionEvents);
+ const [demoExecutions,setDemoExecutions]=useState({});
+ const includeExampleReplays=config.experience?.mode!=='home'&&allowsExamplePlayback(config,adapters);
+ const {tasks,events:attentionEvents}=useMemo(()=>includeExampleReplays?demoExecutionLedgers(config,baseTasks,baseEvents,demoExecutions):
+  {tasks:baseTasks,events:baseEvents},[baseTasks,baseEvents,demoExecutions,includeExampleReplays]);
+ useEffect(()=>{
+  if(!includeExampleReplays)return;
+  const due=nextExecutionTick(demoExecutions);
+  if(!Number.isFinite(due))return;
+  let timer;
+  function onTick(){
+   if(!allowsExamplePlayback(config,adapters))return;
+   const now=performance.now();
+   // A browser timer can fire before a fractional deadline. Keep ownership of its next wakeup.
+   if(now<due){timer=setTimeout(onTick,Math.ceil(due-now));return;}
+   setDemoExecutions(current=>advanceDemoExecutions(current,config.exampleEventDetails,now));
+  }
+  timer=setTimeout(onTick,Math.max(0,Math.ceil(due-performance.now())));
+  return ()=>clearTimeout(timer);
+ },[demoExecutions,includeExampleReplays]);
  const [activeHomeCapabilityId,setActiveHomeCapabilityId]=useState(null);
  const [experienceRoute,setExperienceRoute]=useState(()=>initialRoute(config));
  const [commandDrafts,setCommandDrafts]=useState({}),[requestReceipts,setRequestReceipts]=useState({});
@@ -43,17 +64,29 @@ const BusinessProvider=memo(function BusinessProvider({children}){
  useEffect(()=>{for(const [key,value] of Object.entries(config.appearance?.tokens||{}))document.documentElement.style.setProperty(key,value);},[]);
  const toast=useCallback(text=>{clearTimeout(timer.current);setToastText(text);setToastVersion(n=>n+1);timer.current=setTimeout(()=>setToastText(''),3200);},[]);
  const networkTasks=useMemo(()=>deriveSnapshot(config,tasks,period,clock,attentionEvents),[tasks,period,clock,attentionEvents]);
- const homeCardTasks=useMemo(()=>deriveHomeSnapshot(config,tasks,period,clock,attentionEvents),[tasks,period,clock,attentionEvents]);
+ const homeCardTasks=useMemo(()=>deriveHomeSnapshot(config,tasks,period,clock,attentionEvents,includeExampleReplays),[tasks,period,clock,attentionEvents,includeExampleReplays]);
  const homeViewConfig=useMemo(()=>resolveHomeScope(config,activeHomeCapabilityId?[activeHomeCapabilityId]:homeCapabilityIds(config)),[activeHomeCapabilityId]);
- const homeTasks=useMemo(()=>deriveHomeSnapshot(homeViewConfig,tasks,period,clock,attentionEvents),[homeViewConfig,tasks,period,clock,attentionEvents]);
+ const homeTasks=useMemo(()=>deriveHomeSnapshot(homeViewConfig,tasks,period,clock,attentionEvents,includeExampleReplays),[homeViewConfig,tasks,period,clock,attentionEvents,includeExampleReplays]);
  const openAgentHome=useCallback(()=>{lastComposerFocus.current=document.activeElement;setExperienceRoute(current=>({...current,view:'home'}));setSubmission(null);setSubmitError('');setLuiOpen(true);},[]);
  const startNewConversation=useCallback(()=>{lastComposerFocus.current=document.activeElement;setPromptText('');setNewConversationSequence(value=>value+1);setExperienceRoute(current=>({...current,view:'home'}));setSubmission(null);setSubmitError('');setLuiOpen(true);requestAnimationFrame(()=>document.getElementById('prompt')?.focus({preventScroll:true}));},[]);
  const goCockpit=useCallback(()=>{const returning=routeRef.current.view!=='home',entry=eventReturnFocus.current;setExperienceRoute(current=>({...current,view:'home'}));setLuiOpen(false);setSelectedTaskId(null);setSubmission(null);eventReturnFocus.current=null;requestAnimationFrame(()=>{const origin=entry?.element?.isConnected?entry.element:entry?.eventId?Array.from(document.querySelectorAll('[data-event-id]')).find(element=>element.dataset.eventId===entry.eventId):lastComposerFocus.current;if(origin?.isConnected&&!origin.closest?.('[inert]'))origin.focus({preventScroll:true});else document.querySelector?.('.fabric-home-composer-entry')?.focus({preventScroll:true});});if(returning&&(adapters.loadTasks||adapters.loadAttentionEvents))reloadTasksRef.current?.();},[]);
  const openEvent=useCallback((id,returnFocus=document.activeElement)=>{
-  if(config.experience?.mode==='home'||!Array.isArray(attentionEvents)||!attentionEvents.some(event=>event.id===id))return false;
+  const event=attentionEvents?.find(item=>item.id===id);
+  if(config.experience?.mode==='home'||!event)return false;
+  if(routeRef.current.view==='home'&&includeExampleReplays&&allowsExamplePlayback(config,adapters)){
+   const detail=config.exampleEventDetails?.[id];
+   if(detail?.demoExecution===true){
+    const task=tasks.find(item=>item.id===detail.executionResult?.taskId);
+    if(event.status==='processing'&&task&&executionStateFor(config,task.status)==='running'){
+     const now=performance.now(),stamp=fixedTime??Date.now();
+     if(fixedTime===null)setClock(current=>Math.max(current,stamp));
+     setDemoExecutions(current=>startDemoExecution(current,detail,event,task,stamp,now));
+    }
+   }
+  }
   eventReturnFocus.current={element:returnFocus,eventId:id};
   setLuiOpen(false);setSelectedTaskId(null);setExperienceRoute({view:'event',eventId:id,entry:'attention'});return true;
- },[attentionEvents]);
+ },[attentionEvents,tasks,includeExampleReplays]);
  const openCommandDraft=useCallback((commandId,seed={})=>{
   if(config.experience?.mode==='home')return false;
   const command=businessShortcuts(config).find(item=>item.id===commandId);if(!command)return false;
@@ -116,6 +149,6 @@ const BusinessProvider=memo(function BusinessProvider({children}){
   }catch{if(seq===refreshSequence.current)toast('数据刷新失败，保留上一次快照。');}
  };
  reloadTasksRef.current=reloadTasks;
- const value={config,experienceRoute,experienceMode:config.experience?.mode||'linked',openEvent,openCommandDraft,resumeCommandDraft,commandDrafts,requestReceipts,homeViewConfig,homeCardTasks,activeHomeCapabilityId,selectHomeCapability,tasks,setTasks,attentionEvents,setAttentionEvents,clock,period,setPeriod,networkTasks,homeTasks,isDark,toggleDark:()=>setIsDark(v=>!v),luiOpen,setLuiOpen,openAgentHome,startNewConversation,newConversationSequence,goCockpit,toggleAgent:()=>luiOpen||experienceRoute.view!=='home'?goCockpit():openAgentHome(),openNetworkTask,selectedTaskId,setSelectedTaskId,submission,submitting,submitError,submitPrompt,reloadTasks,toast,toastText,toastVersion,taskEntry:null,agentActive:luiOpen||experienceRoute.view!=='home',luiView:experienceRoute.view,locate:()=>{},focusLuiArtifact:()=>{}};
+ const value={config,demoExecutions:includeExampleReplays?demoExecutions:undefined,experienceRoute,experienceMode:config.experience?.mode||'linked',openEvent,openCommandDraft,resumeCommandDraft,commandDrafts,requestReceipts,homeViewConfig,homeCardTasks,activeHomeCapabilityId,selectHomeCapability,tasks,setTasks,attentionEvents,setAttentionEvents,clock,period,setPeriod,networkTasks,homeTasks,isDark,toggleDark:()=>setIsDark(v=>!v),luiOpen,setLuiOpen,openAgentHome,startNewConversation,newConversationSequence,goCockpit,toggleAgent:()=>luiOpen||experienceRoute.view!=='home'?goCockpit():openAgentHome(),openNetworkTask,selectedTaskId,setSelectedTaskId,submission,submitting,submitError,submitPrompt,reloadTasks,toast,toastText,toastVersion,taskEntry:null,agentActive:luiOpen||experienceRoute.view!=='home',luiView:experienceRoute.view,locate:()=>{},focusLuiArtifact:()=>{}};
  return <Context.Provider value={value}>{children}</Context.Provider>;
 });

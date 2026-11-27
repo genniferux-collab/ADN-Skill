@@ -12,8 +12,13 @@ function createDemoState(){return {phase:'thinking',index:0,artifactIndex:0,comp
 function demoDelay(state){return state.phase==='thinking'?1400:state.completed?2000:3200;}
 function nextDemoState(state,steps=authorDemoSteps,generationMode='sequential'){
  if(state.phase==='complete')return state;
+ if(!steps.length)return {...state,phase:'complete'};
  if(state.phase==='thinking')return {...createDemoState(),phase:'running'};
- if(!state.completed){const last=generationMode==='parallel'||state.artifactIndex===Math.max(1,steps[state.index].artifactIds.length)-1;return {...state,artifactIndex:last?state.artifactIndex:state.artifactIndex+1,completed:last,skeleton:false};}
+ if(!state.completed){
+  const step=steps[state.index],count=step.artifactIds?.length||(step.artifactId?1:0);
+  const last=generationMode==='parallel'||state.artifactIndex>=Math.max(1,count)-1;
+  return {...state,artifactIndex:last?state.artifactIndex:state.artifactIndex+1,completed:last,skeleton:false};
+ }
  if(state.index<steps.length-1)return {phase:'running',index:state.index+1,artifactIndex:0,completed:false,skeleton:false};
  return {...state,phase:'complete'};
 }
@@ -29,4 +34,8 @@ function demoCaseData(name='original'){
  return {steps,artifacts,generationMode:name==='parallel'?'parallel':'sequential',completeBehavior:name==='overflow'?'expanded':'collapsed',initialState:name==='overflow'?{...createDemoState(),phase:'complete'}:name==='paused'?{...createDemoState(),phase:'running',index:1}:createDemoState()};
 }
 function detailPreviewMode(config,adapters={}){return config.experience?.detailPreview==='demo'&&!Object.keys(config.eventDetails||{}).length&&!Object.values(adapters).some(adapter=>typeof adapter==='function')?'demo':'source';}
-module.exports={authorDemoPrompt,authorDemoSteps,authorDemoArtifacts,authorDemoRows,authorDemoSummary,authorDemoCases,createDemoState,nextDemoState,demoDelay,detailPreviewMode,resolveDemoCase,demoCaseData};
+function allowsExamplePlayback(config,adapters={}){
+ return config.runtime?.demo===true&&detailPreviewMode(config,adapters)==='demo'&&
+  !Object.values(adapters.artifactActions||{}).some(handler=>typeof handler==='function');
+}
+module.exports={authorDemoPrompt,authorDemoSteps,authorDemoArtifacts,authorDemoRows,authorDemoSummary,authorDemoCases,createDemoState,nextDemoState,demoDelay,detailPreviewMode,allowsExamplePlayback,resolveDemoCase,demoCaseData};
