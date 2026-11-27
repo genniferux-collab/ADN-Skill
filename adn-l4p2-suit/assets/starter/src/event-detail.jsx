@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
+import {Table} from 'antd';
 import {useApp} from './context.jsx';
 import {adapters} from './adapters.js';
 import {previewSearch} from './lib/preview-search.js';
@@ -10,6 +11,7 @@ import EventWorkspace,{ArtifactTitle,CanvasExpandButton} from './event-framework
 import LuiPanel,{LuiHeader} from './event-framework/lui-panel.jsx';
 import Composer from './event-framework/composer.jsx';
 import ScrollArea from './event-framework/scroll-area.jsx';
+import {scrollToTarget} from './event-framework/scroll-to.js';
 import Icon from './event-framework/icon.jsx';
 import './event-framework/tokens.css';
 import './event-framework/theme.css';
@@ -54,7 +56,15 @@ export function ArtifactContent({artifact}) {
   if(!content)return <p className="suite-empty-content">此产物暂无内容。</p>;
   if(content.type==='text')return <p className="suite-source-text">{content.text}</p>;
   if(content.type==='json')return <pre className="suite-source-json">{JSON.stringify(content.value,null,2)}</pre>;
-  if(content.type==='table')return <div className="suite-source-table-scroll"><table className="suite-source-table"><thead><tr>{content.columns.map(column=><th key={column.key}>{column.title}</th>)}</tr></thead><tbody>{content.rows.map((row,index)=><tr key={index}>{content.columns.map(column=><td key={column.key}>{display(row[column.key])}</td>)}</tr>)}</tbody></table>{!content.rows.length&&<p>暂无记录</p>}</div>;
+  if(content.type==='table'){
+    const columns=content.columns.map(({key,title})=>{
+      const values=content.rows.map(row=>row[key]).filter(value=>value!=null);
+      const numeric=values.length>0&&values.every(value=>Number.isFinite(value)||(typeof value==='string'&&/^-?\d+(\.\d+)?%$/.test(value)));
+      return {key,title,dataIndex:['cells',key],align:numeric?'right':'left',render:display};
+    });
+    const rows=content.rows.map((cells,key)=>({key,cells}));
+    return <Table className="suite-source-table" columns={columns} dataSource={rows} locale={{emptyText:'暂无记录'}} pagination={false}/>;
+  }
   if(content.type==='facts'){
     if(!content.fields.length)return <p className="suite-empty-content">暂无记录</p>;
     return <div className="suite-source-facts">
@@ -69,8 +79,8 @@ export function ArtifactContent({artifact}) {
   return <p>暂无可显示的产物内容。</p>;
 }
 
-function RecordSummaryCard({title,icon,children}){
-  return <section className="ck-artifact-card is-plain suite-fact-card">
+function RecordSummaryCard({title,icon,sectionRef,children}){
+  return <section ref={sectionRef} tabIndex={sectionRef?-1:undefined} className="ck-artifact-card is-plain suite-fact-card">
     <header className="ck-artifact-heading">
       {icon?<ArtifactTitle artifact={{title,icon}}/>:<h2>{title}</h2>}
     </header>
@@ -98,7 +108,7 @@ function FaultRecordCards({record,config}){
 }
 
 export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer}) {
-  const [full,setFull]=useState(false),left=useRef(null),right=useRef(null);
+  const [full,setFull]=useState(false),left=useRef(null),right=useRef(null),relatedTasks=useRef(null);
   if(!record)return <section className="suite-event-empty" aria-label="事件详情空态"><h1>暂无可查看的事件</h1><p>当前数据来源未提供事件记录。</p><button type="button" onClick={onBack}>返回首页</button></section>;
   const {event,object,tasks,missingTaskIds,statusLabel}=record;
   const fault=isNetworkFault(record);
@@ -106,9 +116,28 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
   return <div className={'ck-event suite-record-workspace'+(full?' is-full':'')} data-event-id={event.id} data-detail-state="record">
     <LuiPanel areaRef={left} composer={composer} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页"/>}>
       <article className="ck-generated suite-record-response" aria-label="事件记录">
-        <h2 className="ck-response-title"><Icon name="remarks" size={14}/>{statusLabel}</h2>
-        {(event.detail||loadPending||loadError)&&<div className="ck-process">
+        <header className="suite-record-response-heading">
+          <h2 className="ck-response-title"><Icon name="remarks" size={14}/>事件记录</h2>
+          <span className="suite-record-status">{statusLabel}</span>
+        </header>
+        {(event.detail||tasks.length>0||loadPending||loadError)&&<div className="ck-process">
           {event.detail&&<p className="suite-source-text">{event.detail}</p>}
+          {tasks.length>0&&<>
+            <ul className="suite-record-phases">
+              {tasks.map(task=><li className="ck-step" key={task.id}>
+                <span className="ck-step-node"><Icon name="remarks"/></span>
+                <h3>{task.phase||task.title}</h3>
+                {task.phase&&task.phase!==task.title&&<p>{task.title}</p>}
+              </li>)}
+            </ul>
+            <div className="ck-artifact-tags" data-artifact-tag-appearance="attention">
+              <button type="button" className="ck-artifact-tag" onClick={()=>{
+                const target=relatedTasks.current;
+                target?.focus({preventScroll:true});
+                scrollToTarget(right.current,target);
+              }}><Icon name="locate" size={12}/><span>关联任务</span></button>
+            </div>
+          </>}
           {loadPending&&<p className="suite-record-note" role="status">正在读取事件详情。</p>}
           {loadError&&<p className="suite-detail-error" role="alert">详情加载失败，已保留事件记录。{loadError}</p>}
         </div>}
@@ -116,23 +145,46 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
     </LuiPanel>
     <section className="ck-canvas" aria-label="事件记录画布"><header className="ck-canvas-head"><h2 className="ck-tab ck-panorama is-active"><Icon name="panorama" size={14}/>全景画布</h2><CanvasExpandButton full={full} onToggle={()=>setFull(value=>!value)}/></header>
       <ScrollArea areaRef={right} label="事件详情画布滚动条">
-        {fault?<FaultRecordCards record={record} config={config}/>:<section className="ck-artifact-card is-plain suite-record-card"><h2>事件摘要</h2><p className="suite-source-text">{event.detail||'未提供事件描述。'}</p><dl><div><dt>事件状态</dt><dd>{statusLabel}</dd></div><div><dt>关联对象</dt><dd>{relatedObject||config.labels.allObjects}</dd></div>{Number.isFinite(event.updatedAt)&&<div><dt>更新时间</dt><dd>{updatedAt(event.updatedAt,config)}</dd></div>}</dl></section>}
-        {object&&(fault?<RecordSummaryCard title={object.name}>
-          <ArtifactContent artifact={{content:{type:'facts',fields:object.resources.map(({label,count})=>({label,value:display(count)}))}}}/>
-        </RecordSummaryCard>:<section className="ck-artifact-card is-plain suite-record-card"><h2>{object.name}</h2><dl>{object.resources.map(resource=><div key={resource.id}><dt>{resource.label}</dt><dd>{resource.count}</dd></div>)}</dl></section>)}
-        <section className="ck-artifact-card is-plain suite-record-card"><h2>关联任务（{event.taskIds.length}）</h2>{tasks.map(task=><article className="suite-related-task" key={task.id} data-related-task-id={task.id}><header><h3>{task.title}</h3><span>{config.statusLabels[task.status]||task.status}</span></header><p>{task.detail||task.phase}</p><dl><div><dt>执行范围</dt><dd>{task.scope||config.labels.allObjects}</dd></div><div><dt>任务进度</dt><dd>{task.progress}% · {task.phase}</dd></div><div><dt>更新时间</dt><dd>{updatedAt(task.updatedAt,config)}</dd></div></dl>{task.result!=null&&Object.keys(task.result).length>0?<pre className="suite-source-json">{JSON.stringify(task.result,null,2)}</pre>:<p className="suite-empty-content">暂无任务报告</p>}<button type="button" className="suite-task-link" onClick={()=>onOpenTask(task.id)}>查看任务记录</button></article>)}{missingTaskIds.map(id=><p key={id}>关联任务暂不可用：{id}</p>)}{!event.taskIds.length&&<p>暂无关联任务</p>}</section>
+        {fault?<FaultRecordCards record={record} config={config}/>:<RecordSummaryCard title="事件摘要">
+          <p className="suite-source-text">{event.detail||'未提供事件描述。'}</p>
+          <dl>
+            <div><dt>事件状态</dt><dd>{statusLabel}</dd></div>
+            <div><dt>关联对象</dt><dd>{relatedObject||config.labels.allObjects}</dd></div>
+            {Number.isFinite(event.updatedAt)&&<div><dt>更新时间</dt><dd>{updatedAt(event.updatedAt,config)}</dd></div>}
+          </dl>
+        </RecordSummaryCard>}
+        {object&&<RecordSummaryCard title={object.name}>
+          {fault?<ArtifactContent artifact={{content:{type:'facts',fields:object.resources.map(({label,count})=>({label,value:display(count)}))}}}/>:
+            <dl>{object.resources.map(resource=><div key={resource.id}><dt>{resource.label}</dt><dd>{resource.count}</dd></div>)}</dl>}
+        </RecordSummaryCard>}
+        <RecordSummaryCard title={`关联任务（${event.taskIds.length}）`} sectionRef={relatedTasks}>
+          {tasks.map(task=><article className="suite-related-task" key={task.id} data-related-task-id={task.id}>
+            <header><h3>{task.title}</h3><span>{config.statusLabels[task.status]||task.status}</span></header>
+            <p className="suite-source-text">{task.detail||task.phase}</p>
+            <dl>
+              <div><dt>执行范围</dt><dd>{task.scope||config.labels.allObjects}</dd></div>
+              <div><dt>任务进度</dt><dd>{task.progress}% · {task.phase}</dd></div>
+              <div><dt>更新时间</dt><dd>{updatedAt(task.updatedAt,config)}</dd></div>
+            </dl>
+            {task.result!=null&&Object.keys(task.result).length>0?<pre className="suite-source-json">{JSON.stringify(task.result,null,2)}</pre>:<p className="suite-empty-content">暂无任务报告</p>}
+            <button type="button" className="suite-task-link" onClick={()=>onOpenTask(task.id)}>查看任务记录</button>
+          </article>)}
+          {missingTaskIds.map(id=><p key={id}>关联任务暂不可用：{id}</p>)}
+          {!event.taskIds.length&&<p>暂无关联任务</p>}
+        </RecordSummaryCard>
       </ScrollArea>
     </section>
   </div>;
 }
 
-function EventDetailSession({eventId,active}){
+function EventDetailSession({eventId,active,entry}){
   const {config,attentionEvents,tasks,goCockpit,openNetworkTask,submitPrompt,startNewConversation}=useApp();
   const record=useMemo(()=>eventRecord(config,attentionEvents,tasks,eventId),[config,attentionEvents,tasks,eventId]);
   const fault=isNetworkFault(record);
+  const fromAttention=entry==='attention';
   const authorDemo=!!record&&detailPreviewMode(config,adapters)==='demo';
   const examples=config.exampleEventDetails;
-  const useExample=authorDemo&&config.runtime?.demo===true&&config.experience?.useAuthorDemo!==true;
+  const useExample=authorDemo&&config.runtime?.demo===true&&(fromAttention||config.experience?.useAuthorDemo!==true);
   const exampleDetail=useMemo(()=>{
     if(!useExample||!examples||!Object.hasOwn(examples,eventId))return null;
     return normalizeEventDetail(record,examples[eventId]);
@@ -150,23 +202,30 @@ function EventDetailSession({eventId,active}){
     }).catch(reason=>{if(!controller.signal.aborted&&request===sequence.current)setLoaded(current=>({id,detail:current.id===id?(current.detail||configured):configured,error:reason?.message||'无法读取详情',pending:false}));});
     return()=>controller.abort();
   },[record,config]);
-  const detail=exampleDetail||(loaded.id===record?.event.id?loaded.detail:null);
+  const source=loaded.id===record?.event.id?loaded:null;
+  const detail=source?.detail||exampleDetail;
   const detailWorkspaceId=detail?workspaceId(record.event.id,detail):null;
+  const sourceNotice=!exampleDetail&&fromAttention&&<>
+    {source?.pending&&<p className="suite-record-note" role="status">正在读取详情</p>}
+    {source?.error&&<p className="suite-detail-error" role="alert">详情更新失败，保留上次记录。</p>}
+  </>;
   const submit=({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false});
   useEffect(()=>{if(active)requestAnimationFrame(()=>heading.current?.querySelector('button')?.focus({preventScroll:true}));},[active,eventId,!!detail]);
-  if(authorDemo&&!exampleDetail&&(!fault||config.experience?.useAuthorDemo))return <DemoEventDetail key={'author-demo:event:'+eventId} sessionId={'event:'+eventId} demoCase={resolveDemoCase(config,previewSearch())} prompt={authorDemoPrompt} active={active} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={submit}/>;
+  if(authorDemo&&!fromAttention&&!detail&&(!fault||config.experience?.useAuthorDemo))return <DemoEventDetail key={'author-demo:event:'+eventId} sessionId={'event:'+eventId} demoCase={resolveDemoCase(config,previewSearch())} prompt={authorDemoPrompt} active={active} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={submit}/>;
   return <div ref={heading} className="ck-root suite-event-content" data-active-event-id={record?.event.id||''}>
     {detail?<>
-      {!exampleDetail&&<div className="suite-detail-source-status">
+      {!exampleDetail&&!fromAttention&&<div className="suite-detail-source-status">
         <span>{record.statusLabel}</span>
-        {loaded.pending&&<span role="status">正在读取详情</span>}
-        {loaded.error&&<span role="alert">详情更新失败，保留上次记录。</span>}
+        {source?.pending&&<span role="status">正在读取详情</span>}
+        {source?.error&&<span role="alert">详情更新失败，保留上次记录。</span>}
       </div>}
       <EventWorkspace
         composerActive={active}
         key={detailWorkspaceId}
         {...detail}
-        sourceSnapshot={!!exampleDetail||fault}
+        sourceSnapshot
+        sourceNotice={sourceNotice}
+        artifactTagAppearance={fromAttention?(detail.phase==='complete'?'attention-complete':'attention'):undefined}
         event={{...detail.event,id:detailWorkspaceId}}
         completedAt={detail.completedAt||''}
         duration={detail.duration||''}
@@ -175,18 +234,30 @@ function EventDetailSession({eventId,active}){
         onSubmit={submit}
         renderArtifact={artifact=><ArtifactContent artifact={artifact}/>}
       />
-    </>:<RecordWorkspace key={record?.event.id||'empty'} record={record} config={config} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={loaded.id===record?.event.id?loaded.error:''}
-      loadPending={loaded.id===record?.event.id&&loaded.pending}
-      composer={fault&&authorDemo&&<Composer active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
+    </>:<RecordWorkspace key={record?.event.id||'empty'} record={record} config={config} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
+      loadPending={source?.pending}
+      composer={authorDemo&&(fromAttention||fault)&&<Composer active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
     />}
   </div>;
 }
 
 // Keep visited event sessions mounted: drafts, tabs and scroll belong to each event execution.
 export default function EventDetailPage(){
-  const {experienceRoute,config,goCockpit,startNewConversation,submitPrompt}=useApp(),id=experienceRoute.eventId;
-  const [visited,setVisited]=useState(()=>id?[id]:[]);
-  useEffect(()=>{if(id)setVisited(current=>current.includes(id)?current:[...current,id]);},[id]);
-  const ids=id&&!visited.includes(id)?[...visited,id]:visited;
-  return <>{ids.map(eventId=><div className="suite-event-session" key={eventId} hidden={experienceRoute.view!=='event'||eventId!==id} inert={experienceRoute.view!=='event'||eventId!==id?'':undefined}><EventDetailSession eventId={eventId} active={experienceRoute.view==='event'&&eventId===id}/></div>)}{experienceRoute.view==='event'&&!id&&(detailPreviewMode(config,adapters)==='demo'?<DemoEventDetail sessionId="standalone-author-example" active demoCase={resolveDemoCase(config,previewSearch())} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false})}/>:<div className="ck-root suite-event-content"><RecordWorkspace record={null} config={config} onBack={goCockpit}/></div>)}</>;
+  const {experienceRoute,config,goCockpit,startNewConversation,submitPrompt}=useApp();
+  const {eventId:id,entry,view}=experienceRoute;
+  const [visited,setVisited]=useState(()=>new Map(id?[[id,entry]]:[]));
+  useEffect(()=>{
+    if(id)setVisited(current=>current.has(id)&&current.get(id)===entry?current:new Map(current).set(id,entry));
+  },[id,entry]);
+  const sessions=new Map(visited);
+  if(id)sessions.set(id,entry);
+  return <>
+    {Array.from(sessions,([eventId,sessionEntry])=>{
+      const active=view==='event'&&eventId===id;
+      return <div className="suite-event-session" key={eventId} hidden={!active} inert={active?undefined:''} data-event-entry={sessionEntry}>
+        <EventDetailSession eventId={eventId} active={active} entry={sessionEntry}/>
+      </div>;
+    })}
+    {view==='event'&&!id&&(detailPreviewMode(config,adapters)==='demo'?<DemoEventDetail sessionId="standalone-author-example" active demoCase={resolveDemoCase(config,previewSearch())} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false})}/>:<div className="ck-root suite-event-content"><RecordWorkspace record={null} config={config} onBack={goCockpit}/></div>)}
+  </>;
 }

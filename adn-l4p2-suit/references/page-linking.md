@@ -10,7 +10,7 @@
 
 ## 演示与真实来源
 
-`experience.detailPreview` 为 `demo / source`。随包数据中心 demo 优先按事件 ID 展示已有项目示例，其他 demo 保留原作者完整流程。自定义配置省略时为 source，原作者流程可以通过 `--detail-preview demo --detail-case original` 打开。存在任一业务适配器时使用 source。
+`experience.detailPreview` 为 `demo / source`。随包数据中心 demo 按事件 ID 展示已有项目示例。自定义配置省略时为 source，独立原作者流程可以通过 `--detail-preview demo --detail-case original` 打开。存在任一业务适配器时使用 source。
 
 demo 以独立执行身份推进原示例的思考、步骤、加载、报告和标准表格，沿用原内容中的演示标识，界面范围见[详情指南](detail-guide.md)。24／3／2、演示结论、完成时间和耗时只属于作者示例，不修改首页台账、事件状态或业务成效。已有事件和新请求仍保持原 ID，演示会话不冒充它们的真实执行。source 按下文权威来源接入；缺材料时显示真实记录或空态。
 
@@ -47,7 +47,7 @@ H14 业务扩展统一按[网络运维基础](network-ops-basics.md) N01–N06 �
 | --- | --- | --- |
 | 欢迎页快捷命令、斜杠菜单命令或推荐场景 | linked／detail 下进入双栏待发送命令工作区；带上所选命令、草稿、模板参数及附件 | 选择不是发送，不创建 task 或 attentionEvent，不调用执行服务；home 模式保留原首页准备流程 |
 | 欢迎页或待发送工作区自由发送 | 成功登记请求；demo 呈现原作者完整过程，source 显示权威请求及结果 | 请求仍为真实回执／本地 queued 身份；原演示单独标记，不写回任务进度或伪造独立事件 |
-| 点击已有独立关注事件 | 按配置进入原作者演示，或 source 的记录态／真实工作区 | 仍保留原事件身份；示例流程和结果有独立演示身份，不覆盖其业务状态 |
+| 点击已有独立关注事件 | 按原事件 ID 进入权威详情、同 ID 的项目示例或记录态 | 保留原事件身份和业务状态；首页卡片与「更多」使用同一入口 |
 
 待发送命令工作区复用详情双栏、完整 Composer 与面板视觉，只呈现所选命令、可编辑草稿和必要提示。右侧缺真实内容时保持待发送／未提供结果状态，不使用假思考、进度或成功产物填充。模板选择和参数编辑仍只准备输入。
 
@@ -71,7 +71,7 @@ H14 业务扩展统一按[网络运维基础](network-ops-basics.md) N01–N06 �
 | 关联任务 `status / phase` | 每条任务状态及业务阶段 | 任务权威源与首页状态映射 | 按任务台账重新计算卡片和地图执行状态 |
 | 任务 `progress` | 该任务进度百分比 | 任务源的 0–100 数值 | 不从百分比推断任务完成或事件关闭 |
 | 事件／任务 `updatedAt` | 各记录更新时间 | 各自的毫秒时间戳与业务时区 | 分别按首页周期过滤；不当作 `completedAt` |
-| 首页未提供 `steps / artifacts` | source 为记录态；demo 优先展示同 ID 的项目示例，再使用原作者流程 | source 的 `eventDetails[eventId]`／适配器，demo 的 `exampleEventDetails[eventId]` | 详情展示独立于首页任务和事件状态 |
+| 首页未提供 `steps / artifacts` | 按来源读取完整详情，缺少相应资料时显示记录态 | source 的 `eventDetails[eventId]`／适配器，demo 的 `exampleEventDetails[eventId]` | 详情展示独立于首页任务和事件状态 |
 | 首页未提供结果生成时间 | source 的 `completedAt / duration`，或标明演示的计时 | 真实来源与演示运行各自负责 | 不把示例完成时刻冒充业务完成时间 |
 | 成效字段与图表 | 可引用相关业务结果，仍独立于步骤进度 | 范围成果配置、业务观测或已注明快照 | 使用自身来源和窗口，不按步骤数或任务进度重算 |
 
@@ -109,7 +109,7 @@ H14 业务扩展统一按[网络运维基础](network-ops-basics.md) N01–N06 �
 
 source 不提供该事件条目时显示只读记录态。网络故障治理的记录态按[故障治理事件](detail-guide.md#故障治理事件)呈现已知线索和核验建议。`steps` 为空不自动创建思考或完成步骤，缺产物不创建报告。真实详情可能含独立最终产物，一步骤可关联多个产物，每个产物至多归属一个步骤；精确呈现时序归详情交互。
 
-`exampleEventDetails` 使用相同结构，适用于 `runtime.demo: true` 的静态项目示例。它按事件 ID 匹配，业务 `eventDetails` 或适配器优先。示例可提供 `event.responseTitle` 显示记录状态，`motion.enabled: false` 立即呈现已有数据。显式选择 `--detail-case` 时，生成器设置 `experience.useAuthorDemo: true` 以打开原作者流程。
+`exampleEventDetails` 使用相同结构，适用于 `runtime.demo: true` 的静态项目示例。它按事件 ID 匹配，业务 `eventDetails` 或适配器优先。示例可提供 `event.responseTitle` 显示记录状态，`motion.enabled: false` 立即呈现已有数据。显式选择 `--detail-case` 时，生成器设置 `experience.useAuthorDemo: true`，用于独立详情的原作者流程。
 
 场景配置了 `exampleEventId` 时，只有演示模式下显式发送与其命令、提示词均匹配的请求，才展示该事件的设计稿预置。请求保留自身回执与 ID，预置沿用来源步骤、产物和阶段。独立事件按原 ID 打开，真实请求读取对应回执。
 

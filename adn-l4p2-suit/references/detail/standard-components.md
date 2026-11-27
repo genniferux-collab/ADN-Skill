@@ -14,6 +14,7 @@
 - 数字右对齐，其他及操作列左对齐；适用的数据列启用sorter，有限取值列启用filters/onFilter。
 - Table设置sortDirections=['ascend','descend','ascend']和showSorterTooltip=false。
 - pagination提供showTotal、showSizeChanger:true、showQuickJumper:{goButton:'跳转'}；选中数量来自受控rowSelection，不编造统计。
+- 关注事件的只读证据表沿用同一 Table 皮肤，直接展示来源提供的列和值。小型静态表保留原有行序，数值与百分比列右对齐。
 - 默认large，密集内容可middle。普通单元格文字统一语义色，链接/告警/状态使用对应Token。
 - 不使用Table title/footer，不同时固定左右两侧，不将普通行做成卡片；操作列用纯图标动作，不套Button，数据链接使用a元素。
 

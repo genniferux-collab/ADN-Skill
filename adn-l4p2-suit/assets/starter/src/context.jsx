@@ -52,7 +52,7 @@ const BusinessProvider=memo(function BusinessProvider({children}){
  const openEvent=useCallback((id,returnFocus=document.activeElement)=>{
   if(config.experience?.mode==='home'||!Array.isArray(attentionEvents)||!attentionEvents.some(event=>event.id===id))return false;
   eventReturnFocus.current={element:returnFocus,eventId:id};
-  setLuiOpen(false);setSelectedTaskId(null);setExperienceRoute({view:'event',eventId:id});return true;
+  setLuiOpen(false);setSelectedTaskId(null);setExperienceRoute({view:'event',eventId:id,entry:'attention'});return true;
  },[attentionEvents]);
  const openCommandDraft=useCallback((commandId,seed={})=>{
   if(config.experience?.mode==='home')return false;

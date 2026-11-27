@@ -14,8 +14,13 @@
 .suite-record-workspace .ck-canvas-head h2{margin:0;font-size:var(--font-size-md);font-weight:var(--font-weight-medium)}
 .suite-event-record h2{font-size:var(--font-size-lg);margin:var(--spacing-3) 0}
 .suite-event-record p,.suite-record-card p{line-height:1.8;overflow-wrap:anywhere}
-.suite-record-response>.ck-response-title{margin:0;font:inherit}
-.suite-record-response>.ck-process>p:last-child{margin-bottom:0}
+.suite-record-response-heading{display:flex;align-items:baseline;justify-content:space-between;gap:var(--spacing-2) var(--spacing-4);flex-wrap:wrap}
+.suite-record-response-heading>h2,.suite-record-phases h3{margin:0;font-size:var(--font-size-md);font-weight:var(--font-weight-medium)}
+.suite-record-status,.suite-record-phases p{font-size:var(--font-size-md);color:var(--ck-secondary)}
+.suite-record-phases{list-style:none;margin:0;padding:0}
+.suite-record-phases > .ck-step::before{content:none}
+.ck-root .suite-record-phases p,.suite-record-response > .ck-process > p:last-child{margin-bottom:0}
+.suite-record-workspace .ck-canvas .suite-fact-card[tabindex]:focus{outline:var(--border-width-thin) solid var(--ck-link);outline-offset:-1px}
 .suite-record-card{margin-bottom:var(--spacing-4);padding:var(--spacing-5);border-radius:var(--radius-lg);background:var(--ck-answer)}
 .suite-record-card>h2{margin:0 0 var(--spacing-4);font-size:var(--font-size-lg)}
 .suite-event-content dl{margin:var(--spacing-4) 0;font-size:var(--font-size-md)}
@@ -34,10 +39,7 @@
 .suite-event-empty h1{margin:0;font-size:var(--font-size-xl)}
 .suite-event-empty button{color:var(--ck-link)}
 .suite-detail-error{color:var(--color-error)}
-.suite-source-table-scroll{max-width:100%;overflow:auto}
-.suite-source-table{width:100%;border-collapse:collapse;font-size:var(--font-size-md)}
-.suite-source-table th,.suite-source-table td{padding:var(--spacing-3);border-bottom:1px solid var(--ck-line);text-align:left;overflow-wrap:anywhere}
-.suite-source-table th{font-weight:var(--font-weight-medium)}
+.suite-source-table .ant-table-cell{overflow-wrap:anywhere}
 
 .suite-source-facts{container:suite-facts / inline-size}
 .suite-source-facts>dl{display:grid;gap:var(--spacing-2) var(--spacing-6);margin:0;line-height:var(--ck-line-height-22)}
@@ -70,4 +72,74 @@
 .suite-fault-checks>li+li{margin-top:var(--spacing-2)}
 @container ck-canvas (min-width:740px){
   .suite-fault-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* FabricAI 2026-11-23 completed workspaces share the tag tokens with the floating menu. */
+html:not(.dark) :is(
+  .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-lui,
+  .ck-tags-popover[data-artifact-tag-appearance="attention-complete"]
+){
+  --ck-answer:var(--color-bg-1);
+  --ck-tag-bg:var(--color-bg-2);
+  --ck-tag-hover-overlay:var(--color-hover);
+}
+
+html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-lui{
+  --ck-user-message-bg:var(--color-select);
+  background:var(--color-bg-2);
+}
+
+html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event:not(.is-new-conversation) > .ck-lui .ck-final-artifact{
+  background:var(--color-bg-2)!important;
+  border:var(--border-width-thin) solid var(--color-border-separator);
+}
+
+:is([data-artifact-tag-appearance="attention"],[data-artifact-tag-appearance="attention-complete"]) .ck-artifact-tag{
+  border-radius:var(--ck-radius-999);
+}
+
+.suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"]:not(.is-new-conversation) > .ck-lui .ck-response-title{
+  font-weight:var(--font-weight-normal);
+}
+
+.suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"]:not(.is-new-conversation) > .ck-lui .ck-capsules{
+  margin-bottom:var(--spacing-2);
+}
+
+.suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"]:not(.is-new-conversation) > .ck-lui .ck-composer{
+  box-shadow:inset 0 0 0 var(--border-width-thin) var(--ck-input-border);
+}
+
+html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-canvas{
+  background:var(--color-bg-1);
+}
+
+html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-canvas > .ck-canvas-head{
+  background:var(--color-bg-2);
+  border-color:var(--color-border-separator);
+}
+
+/* Pixso 3:91855 pairs labels by column and reserves a wider group for session values. */
+html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl{
+  row-gap:var(--spacing-3);
+}
+
+@container suite-facts (min-width:32rem){
+  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl{
+    grid-template-columns:fit-content(7.5rem) minmax(0,1fr) min(5.75rem,18%) minmax(0,24%);
+    column-gap:var(--spacing-2);
+  }
+
+  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > div{
+    grid-column:span 2;
+    grid-template-columns:subgrid;
+  }
+
+  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > .is-wide{
+    grid-column:1 / -1;
+  }
+
+  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > .is-wide > dd{
+    grid-column:2 / -1;
+  }
 }
