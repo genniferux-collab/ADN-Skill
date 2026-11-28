@@ -7060,11 +7060,12 @@
   "exampleEventDetails": {
     "attention-demo-fault-running-0": {
       "event": {
+        "id": "attention-demo-fault-running-0",
         "title": "【故障治理】网络故障影响分析与处置任务",
         "prompt": "用户提交信秒贷申请出现概率性失败",
-        "summary": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
-        "id": "attention-demo-fault-running-0",
         "responseTitle": "处置中",
+        "intent": "首先我需要查询信秒贷业务会话详情，分析信秒贷业务异常时间的网络会话，检测该会话是否存在异常（丢包、时延超阈值等），并输出故障发生时间以及故障前后的网络丢包情况。",
+        "summary": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
         "processConclusion": {
           "text": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
           "artifactIds": [
@@ -7084,51 +7085,17 @@
           "completed": true
         },
         {
-          "id": "fault-impact",
-          "title": "检测网络通信是否存在异常，并输出网络丢包情况",
-          "description": "首先我需要查询信秒贷业务会话详情，分析信秒贷业务异常时间的网络会话，检测该会话是否存在异常（丢包、时延超阈值等），并输出故障发生时间以及故障前后的网络丢包情况。",
-          "history": [
-            {
-              "id": "session",
-              "title": "查询信秒贷业务会话详情",
-              "description": "查询到信秒贷业务会话为 *-> 73.10.10.1/24",
-              "artifactIds": [
-                "fault-business-session"
-              ]
-            },
-            {
-              "id": "ifit",
-              "title": "查询IFIT会话与丢包信息",
-              "description": "查询到信秒贷业务会话为 *-> 73.10.10.1/24",
-              "artifactIds": [
-                "fault-ifit-session"
-              ]
-            },
-            {
-              "id": "observation",
-              "title": "结论",
-              "description": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
-              "emphasis": "377619"
-            }
-          ],
-          "completed": true,
-          "initiallyExpanded": true
-        },
-        {
           "id": "fault-session",
           "title": "查询信秒贷业务会话详情",
           "description": "查询到信秒贷业务会话为 *-> 73.10.10.1/24",
-          "completed": true,
-          "artifactIds": [
-            "fault-business-session"
-          ],
-          "initiallyExpanded": true
+          "completed": true
         },
         {
-          "id": "fault-ifit",
-          "title": "查询IFIT会话与丢包信息",
-          "runningText": "查询到信秒贷业务会话为 *-> 73.10.10.1/24 · 分析故障影响 46%",
+          "id": "fault-impact",
+          "title": "检测网络通信是否存在异常，并输出网络丢包情况",
+          "runningText": "查询IFIT会话与丢包信息 · 分析故障影响 46%",
           "artifactIds": [
+            "fault-business-session",
             "fault-ifit-session",
             "fault-packet-loss"
           ]
@@ -7233,8 +7200,8 @@
           "generatingLabel": "内容生成中..."
         }
       ],
-      "activeIndex": 3,
-      "activeArtifactIndex": 1,
+      "activeIndex": 2,
+      "activeArtifactIndex": 2,
       "canvasVariant": "intent-process",
       "canvasHeadingStepId": "fault-impact"
     },

@@ -31,75 +31,7 @@
 }
 .ck-root .ck-process-conclusion p{margin:0;white-space:pre-wrap}
 .ck-conclusion-empty{color:var(--ck-secondary)}
-.ck-process-history{
-  position:relative;
-  padding-bottom:var(--spacing-4);
-}
-.ck-root .ck-history-summary{
-  display:flex;
-  align-items:center;
-  gap:var(--spacing-2);
-  min-height:var(--ck-line-height-22);
-  color:var(--ck-secondary);
-}
-.ck-history-entry{
-  position:relative;
-  padding:var(--spacing-3) 0 var(--spacing-1) var(--spacing-6);
-}
-.ck-history-node{
-  position:absolute;
-  top:1.25rem;
-  left:var(--spacing-1);
-  width:var(--spacing-2);
-  height:var(--spacing-2);
-  border:1px solid var(--ck-history-node);
-  border-radius:50%;
-}
-.ck-history-entry:has(.ck-step-content:not([hidden])):before{
-  position:absolute;
-  content:"";
-  left:.46875rem;
-  top:2rem;
-  bottom:0;
-  width:1px;
-  background:var(--ck-step-connector);
-}
-.ck-history-emphasis{color:var(--color-error)}
-.ck-event[data-canvas-variant="intent-process"]{
-  --ck-history-node:var(--color-success,var(--ck-link));
-}
+.ck-process-emphasis{color:var(--color-error)}
 @media (hover:hover){
   .ck-event[data-canvas-variant="intent-process"] .ck-artifact-card:not(:hover,:focus-within) .ck-open-artifact{opacity:0}
-}
-
-html:not(.dark) .ck-event[data-canvas-variant="intent-process"] .ck-preparing{
-  --ck-process-warm:#ff9666;
-  --ck-process-coral:#ff666c;
-  --ck-process-amber:#ffac66;
-  --ck-process-indigo:#7b67ff;
-  --ck-process-wait-height:17.5rem;
-  min-height:var(--ck-process-wait-height);
-  height:var(--ck-process-wait-height);
-  border-radius:var(--radius-xl);
-  background:
-    radial-gradient(ellipse 26% 70% at 15% 38%,color-mix(in srgb,var(--ck-process-blue) 10%,transparent),transparent),
-    radial-gradient(ellipse 25% 69% at 38% 64%,color-mix(in srgb,var(--ck-process-violet) 8%,transparent),transparent),
-    radial-gradient(ellipse 21% 68% at 67% 44%,color-mix(in srgb,var(--ck-process-rose) 7%,transparent),transparent),
-    var(--ck-card);
-}
-html:not(.dark) .ck-event[data-canvas-variant="intent-process"] .ck-preparing::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:conic-gradient(from 0deg,var(--ck-process-coral),var(--ck-process-warm) 77deg,
-    var(--ck-process-amber) 103deg,var(--ck-process-blue) 180deg,
-    var(--ck-process-indigo) 257deg,var(--ck-process-violet) 283deg,var(--ck-process-coral));
-  mask:url('./assets/event-framework/effects/intent-process-dashes.svg') center / 100% 100% no-repeat;
-}
-html:not(.dark) .ck-event[data-canvas-variant="intent-process"] :is(.ck-preparing-cloud,.ck-preparing-spark){display:none}
-html:not(.dark) .ck-event[data-canvas-variant="intent-process"] .ck-preparing-label{
-  color:var(--ck-secondary);
-  font-size:var(--font-size-md);
-  line-height:var(--ck-line-height-22);
 }

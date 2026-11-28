@@ -25,7 +25,7 @@
 | 生成卡片内结论分割线 | color-border-separator-sbutle | gray-05的10% | gray-05 |
 | 步骤/思考展开连线 | ck-step-connector | gray-60 | gray-20 |
 
-浅色画布卡片的 1px 实线描边绑定 `ck-line → divider → color-border-separator → gray-10`，贯穿卡片显示后的执行与完成阶段。浅色过程态的连线使用 `ck-process-border → gray-10`，当前执行步骤文字用 `ck-process-current → color-link`。输入轮廓沿用 `ck-process-violet / blue / rose / orange`。浅色过程画板的高度用 ck-process-wait-height，渐变虚线和背景使用 intent-process.css 中的过程色角色。
+浅色画布卡片的 1px 实线描边绑定 `ck-line → divider → color-border-separator → gray-10`，贯穿卡片显示后的执行与完成阶段。浅色过程态的连线使用 `ck-process-border → gray-10`，当前执行步骤文字用 `ck-process-current → color-link`。输入轮廓沿用 `ck-process-violet / blue / rose / orange`。浅色过程画板复用通用 PreparingCanvas 的高度、柔光与中心星光。
 
 `sbutle`为ICT原始Token拼写，保留以兼容；不能因为拼写而悄悄创建另一套分割线语义。完成勾的色值固定到主要图标角色，不参与hover；其他交互反馈见components.md。
 

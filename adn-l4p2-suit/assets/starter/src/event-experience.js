@@ -179,21 +179,14 @@ function upgradeBundledFaultProcess(detail) {
   if (detail.canvasVariant !== undefined || detail.event.id !== 'attention-demo-fault-running-0' ||
       detail.phase !== 'running' || detail.activeIndex !== 2 || detail.activeArtifactIndex !== 2 ||
       detail.steps.map(step => step.id).join(',') !== 'fault-skill,fault-session,fault-impact,fault-verification') return detail;
-  const [skill,session,impact,verification] = detail.steps;
+  const impact = detail.steps[2];
   if (impact.artifactIds?.join(',') !== 'fault-business-session,fault-ifit-session,fault-packet-loss' ||
-      !text(detail.event.intent) || !text(detail.event.summary) || !text(session.description)) return detail;
-  const [businessId,ifitId,lossId] = impact.artifactIds;
-  const {intent,...event} = detail.event;
-  const ifitTitle = '查询IFIT会话与丢包信息';
-  const progress = impact.runningText?.split(' · ').at(-1);
+      !text(detail.event.intent) || !text(detail.event.summary)) return detail;
+  const [businessId,ifitId] = impact.artifactIds;
+  const event = detail.event;
   const lossCount = detail.artifacts.find(item => item.id === ifitId)?.content?.fields?.find(field => field.label === '丢弃包数/总包数')?.emphasis;
   const highlight = text(lossCount) && event.summary.includes(lossCount) ? {emphasis:lossCount} : {};
   const conclusion = {text:event.summary,artifactIds:[ifitId],...highlight};
-  const historicalRows = [
-    {id:'session',title:session.title,description:session.description,artifactIds:[businessId]},
-    {id:'ifit',title:ifitTitle,description:session.description,artifactIds:[ifitId]},
-    {id:'observation',title:'结论',description:conclusion.text,...highlight}
-  ];
   return {
     ...detail,
     canvasVariant:'intent-process',canvasHeadingStepId:impact.id,
@@ -202,15 +195,7 @@ function upgradeBundledFaultProcess(detail) {
       if (artifact.id !== businessId || artifact.content?.type !== 'facts') return artifact;
       const fields = artifact.content.fields.map(field => field.label === 'IP地址规则数' ? {...field,label:'IP地址规划数'} : field);
       return {...artifact,content:{...artifact.content,fields}};
-    }),
-    steps:[
-      skill,
-      {id:impact.id,title:impact.title,description:intent,history:historicalRows,completed:true,initiallyExpanded:true},
-      {...session,artifactIds:[businessId],initiallyExpanded:true},
-      {id:'fault-ifit',title:ifitTitle,runningText:[session.description,progress].filter(Boolean).join(' · '),artifactIds:[ifitId,lossId]},
-      verification
-    ],
-    activeIndex:3,activeArtifactIndex:1
+    })
   };
 }
 

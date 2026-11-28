@@ -50,7 +50,7 @@
 
 2026-11-26 后续确认：画布产物排布采用共享融合版 `ed0e70b` 的条件双列规则；生成占位、七枚浅色图标、正文显现和浅色步骤扫光继续采用独立详情 `v3.2.92`。
 
-2026-11-27 对照从 Pixso 导出的 1920×1080「意图响应阶段-过程」画板（3:91855）。通用详情继续复用 11 月 26 日贡献的原始图标、正文动效、加载占位和条件双列排布。嘉定案例及采用同一结构的业务通过 intent-process 启用专用生成框及结论筛选。两份上游贡献可分别追溯至 [50b7d5a](https://github.com/genniferux-collab/ADN-Skill/commit/50b7d5aebca2f71efd5357867c23868454a3e4bd) 和 [3f35624](https://github.com/genniferux-collab/ADN-Skill/commit/3f35624ff68de37c56fe0e7a267b79503167d873)。
+2026-11-27 对照从 Pixso 导出的 1920×1080「意图响应阶段-过程」画板（3:91855）。通用详情继续复用 11 月 26 日贡献的原始图标、正文动效、加载占位和条件双列排布。嘉定案例及采用同一结构的业务通过 intent-process 启用结论筛选，生成框沿用通用占位。两份上游贡献可分别追溯至 [50b7d5a](https://github.com/genniferux-collab/ADN-Skill/commit/50b7d5aebca2f71efd5357867c23868454a3e4bd) 和 [3f35624](https://github.com/genniferux-collab/ADN-Skill/commit/3f35624ff68de37c56fe0e7a267b79503167d873)。
 
 详情组件保留在 `assets/starter/src/event-framework`，图标、引导素材及效果位于 `assets/starter/assets/event-framework`。相同运行库、三档字体及可复用文件由套件统一引用；原始许可随资源保留。该来源不包含真实步骤台账、报告业务正文或业务后端；首页记录未提供真实详情时不补造流程。
 
