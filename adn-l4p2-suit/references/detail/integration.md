@@ -40,7 +40,7 @@
 
 ### 过程画板与阶段结论
 
-`canvasVariant: "intent-process"` 用 `canvasHeadingStepId` 关联诊断标题。左栏按原步骤顺序展示，证据胶囊双向定位所属步骤。[故障示例](../detail-guide.md#故障治理事件)
+`canvasVariant: "intent-process"` 用 `canvasHeadingStepId` 关联诊断标题。左栏按配置顺序展示步骤，证据胶囊双向定位所属步骤。可选历史由步骤的 `history` 字段控制，独立于右侧画布的筛选模式。[故障示例](../detail-guide.md#故障治理事件)
 
 「仅看结论」显示来源中的阶段结论及已就绪证据，暂无结论时显示空态。取消勾选恢复全景；点击结论内的证据胶囊则恢复全景并定位原卡。筛选只改变显示范围。
 

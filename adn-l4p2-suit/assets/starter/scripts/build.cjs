@@ -4,6 +4,7 @@ const root=path.resolve(__dirname,'..'),rawConfig=JSON.parse(fs.readFileSync(pat
 const {resolveHomeScope}=require('../src/home-scope.js'),config=resolveHomeScope(rawConfig);
 const ict=require('./ict-check.cjs');ict.bindTokens(root);
 const errors=require('./validate-config.cjs').validate(config);if(errors.length)throw Error(errors.join('\n'));
+require('./examples/data-center-legacy.cjs').upgradeBundledExamples(rawConfig);
 for(const [field,asset] of [
   ['brand.logo',config.brand.logo],
   ['agent.welcomeLogo',config.agent.welcomeLogo],

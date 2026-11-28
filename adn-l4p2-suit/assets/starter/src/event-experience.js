@@ -174,47 +174,10 @@ function sourceEventPrompt(record) {
   return text(prompt) && tasks.every(task => task.prompt === prompt) ? prompt : '';
 }
 
-// Only upgrade the original static Jiading example. Adapter data owns its own step ordering.
-function upgradeBundledFaultProcess(detail) {
-  if (detail.canvasVariant !== undefined || detail.event.id !== 'attention-demo-fault-running-0' ||
-      detail.phase !== 'running' || detail.activeIndex !== 2 || detail.activeArtifactIndex !== 2 ||
-      detail.steps.map(step => step.id).join(',') !== 'fault-skill,fault-session,fault-impact,fault-verification') return detail;
-  const impact = detail.steps[2];
-  if (impact.artifactIds?.join(',') !== 'fault-business-session,fault-ifit-session,fault-packet-loss' ||
-      !text(detail.event.intent) || !text(detail.event.summary)) return detail;
-  const [businessId,ifitId] = impact.artifactIds;
-  const event = detail.event;
-  const lossCount = detail.artifacts.find(item => item.id === ifitId)?.content?.fields?.find(field => field.label === '丢弃包数/总包数')?.emphasis;
-  const highlight = text(lossCount) && event.summary.includes(lossCount) ? {emphasis:lossCount} : {};
-  const conclusion = {text:event.summary,artifactIds:[ifitId],...highlight};
-  return {
-    ...detail,
-    canvasVariant:'intent-process',canvasHeadingStepId:impact.id,
-    event:{...event,processConclusion:conclusion},
-    artifacts:detail.artifacts.map(artifact => {
-      if (artifact.id !== businessId || artifact.content?.type !== 'facts') return artifact;
-      const fields = artifact.content.fields.map(field => field.label === 'IP地址规则数' ? {...field,label:'IP地址规划数'} : field);
-      return {...artifact,content:{...artifact.content,fields}};
-    })
-  };
-}
-
-function normalizeExampleSnapshot(detail) {
-  if (!detail) return null;
-  // The original bundled inspection example put its findings after its report.
-  const legacyInspection = detail.event.id === 'dc-event-inspection' &&
-    detail.finalArtifactId === undefined && detail.completeBehavior === 'expanded' &&
-    detail.artifacts.length === 2 && detail.artifacts[0].id === 'inspection-summary' &&
-    detail.artifacts[1].id === 'inspection-findings';
-  if (legacyInspection) return {...detail,finalArtifactId:'inspection-summary',completeBehavior:'collapsed'};
-  return upgradeBundledFaultProcess(detail);
-}
-
-function normalizeEventDetail(record, detail, {example = false} = {}) {
+function normalizeEventDetail(record, detail) {
   if (!detail) return null;
   const errors = validateEventDetail(detail, record.event.id);
   if (errors.length) throw new Error(errors.join('；'));
-  if (example) detail = normalizeExampleSnapshot(detail);
   return {
     ...detail,
     event:{title:record.event.title, prompt:sourceEventPrompt(record), summary:'', ...detail.event},
@@ -225,4 +188,4 @@ function normalizeEventDetail(record, detail, {example = false} = {}) {
 
 function workspaceId(eventId, detail) {return JSON.stringify([eventId, detail?.executionId || null]);}
 
-module.exports = {validateEventDetail, validateExperience, initialEventId, initialRoute, eventRecord, sourceEventPrompt, normalizeExampleSnapshot, normalizeEventDetail, workspaceId};
+module.exports = {validateEventDetail, validateExperience, initialEventId, initialRoute, eventRecord, sourceEventPrompt, normalizeEventDetail, workspaceId};

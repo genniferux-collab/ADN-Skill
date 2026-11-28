@@ -31,7 +31,43 @@
 }
 .ck-root .ck-process-conclusion p{margin:0;white-space:pre-wrap}
 .ck-conclusion-empty{color:var(--ck-secondary)}
-.ck-process-emphasis{color:var(--color-error)}
+.ck-process-history{
+  position:relative;
+  padding-bottom:var(--spacing-4);
+}
+.ck-root .ck-history-summary{
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-2);
+  min-height:var(--ck-line-height-22);
+  color:var(--ck-secondary);
+}
+.ck-history-entry{
+  position:relative;
+  padding:var(--spacing-3) 0 var(--spacing-1) var(--spacing-6);
+}
+.ck-history-node{
+  position:absolute;
+  top:1.25rem;
+  left:var(--spacing-1);
+  width:var(--spacing-2);
+  height:var(--spacing-2);
+  border:1px solid var(--ck-history-node);
+  border-radius:50%;
+}
+.ck-history-entry:has(.ck-step-content:not([hidden])):before{
+  position:absolute;
+  content:"";
+  left:.46875rem;
+  top:2rem;
+  bottom:0;
+  width:1px;
+  background:var(--ck-step-connector);
+}
+.ck-history-emphasis{color:var(--color-error)}
+.ck-process-history{
+  --ck-history-node:var(--color-success,var(--ck-link));
+}
 @media (hover:hover){
   .ck-event[data-canvas-variant="intent-process"] .ck-artifact-card:not(:hover,:focus-within) .ck-open-artifact{opacity:0}
 }

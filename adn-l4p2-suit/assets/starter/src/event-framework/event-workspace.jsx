@@ -15,7 +15,7 @@ import {scrollToTarget,cancelScroll} from './scroll-to.js';
 import {StreamText,MotionTitle,streamDuration,useRevealAfter} from './motion.jsx';
 import {navigateHorizontalTabs} from '../lib/horizontal-tabs.js';
 import './motion.css';
-import {ProcessConclusion} from './intent-process.jsx';
+import {ProcessHistory,ProcessConclusion} from './intent-process.jsx';
 
 function highlightStyle(sequence){return {'--ck-highlight-animation':sequence%2?'ck-highlight':'ck-highlight-repeat'};}
 export function CanvasExpandButton({full,onToggle}){
@@ -140,16 +140,22 @@ export default function EventWorkspace({event,actionEventId=event.id,artifactAct
        const stepArtifacts=stepArtifactIds(step).map(id=>artifacts.find(a=>a.id===id)).filter(Boolean);
        const tags=stepArtifacts.filter(a=>(a.id!==final?.id||phase!=='complete'&&intentProcess)&&stateFor(a).visible&&!stateFor(a).generating);
        const description=state.running?(step.runningText||(sourceSnapshot?'':'正在处理…')):step.description;
+       const hasHistory=step.history?.length>0;
        const highlight=highlighted('lui',step.id,'step');
-       return <ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!open[step.id]}
+       const row=<ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!open[step.id]}
          running={state.running} selected={state.selected} animate={state.running&&enabled}
          nodeIcon={state.running?'step-running':state.selected?'step-selected':'step-done'} stateLabel={state.running?'进行中':'已完成'}
          highlight={highlight} style={highlightStyle(highlight)}
-         onToggle={(!sourceSnapshot||running||description||tags.length>0)?()=>toggle(step.id):undefined}
+         onToggle={(!sourceSnapshot||running||description||tags.length>0||hasHistory)?()=>toggle(step.id):undefined}
          onLocate={stepArtifacts.some(a=>stateFor(a).visible)||sharedHeading?.id===step.id?()=>locateStep('canvas',step.id):undefined}>
          {description&&<StreamText text={description} animate={state.running&&enabled} speed={speed}/>}
          <ArtifactTags artifacts={tags} onLocate={locateCanvas} highlighted={id=>highlighted('lui',id)} highlightStyle={highlightStyle} appearance={artifactTagAppearance}/>
        </ConversationStep>;
+       if(!hasHistory)return row;
+       return <React.Fragment key={step.id}>
+        {row}
+        <ProcessHistory entries={step.history} visible={!!open[step.id]} artifacts={artifacts} stateFor={stateFor} onLocate={locateCanvas}/>
+       </React.Fragment>;
      })}</div>
     </>}>
     {phase==='complete'&&<><Completion key={event.id} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={completedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui',final?.id)} onPresented={onPresented} forceReveal={forceReveal}/>{presented&&<footer className="ck-response-footer">{(generatedAt||duration)&&<span>{generatedAt}{duration?'｜用时'+duration+'秒':''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20}/></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20}/></button>{['like','dislike'].map(value=><button key={value} aria-label={value==='like'?'点赞':'点踩'} aria-pressed={feedback===value} onClick={()=>{const next=nextFeedback(feedback,value);setFeedback(next);onFeedback?.(next);}}><Icon name={value} size={20}/></button>)}<details><summary aria-label="回答更多操作"><Icon name="tools-more" size={20}/></summary><div className="ck-menu"><button disabled={!final} onClick={()=>final&&locateCanvas(final.id)}>定位最终产物</button></div></details></div></footer>}</>}

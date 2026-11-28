@@ -196,7 +196,7 @@ function EventDetailSession({eventId,active,entry}){
   const useExample=authorDemo&&config.runtime?.demo===true&&(fromAttention||config.experience?.useAuthorDemo!==true);
   const exampleDetail=useMemo(()=>{
     if(!useExample||!examples||!Object.hasOwn(examples,eventId))return null;
-    return normalizeEventDetail(record,examples[eventId],{example:true});
+    return normalizeEventDetail(record,examples[eventId]);
   },[useExample,examples,eventId,record]);
   const [loaded,setLoaded]=useState({id:null,detail:null,error:'',pending:false});
   const sequence=useRef(0),heading=useRef(null);
