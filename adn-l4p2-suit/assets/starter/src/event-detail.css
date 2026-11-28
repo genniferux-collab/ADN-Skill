@@ -85,26 +85,26 @@ html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[dat
 }
 
 /* Pixso 3:91855 pairs labels by column and reserves a wider group for session values. */
-html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl{
+.suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl{
   row-gap:var(--spacing-3);
 }
 
 @container suite-facts (min-width:32rem){
-  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl{
+  .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl{
     grid-template-columns:fit-content(7.5rem) minmax(0,1fr) min(5.75rem,18%) minmax(0,24%);
     column-gap:var(--spacing-2);
   }
 
-  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > div{
+  .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > div{
     grid-column:span 2;
     grid-template-columns:subgrid;
   }
 
-  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > .is-wide{
+  .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > .is-wide{
     grid-column:1 / -1;
   }
 
-  html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > .is-wide > dd{
+  .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="running"] > .ck-canvas .suite-source-facts > dl > .is-wide > dd{
     grid-column:2 / -1;
   }
 }

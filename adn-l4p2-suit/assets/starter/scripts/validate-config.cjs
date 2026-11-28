@@ -19,6 +19,12 @@ function isTimeZone(value) {
 
 function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},array=(value,name)=>{need(Array.isArray(value),name+' 必须是数组');return Array.isArray(value)?value:[];},nonempty=(v)=>typeof v==='string'&&v.trim().length>0;
  need(c&&typeof c==='object','配置必须是对象');if(!c||typeof c!=='object')return errors;
+ for(const [name,area] of [['intentArea',c.intentArea],['intentArea.target',c.intentArea?.target]]){
+  if(area===undefined)continue;
+  if(!area||typeof area!=='object'||Array.isArray(area)){errors.push(name+' 必须为对象');continue;}
+  if(area.showDeepThinking!==undefined)need(typeof area.showDeepThinking==='boolean',name+'.showDeepThinking 必须为布尔值');
+  if(area.commandPlacement!==undefined)need(['none','inline','above'].includes(area.commandPlacement),name+'.commandPlacement 仅支持 none / inline / above');
+ }
  errors.push(...validateExperience(c));
  need(c.version===1,'version 必须为 1');need(nonempty(c.id),'id 不能为空');need(nonempty(c.brand?.name),'brand.name 不能为空');need(nonempty(c.agent?.title)&&nonempty(c.agent?.greeting),'agent.title / greeting 不能为空');need(nonempty(c.agent?.welcomeName)&&nonempty(c.agent?.welcomeDescription),'欢迎页名称和说明不能为空');need(nonempty(c.labels?.object)&&nonempty(c.labels?.allObjects)&&nonempty(c.labels?.objectView),'labels 缺少业务对象或视图名称');
  if(c.labels?.summaryTitle!==undefined)need(nonempty(c.labels.summaryTitle),'labels.summaryTitle 必须为非空文本');

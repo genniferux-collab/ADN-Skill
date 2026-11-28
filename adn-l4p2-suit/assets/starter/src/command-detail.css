@@ -13,3 +13,11 @@
 .suite-saved-drafts{margin-top:var(--spacing-4);padding-top:var(--spacing-3);border-top:1px solid var(--ck-line)}
 .suite-saved-drafts>button{display:block;color:var(--ck-link);text-align:left;padding:var(--spacing-2) 0;overflow-wrap:anywhere}
 @media(max-height:800px){.suite-welcome-content .ck-scroll-content:has(>.suite-welcome-receipt){justify-content:flex-start;padding-block:var(--spacing-4)}}
+
+/* Keep the expanded send action on the home entry's bottom-right anchor. */
+.stage-root.pc-layout #lui[data-composer-style="target"]{border-right:0;transition:none}
+.suite-agent-welcome[data-composer-style="target"] .ck-composer-wrap{position:relative;padding-bottom:1.5rem}
+@media(prefers-reduced-motion:no-preference){
+  .suite-agent-welcome[data-composer-style="target"]:not(.closed) .ck-composer{animation:home-composer-expand .18s ease-out}
+  @keyframes home-composer-expand{from{clip-path:inset(calc(100% - 3rem) 0 0 round 1.5rem)}to{clip-path:inset(0 round 1rem)}}
+}

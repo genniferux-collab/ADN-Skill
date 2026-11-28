@@ -23,8 +23,7 @@
 .shell-search-panel{left:auto;right:-16px;width:240px}
 .shell-search-field{margin-bottom:var(--spacing-1)}
 html:not(.dark) .stage-root .top.shell-top{background:var(--panel);border-color:var(--line)}
-html:not(.dark) .stage-root .shell-top-icon img,html:not(.dark) .stage-root .shell-account img,html:not(.dark) .stage-root .shell-main-menu>summary img{filter:brightness(0);opacity:.7}
-html:not(.dark) .stage-root .shell-top-icon[aria-label="帮助"] img{filter:invert(1)}
+html:not(.dark) .stage-root .shell-main-menu>summary img{filter:brightness(0);opacity:.7}
 html:not(.dark) .stage-root .shell-mode select,html:not(.dark) .stage-root .shell-account{color:var(--text)}
 html:not(.dark) .stage-root .shell-brand img{filter:none}
 html:not(.dark) .stage-root .shell-mode>.ic{color:var(--text)}

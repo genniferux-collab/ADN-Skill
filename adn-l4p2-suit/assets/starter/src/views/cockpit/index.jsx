@@ -95,7 +95,7 @@ export default function Cockpit(){
         <button type="button" onClick={reset} aria-label="重置地图视图"><img src={`${assetRoot}zoom-reset.svg`} alt=""/></button>
       </div>
     </div>
-    <aside className="figma-dashboard"><DataCenterNetworkAgent onOpenSkill={setSkillCategory} onOpenAgent={openAgentHome} onFocusEvent={focusEvent} onBlurEvent={blurEvent} focusedEventId={eventFocus?.eventId} attentionDrawerOpen={attentionDrawerOpen} onCloseAttentionDrawer={closeDrawer}/></aside>
+    <aside className="figma-dashboard"><DataCenterNetworkAgent onOpenSkill={setSkillCategory} onOpenAgent={()=>openAgentHome("target")} onFocusEvent={focusEvent} onBlurEvent={blurEvent} focusedEventId={eventFocus?.eventId} attentionDrawerOpen={attentionDrawerOpen} onCloseAttentionDrawer={closeDrawer}/></aside>
     {skillCategory&&!attentionDrawerOpen&&experienceRoute.view==='home'&&<SkillExecutionDrawer key={skillCategory} category={skillCategory} onClose={closeDrawer}/>}
   </main>;
 }

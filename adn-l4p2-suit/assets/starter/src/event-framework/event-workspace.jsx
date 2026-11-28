@@ -30,10 +30,13 @@ export function ArtifactTitle({artifact,final=false}){
  const size=artifact.titleIconSize||(artifact.surface==='plain'?16:14);
  return <h2><ArtifactIcon artifact={artifact} final={final} size={size}/><span>{artifact.title}</span></h2>;
 }
+const standaloneKinds = new Set(['table', 'report', 'editor']);
+const standaloneContent = new Set(['table', 'chart', 'topology', 'path', 'path-diagram', 'report']);
 export function CanvasArtifact({artifact,children,onLocate,onOpen,highlight,standalone=false,preparing=false,final=false,interactive=true}){
+ const supportsTab = artifact.openInTab ?? (standaloneKinds.has(artifact.kind) || standaloneContent.has(artifact.content?.type) || artifact.artifactType==='report');
  return <section data-canvas-artifact={artifact.id} tabIndex={interactive?0:undefined} aria-busy={interactive?undefined:true} style={highlightStyle(highlight)} className={(standalone&&artifact.kind==='editor'?'ck-editor-surface ':'ck-artifact-card ')+(artifact.surface==='dots'?'has-dots':'is-plain')+(highlight?' is-highlight':'')+(preparing?' is-preparing':'')} onClick={e=>{if(interactive&&!e.target.closest('button,a,input,select,textarea,summary,label[for],[role="button"],[role="tab"],[role="checkbox"],[data-canvas-interactive]'))onLocate(artifact.id);}} onKeyDown={e=>{if(interactive&&e.target===e.currentTarget&&['Enter',' '].includes(e.key)){e.preventDefault();onLocate(artifact.id);}}}>
   {artifact.beam&&<IntelligenceBeam active radius={16}/>}
-  <header className="ck-artifact-heading" hidden={preparing||(standalone&&artifact.kind==='editor')}><ArtifactTitle artifact={artifact} final={final}/>{interactive&&!standalone&&<button className="ck-open-artifact" aria-label={'新开页签：'+artifact.title} title="新开页签" onClick={()=>onOpen(artifact.id)}><Icon name="open-tab" size={14}/></button>}</header>
+  <header className="ck-artifact-heading" hidden={preparing||(standalone&&artifact.kind==='editor')}><ArtifactTitle artifact={artifact} final={final}/>{interactive&&supportsTab&&!standalone&&<button className="ck-open-artifact" aria-label={'新开页签：'+artifact.title} title="新开页签" onClick={()=>onOpen(artifact.id)}><Icon name="open-tab" size={14}/></button>}</header>
   <div className="ck-artifact-body" style={{paddingTop:standalone&&artifact.kind==='editor'?0:(artifact.contentGap??16)}}>{children}</div>
  </section>;
 }
@@ -45,7 +48,7 @@ function Completion({blocks,artifact,artifacts,actionEventId,artifactActions,tim
  return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line,i)=><StreamText key={i} {...line} speed={speed} animate={animate}/>)}{ready&&artifact&&<FinalArtifact key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight}/>}</section>;
 }
 
-export default function EventWorkspace({event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,composerActive=true,sourceSnapshot=false,replayingSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId}){
+export default function EventWorkspace({attentionEntry=false,event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,composerActive=true,sourceSnapshot=false,replayingSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId}){
  const generatedAt=completedAt||(sourceSnapshot?'':'未提供完成时间');
  const lui=useRef(null),canvas=useRef(null),root=useRef(null),timer=useRef(null),pending=useRef(null),sequence=useRef(0),followed=useRef(false),scrollPositions=useRef(new Map()),followLui=useRef(true),followCanvas=useRef(true);
  const pauseFollow=side=>{(side==='lui'?followLui:followCanvas).current=false;cancelScroll(side==='lui'?lui.current:canvas.current);};
@@ -127,7 +130,7 @@ export default function EventWorkspace({event,actionEventId=event.id,artifactAct
    >
     <button type="button" onClick={()=>setDraft({text:'帮我查询设备运行数据。',eventId:event.id})}>查询设备数据</button>
    </WelcomeHeader>:<LuiHeader title={event.title} onBack={onBack}>{hasProcess&&<ProcessMenu expanded={expanded} onToggle={toggleProcess}/>}</LuiHeader>}
-   composer={<Composer active={composerActive} key={event.id} draftRequest={draft?.eventId===event.id?draft:null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer}/>}
+   composer={<Composer inlineCommands={!newConversation&&(attentionEntry||phase==='thinking'||phase==='running')} active={composerActive} key={event.id} draftRequest={draft?.eventId===event.id?draft:null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer}/>}
   >
    {newConversation&&<WelcomeHome onChoose={text=>setDraft({text,eventId:event.id})}/>}{!newConversation&&<ConversationResponse
     prompt={event.prompt} title={responseTitle} icon={responseIcon||(!hasProcess?'thought':running?'processing':'completed')}

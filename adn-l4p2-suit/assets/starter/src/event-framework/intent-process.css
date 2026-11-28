@@ -68,6 +68,24 @@
 .ck-process-history{
   --ck-history-node:var(--color-success,var(--ck-link));
 }
-@media (hover:hover){
-  .ck-event[data-canvas-variant="intent-process"] .ck-artifact-card:not(:hover,:focus-within) .ck-open-artifact{opacity:0}
+
+/* The frame overlays the generating surface so its content box and motion stay aligned. */
+.ck-event[data-canvas-variant="intent-process"] .ck-preparing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+html:not(.dark) .ck-event[data-canvas-variant="intent-process"] .ck-preparing::after {
+  background: conic-gradient(#ff666c, #ff9666 77deg, #ffac66 103deg,
+    var(--ck-process-blue) 180deg, #7b67ff 257deg, var(--ck-process-violet) 283deg, #ff666c);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='16' fill='none' stroke='white' stroke-width='3' stroke-dasharray='4 5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+html.dark .ck-event[data-canvas-variant="intent-process"] .ck-preparing::after {
+  background: conic-gradient(from 180deg,
+    #669fff 0% 1.85%, #7b67ff 12%, rgb(148.5 102.5 255) 39.32%,
+    #ff666b 50.08%, #ff9566 61.14%, #ffad66 89.04%, #669fff 99.25%);
+  opacity: .5;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='1' y='1' style='width:calc(100%25 - 2px);height:calc(100%25 - 2px)' rx='15' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8 4'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }

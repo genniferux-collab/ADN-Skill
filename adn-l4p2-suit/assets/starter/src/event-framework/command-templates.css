@@ -46,3 +46,19 @@
 
 
 html:not(.dark) .ck-root .ck-template-item:is(:hover,:focus-visible){background:linear-gradient(var(--color-hover),var(--color-hover)),var(--color-bg-6)}
+
+.ck-composer-counter-group:has(.ck-inline-commands){min-width:0}
+.ck-inline-commands{display:flex;align-items:center;gap:.5rem;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.ck-root .ck-inline-commands>button{flex:none;display:inline-flex;align-items:center;gap:.25rem;height:1.75rem;padding:0 .75rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--color-border);font-size:.75rem;line-height:1.25rem;color:var(--ck-text);background:transparent;white-space:nowrap}
+.ck-root .ck-inline-commands>button:hover{background:var(--ck-hover-overlay-subtle)}
+.ck-root .ck-inline-commands>button:focus-visible{outline:2px solid var(--ck-link);outline-offset:-2px}
+.ck-inline-commands .ck-capsule-label{font-weight:400;transform:none}
+html.dark .ck-inline-commands>button:not([aria-pressed="true"]) :is(.ck-command-prefix,.ck-thinking-prefix){color:#dfdfdf}
+.ck-inline-commands+.ck-character-count>span{transform:none}
+.ck-root .ck-inline-commands>button[aria-pressed="true"]{color:var(--ck-link);box-shadow:inset 0 0 0 1px currentColor}
+.ck-thinking-prefix{width:.75rem;height:.75rem;background:currentColor;mask:url('./assets/event-framework/icons/deep-thinking-prefix.svg') center/contain no-repeat}
+.ck-command-prefix{width:.75rem;height:.75rem;background:currentColor;mask:url('./assets/event-framework/icons/command-prefix.svg') center/contain no-repeat}
+.ck-inline-commands+.ck-character-count,.ck-composer-actions{flex-shrink:0}
+
+.ck-command-chevron{width:.75rem;height:.75rem;background:currentColor;mask:url('./assets/event-framework/icons/chevron-down.svg') center/contain no-repeat}
+.ck-inline-commands .ant-dropdown-open .ck-command-chevron{transform:rotate(180deg)}

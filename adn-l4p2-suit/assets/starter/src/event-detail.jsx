@@ -234,6 +234,7 @@ function EventDetailSession({eventId,active,entry}){
         {source?.error&&<span role="alert">详情更新失败，保留上次记录。</span>}
       </div>}
       <Workspace
+        attentionEntry={fromAttention}
         composerActive={active}
         key={detailWorkspaceId}
         {...detail}
@@ -254,7 +255,7 @@ function EventDetailSession({eventId,active,entry}){
       />
     </>:<RecordWorkspace key={record?.event.id||'empty'} record={record} config={config} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
       loadPending={source?.pending}
-      composer={authorDemo&&(fromAttention||fault)&&<Composer active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
+      composer={authorDemo&&(fromAttention||fault)&&<Composer inlineCommands={fromAttention} active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
     />}
   </div>;
 }

@@ -1,0 +1,7 @@
+<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20.000000" height="20.000000" fill="none">
+	<rect id="ic_public_questionmark_circle" width="20.000000" height="20.000000" x="0.000000" y="0.000000" />
+	<circle id="path3" cx="10.0001621" cy="10.0000401" r="9.16666603" stroke="rgb(25,25,25)" stroke-linejoin="round" stroke-width="1.500000" />
+	<path id="path4" d="M10.0002 12.875C10.0002 12.7041 9.971 12.1291 10.0002 11.8833C10.021 11.675 10.071 11.5 10.246 11.2208C10.5585 10.725 11.5293 10.1958 11.6752 10.0916C12.4252 9.56663 12.9168 8.69163 12.9168 7.70829C12.9168 6.09579 11.6085 4.79163 10.0002 4.79163C8.38766 4.79163 7.0835 6.09579 7.0835 7.70829" fill-rule="nonzero" stroke="rgb(25,25,25)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500000" />
+	<circle id="path5" cx="10.0001631" cy="15.104167" r="0.729166627" fill="rgb(25,25,25)" />
+	<circle id="path5" cx="10.0001631" cy="15.104167" r="0.229166627" stroke="rgb(25,25,25)" stroke-width="1.000000" />
+</svg>

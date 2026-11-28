@@ -138,8 +138,9 @@ html:not(.dark) .ck-step-node:not(.is-running):not([data-node-state="record"])[d
 
 html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-6:rgb(from var(--gray-20) r g b / 0.2);}
 
-/* Pixso 3:91855. Attention events share the light conversation surfaces across states. */
-html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation){
+/* Process layout and interaction emphasis are shared across themes. */
+:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
+.suite-agent-welcome[data-composer-style="target"]{
   --ck-process-border:var(--gray-10);
   --ck-process-current:var(--color-link);
   --ck-process-violet:#9566FF;
@@ -147,39 +148,42 @@ html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="runni
   --ck-process-rose:#F56796;
   --ck-process-orange:#FF935C;
   --ck-process-accent:conic-gradient(from -90deg,var(--ck-process-violet),var(--ck-process-rose) 29%,var(--ck-process-orange) 50%,var(--ck-process-blue) 78%,var(--ck-process-violet));
+}
+html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation){
+  --ck-process-border:var(--gray-10);
   --ck-step-connector:var(--ck-process-border);
 }
 
-html:not(.dark) :is(.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event) .ck-step-heading>:first-child{
+:is(.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event) .ck-step-heading>:first-child{
   font-weight:var(--font-weight-medium);
 }
-html:not(.dark) .ck-event[data-phase="running"] .ck-step.is-running .ck-step-heading>button:first-child:not(:hover,:focus-visible) .ck-motion-title{
+.ck-event[data-phase="running"] .ck-step.is-running .ck-step-heading>button:first-child:not(:hover,:focus-visible) .ck-motion-title{
   color:var(--ck-process-current);
 }
 
 html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
   box-shadow:inset 0 0 0 1px var(--ck-line);
 }
-html:not(.dark) .ck-event[data-phase="running"] .ck-artifact-slot[data-compact] .ck-demo-content{
+.ck-event[data-phase="running"] .ck-artifact-slot[data-compact] .ck-demo-content{
   min-height:0;
 }
 
 @container ck-canvas (min-width: 740px){
-  html:not(.dark) .ck-event[data-phase="running"] .ck-canvas-step:not([hidden]){
+  .ck-event[data-phase="running"] .ck-canvas-step:not([hidden]){
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:var(--spacing-4);
   }
-  html:not(.dark) .ck-event[data-phase="running"] .ck-canvas-step>:is(.ck-canvas-step-heading,.ck-artifact-slot){
+  .ck-event[data-phase="running"] .ck-canvas-step>:is(.ck-canvas-step-heading,.ck-artifact-slot){
     grid-column:1 / -1;
     min-width:0;
     margin-bottom:0;
   }
-  html:not(.dark) .ck-event[data-phase="running"] .ck-artifact-slot>.ck-artifact-card{
+  .ck-event[data-phase="running"] .ck-artifact-slot>.ck-artifact-card{
     height:100%;
     margin-bottom:0;
   }
-  html:not(.dark) .ck-event[data-phase="running"] :is(
+  .ck-event[data-phase="running"] :is(
     .ck-artifact-slot[data-compact]:not([hidden]):has(+.ck-artifact-slot[data-compact]:not([hidden])),
     .ck-artifact-slot[data-compact]:not([hidden])+.ck-artifact-slot[data-compact]:not([hidden])
   ){
@@ -187,12 +191,17 @@ html:not(.dark) .ck-event[data-phase="running"] .ck-artifact-slot[data-compact] 
   }
 }
 
-html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer{
+:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer,
+.suite-agent-welcome[data-composer-style="target"] .ck-composer{
+  min-height:5.5rem;
+  padding:.5rem .5rem .5rem 1rem;
+  gap:.75rem;
   position:relative;
   box-shadow:-0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-violet) 17%,transparent),
     0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-orange) 17%,transparent);
 }
-html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer::after{
+:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer::after,
+.suite-agent-welcome[data-composer-style="target"] .ck-composer::after{
   content:"";
   position:absolute;
   inset:0;
@@ -202,3 +211,13 @@ html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="runni
   mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);
   pointer-events:none;
 }
+
+/* Target LUI, Pixso 185:175630. The lower inset is part of the panel. */
+:is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
+.suite-agent-welcome[data-composer-style="target"]) .ck-disclaimer{display:none}
+:is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
+.suite-agent-welcome[data-composer-style="target"]) .ck-composer-wrap{padding-bottom:1.5rem}
+html:not(.dark) :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
+.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-light.svg")}
+html.dark :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
+.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-dark.svg")}
