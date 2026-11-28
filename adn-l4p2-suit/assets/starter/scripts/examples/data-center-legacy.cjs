@@ -15,12 +15,19 @@ function snapshotSignature(detail) {
 }
 
 function upgradeFaultSnapshot(detail) {
-  const impact = detail.steps[2];
-  const [businessId,ifitId] = impact.artifactIds;
-  const event = detail.event;
+  const [skill,session,impact,verification] = detail.steps;
+  const [businessId,ifitId,lossId] = impact.artifactIds;
+  const {intent,...event} = detail.event;
+  const ifitTitle = '查询IFIT会话与丢包信息';
+  const progress = impact.runningText?.split(' · ').at(-1);
   const lossCount = detail.artifacts.find(item => item.id === ifitId)?.content?.fields?.find(field => field.label === '丢弃包数/总包数')?.emphasis;
   const highlight = lossCount && event.summary.includes(lossCount) ? {emphasis:lossCount} : {};
   const conclusion = {text:event.summary,artifactIds:[ifitId],...highlight};
+  const historicalRows = [
+    {id:'session',title:session.title,description:session.description,artifactIds:[businessId]},
+    {id:'ifit',title:ifitTitle,description:session.description,artifactIds:[ifitId]},
+    {id:'observation',title:'结论',description:conclusion.text,...highlight}
+  ];
   return {
     ...detail,
     canvasVariant:'intent-process',canvasHeadingStepId:impact.id,
@@ -29,7 +36,15 @@ function upgradeFaultSnapshot(detail) {
       if (artifact.id !== businessId || artifact.content?.type !== 'facts') return artifact;
       const fields = artifact.content.fields.map(field => field.label === 'IP地址规则数' ? {...field,label:'IP地址规划数'} : field);
       return {...artifact,content:{...artifact.content,fields}};
-    })
+    }),
+    steps:[
+      skill,
+      {id:impact.id,title:impact.title,description:intent,history:historicalRows,completed:true,initiallyExpanded:true},
+      {...session,artifactIds:[businessId],initiallyExpanded:true},
+      {id:'fault-ifit',title:ifitTitle,runningText:[session.description,progress].filter(Boolean).join(' · '),artifactIds:[ifitId,lossId]},
+      verification
+    ],
+    activeIndex:3,activeArtifactIndex:1
   };
 }
 
