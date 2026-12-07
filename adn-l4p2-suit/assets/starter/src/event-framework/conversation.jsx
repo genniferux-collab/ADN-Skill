@@ -8,17 +8,25 @@ export function ProcessMenu({expanded,onToggle}){
   </details>;
 }
 
-export function ConversationResponse({prompt,title,icon,expanded,onToggle,process,animate=false,paused=true,children}){
+export function ConversationResponse({prompt,title,icon,expanded,onToggle,process,processStatus,complete=false,animate=false,paused=true,children}){
   return <>
     {prompt&&<div className="ck-user-message">{prompt}</div>}
     <article className={'ck-generated'+(!expanded?' is-process-collapsed':'')} aria-label="事件处理回答">
       <SoftHeight>
-        <button type="button" className="ck-response-title" aria-expanded={process?expanded:undefined}
+        {process && processStatus ? (
+          <button type="button" className="ck-response-title ck-planning-header" aria-expanded={expanded} onClick={onToggle}>
+            <strong>任务规划与执行</strong>
+            <span className="ck-planning-status" data-complete={complete}>{processStatus}</span>
+            <Chevron open={expanded}/>
+          </button>
+        ) : (
+          <button type="button" className="ck-response-title" aria-expanded={process?expanded:undefined}
           disabled={!process} onClick={onToggle}>
           <Icon name={icon} size={14} paused={paused}/>
           <MotionTitle text={title} active={animate}/>
           {process&&<Chevron open={expanded}/>}
-        </button>
+          </button>
+        )}
         {process&&<div className="ck-process" hidden={!expanded}>{process}</div>}
         {children}
       </SoftHeight>

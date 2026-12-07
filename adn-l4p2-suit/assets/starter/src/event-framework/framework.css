@@ -126,3 +126,25 @@
 .ck-responsive-toolbar{display:flex;align-items:center;gap:var(--spacing-3);flex-wrap:wrap}
 @container ck-canvas (max-width:900px){.ck-responsive-summary{grid-template-columns:1fr}.ck-responsive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container ck-canvas (max-width:600px){.ck-responsive-grid{grid-template-columns:1fr}.ck-responsive-toolbar{align-items:flex-start}}
+
+.ck-root .ck-planning-header { width: 100%; color: var(--color-text-primary); gap: .5rem; }
+.ck-planning-header strong { font-size: .875rem; font-weight: 700; line-height: 1.375rem; }
+.ck-planning-status {
+  padding: 0 .5rem;
+  border-radius: .25rem;
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  color: var(--color-tag-text-info);
+  background: var(--color-tag-bg-info);
+}
+.ck-planning-status[data-complete="true"] {
+  color: var(--color-tag-text-success);
+  background: var(--color-tag-bg-success);
+}
+.ck-root .ck-planning-header > .ck-chevron { margin-inline-start: auto; color: var(--color-icon-secondary); }
+.ck-planning-header + .ck-process:not([hidden]) {
+  border-top: 1px solid var(--color-border-separator);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}

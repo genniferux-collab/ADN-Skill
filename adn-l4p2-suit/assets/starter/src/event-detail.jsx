@@ -109,7 +109,7 @@ function FaultRecordCards({record,config}){
   </div>;
 }
 
-export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer}) {
+export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer,targetLui=false}) {
   const [full,setFull]=useState(false),left=useRef(null),right=useRef(null),relatedTasks=useRef(null);
   const [expanded,setExpanded]=useState(true),[closedSteps,setClosedSteps]=useState({});
   if(!record)return <section className="suite-event-empty" aria-label="事件详情空态"><h1>暂无可查看的事件</h1><p>当前数据来源未提供事件记录。</p><button type="button" onClick={onBack}>返回首页</button></section>;
@@ -128,7 +128,7 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
     <LuiPanel areaRef={left} composer={composer} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页">
       {hasProcess&&<ProcessMenu expanded={expanded} onToggle={toggleProcess}/>}
     </LuiHeader>}>
-      <ConversationResponse prompt={sourceEventPrompt(record)} title={statusLabel}
+      <ConversationResponse prompt={sourceEventPrompt(record)} title={statusLabel} processStatus={targetLui?statusLabel:undefined} complete={event.status==='closed'}
         icon={attentionStatusIcons[event.status]||'thought'}
         expanded={expanded} onToggle={toggleProcess}
         process={hasProcess&&<>
@@ -253,7 +253,7 @@ function EventDetailSession({eventId,active,entry}){
         onSubmit={submit}
         renderArtifact={artifact=><ArtifactContent artifact={artifact}/>}
       />
-    </>:<RecordWorkspace key={record?.event.id||'empty'} record={record} config={config} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
+    </>:<RecordWorkspace key={record?.event.id||'empty'} record={record} config={config} targetLui={fromAttention} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
       loadPending={source?.pending}
       composer={authorDemo&&(fromAttention||fault)&&<Composer inlineCommands={fromAttention} active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
     />}

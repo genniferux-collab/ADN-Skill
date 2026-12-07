@@ -67,6 +67,7 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
  const sharedHeading=intentProcess&&steps.find(step=>step.id===canvasHeadingStepId);
  const canvasGroups=intentProcess?[{step:sharedHeading||steps[activeIndex],artifacts:groups.flatMap(group=>group.artifacts)}]:groups;
  const hasProcess=!sourceSnapshot||steps.length>0||!!event.thought||!!event.intent;
+ const targetLui=!newConversation&&(attentionEntry||phase==='thinking'||phase==='running');
  const responseTitle=(sourceSnapshot&&event.responseTitle)||(running?'正在执行处置步骤':'已完成思考');
  useEffect(()=>{const next=disclosureState(steps,phase,activeIndex,completeBehavior);setOpen(next.open);setExpanded(next.expanded);setSelected(phase==='running'?steps[activeIndex]?.id:null);setThinkingOpen(phase==='thinking');if(phase!=='complete'){setPresented(false);setForceReveal(false);}},[phase,activeIndex,event.id,completeBehavior]);
  useEffect(()=>{setLuiFocus(false);setFull(false);setTabs([]);setActiveTab(null);setConclusionsOnly(false);setFeedback(null);setHighlight(null);setNotice('');scrollPositions.current.clear();followLui.current=true;followCanvas.current=true;},[event.id]);
@@ -130,9 +131,10 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
    >
     <button type="button" onClick={()=>setDraft({text:'帮我查询设备运行数据。',eventId:event.id})}>查询设备数据</button>
    </WelcomeHeader>:<LuiHeader title={event.title} onBack={onBack}>{hasProcess&&<ProcessMenu expanded={expanded} onToggle={toggleProcess}/>}</LuiHeader>}
-   composer={<Composer inlineCommands={!newConversation&&(attentionEntry||phase==='thinking'||phase==='running')} active={composerActive} key={event.id} draftRequest={draft?.eventId===event.id?draft:null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer}/>}
+   composer={<Composer inlineCommands={targetLui} active={composerActive} key={event.id} draftRequest={draft?.eventId===event.id?draft:null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer}/>}
   >
    {newConversation&&<WelcomeHome onChoose={text=>setDraft({text,eventId:event.id})}/>}{!newConversation&&<ConversationResponse
+    processStatus={targetLui?(running?'进行中':'已完成'):undefined} complete={!running}
     prompt={event.prompt} title={responseTitle} icon={responseIcon||(!hasProcess?'thought':running?'processing':'completed')}
     expanded={expanded} onToggle={toggleProcess} paused={paused||!enabled} animate={running&&enabled}
     process={hasProcess&&<>{(!sourceSnapshot||event.thought)&&<details className={'ck-thought'+(!thinking&&steps.some((step,i)=>stepState(i,phase,activeIndex,selected,step.id,step.completed).visible)?' has-connector':'')} open={thinkingOpen} onToggle={e=>{if(e.currentTarget.open!==thinkingOpen)setThinkingOpen(e.currentTarget.open);}}><summary onClick={()=>pauseFollow('lui')}><Icon name="thought" size={14}/><MotionTitle text={thinking?'正在思考':'已思考'} active={thinking&&enabled}/><Chevron open={thinkingOpen}/></summary><StreamText as="div" className="ck-thinking-copy" text={event.thought||'正在整理任务上下文。'} animate={thinking&&enabled} speed={speed}/></details>}
