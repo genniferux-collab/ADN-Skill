@@ -97,6 +97,7 @@
 | `steps` | 必填数组，可为空；项含稳定 `id / title`，可有 `description / runningText / completed`；`artifactId` 或 `artifactIds[]` 引用本条目已有产物 |
 | `artifacts` | 必填数组，可为空。项含稳定 `id / title`。`kind` 为 `ordinary / report / table / editor / alarm`，决定正文布局。左侧最终产物的 `artifactType` 见[结果卡片](detail/result-cards.md)。 |
 | `canvasVariant / canvasHeadingStepId` | 过程画板可指定 `intent-process` 与一个已存在的诊断步骤 ID。产物归属仍取各步骤的 artifactIds。 |
+| `showConclusionFilter` | 可选布尔值，默认隐藏「仅看结论」。为 `true` 时在过程画板显示复选框，初始未勾选。 |
 | `event.processConclusion` | 可选阶段结论含 text、可选原文 emphasis 和 artifactIds。引用的证据全部就绪后才可展示。 |
 | `step.history` | 可选历史记录数组。每项含 id、title、description，可附原文强调片段 emphasis 和已就绪证据的 artifactIds。省略或为空时仅显示该步骤的说明与标签。 |
 | `step.initiallyExpanded` | 已完成步骤可在运行快照中指定首次展开。 |

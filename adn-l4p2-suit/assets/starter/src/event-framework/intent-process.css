@@ -4,22 +4,11 @@
   min-height:var(--ck-line-height-22);
 }
 .ck-event[data-canvas-variant="intent-process"] .ck-canvas-step-heading h2{color:var(--ck-secondary)}
-.ck-conclusion-filter{
-  display:inline-flex;
-  align-items:center;
-  gap:var(--spacing-2);
-  flex:none;
-  margin-inline-start:auto;
-  color:var(--ck-secondary);
-  cursor:pointer;
-  white-space:nowrap;
-}
-.ck-conclusion-filter input{
-  width:var(--spacing-4);
-  height:var(--spacing-4);
-  margin:0;
-  accent-color:var(--ck-link);
-  cursor:inherit;
+.ck-event .ck-conclusion-filter {
+  flex: none;
+  align-items: center;
+  margin-inline-start: auto;
+  white-space: nowrap;
 }
 .ck-process-conclusion,.ck-conclusion-empty{grid-column:1 / -1}
 .ck-process-conclusion{
@@ -79,7 +68,7 @@
 }
 html:not(.dark) .ck-event[data-canvas-variant="intent-process"] .ck-preparing::after {
   background: conic-gradient(#ff666c, #ff9666 77deg, #ffac66 103deg,
-    var(--ck-process-blue) 180deg, #7b67ff 257deg, var(--ck-process-violet) 283deg, #ff666c);
+    var(--ck-process-blue,#669fff) 180deg, #7b67ff 257deg, var(--ck-process-violet,#9566ff) 283deg, #ff666c);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='16' fill='none' stroke='white' stroke-width='3' stroke-dasharray='4 5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 html.dark .ck-event[data-canvas-variant="intent-process"] .ck-preparing::after {

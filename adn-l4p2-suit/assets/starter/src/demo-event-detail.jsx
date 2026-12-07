@@ -68,7 +68,7 @@ export function ExampleReplayWorkspace({event,steps,artifacts,generationMode='se
   duration={done?(executionState?executionResult.duration:workspace.duration):''} onRegenerate={executionState?undefined:restart}/>;
 }
 
-export function DemoEventDetail({sessionId,prompt:initialPrompt=authorDemoPrompt,active=true,onBack,onSubmit,onNewConversation,shortcuts=[],demoCase='original'}){
+export function DemoEventDetail({sessionId,prompt:initialPrompt=authorDemoPrompt,active=true,onBack,onSubmit,onNewConversation,shortcuts=[],demoCase='original',hostNewConversation=false,luiOpenRequest=0}){
  const data=useMemo(()=>demoCaseData(demoCase),[demoCase]);
  const [run,setRun]=useState(0),[notice,setNotice]=useState(''),[prompt,setPrompt]=useState(initialPrompt||authorDemoPrompt),[state,setState]=useState(()=>data.initialState),[completedAt,setCompletedAt]=useState(''),[duration,setDuration]=useState('0.0'),[blank,setBlank]=useState(demoCase==='welcome'),[paused,setPaused]=useState(demoCase==='paused');
  const started=useRef(Date.now());
@@ -84,7 +84,7 @@ export function DemoEventDetail({sessionId,prompt:initialPrompt=authorDemoPrompt
  const liveSteps=data.steps.map((step,index)=>({...step,completed:state.phase==='complete'||index<state.index||(index===state.index&&state.completed)}));
  const newConversation=demoCase==='welcome'?()=>setBlank(true):onNewConversation;
  return <div className="ck-root suite-event-content suite-author-demo" data-detail-state="author-demo" data-demo-session-id={sessionId}>
-  <EventWorkspace event={event} steps={blank?[]:liveSteps} artifacts={blank?[]:data.artifacts.map(artifact=>({...artifact,icon:'artifact',surface:'plain',loadingStage:state.skeleton?(demoCase==='content'?'content':'skeleton'):'preparing'}))} newConversation={blank} phase={blank?'complete':state.phase} activeIndex={state.index} activeArtifactIndex={state.artifactIndex} generationMode={data.generationMode} completeBehavior={data.completeBehavior} completedAt={completedAt} duration={duration} shortcuts={demoCase==='welcome'?welcomeShortcuts:shortcuts} composerActive={active} paused={!active||paused} onBack={onBack} onSubmit={demoCase==='welcome'?start:onSubmit||start} onRegenerate={()=>start({text:prompt})} onNewConversation={newConversation} onFeedback={value=>setNotice(value?'已记录本地反馈：'+value:'已取消反馈')} renderArtifact={artifact=><DemoArtifactContent artifact={artifact}/>}/>
+  <EventWorkspace hostNewConversation={hostNewConversation} luiOpenRequest={luiOpenRequest} event={event} steps={blank?[]:liveSteps} artifacts={blank?[]:data.artifacts.map(artifact=>({...artifact,icon:'artifact',surface:'plain',loadingStage:state.skeleton?(demoCase==='content'?'content':'skeleton'):'preparing'}))} newConversation={blank} phase={blank?'complete':state.phase} activeIndex={state.index} activeArtifactIndex={state.artifactIndex} generationMode={data.generationMode} completeBehavior={data.completeBehavior} completedAt={completedAt} duration={duration} shortcuts={demoCase==='welcome'?welcomeShortcuts:shortcuts} composerActive={active} paused={!active||paused} onBack={onBack} onSubmit={demoCase==='welcome'?start:onSubmit||start} onRegenerate={()=>start({text:prompt})} onNewConversation={newConversation} onFeedback={value=>setNotice(value?'已记录本地反馈：'+value:'已取消反馈')} renderArtifact={artifact=><DemoArtifactContent artifact={artifact}/>}/>
   {notice&&<div className="suite-demo-notice" role="status"><span>{notice}</span><button type="button" aria-label="关闭提示" onClick={()=>setNotice('')}>×</button></div>}
  </div>;
 }

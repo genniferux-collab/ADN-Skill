@@ -138,7 +138,7 @@ html:not(.dark) .stage-root .shell-brand img{filter:none}
 html:not(.dark) .stage-root .shell-mode option{background:var(--color-bg-2);color:var(--color-text-primary)}
 html:not(.dark) .stage-root .shell-menu-panel{background:var(--color-bg-2);border-color:var(--color-border-separator);color:var(--color-text-primary);box-shadow:var(--shadow-popover)}
 html:not(.dark) .stage-root .shell-menu-panel button:hover{background:var(--color-hover);color:var(--color-text-primary)}
-html:not(.dark) .stage-root .shell-rail .shell-rail-item.active{background:var(--color-select);color:var(--color-link)}
+html:not(.dark) .stage-root .shell-rail:where(:not(.floating-navigation)) .shell-rail-item.active{background:var(--color-select);color:var(--color-link)}
 html:not(.dark) .stage-root .shell-rail-item.active img{filter:brightness(0) saturate(100%) invert(34%) sepia(98%) saturate(2015%) hue-rotate(204deg)}
 html:not(.dark) .figma-network-page .figma-map-edges{background-image:none}
 html:not(.dark) .figma-network-page .fabric-home-sidebar::before,

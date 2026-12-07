@@ -75,10 +75,6 @@
   border-radius:var(--ck-radius-999);
 }
 
-html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-canvas{
-  background:var(--color-bg-1);
-}
-
 html:not(.dark) .suite-event-session[data-event-entry="attention"] .ck-event[data-phase="complete"] > .ck-canvas > .ck-canvas-head{
   background:var(--color-bg-2);
   border-color:var(--color-border-separator);

@@ -2,7 +2,8 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {useApp} from './context.jsx';
 import {businessShortcuts} from './command-experience.js';
 import {adapters} from './adapters.js';
-import {previewSearch} from './lib/preview-search.js';
+import {isTargetLui,previewSearch} from './lib/preview-search.js';
+import {HistoryTool} from './event-framework/welcome.jsx';
 import {detailPreviewMode,resolveDemoCase} from './author-demo.js';
 import DemoEventDetail from './demo-event-detail.jsx';
 import {ArtifactContent} from './event-detail.jsx';
@@ -16,10 +17,12 @@ import './command-detail.css';
 function RecordLayout({title,state,identity,active,onBack,left,right,composer}){
  const [full,setFull]=useState(false),leftScroll=useRef(null),rightScroll=useRef(null),root=useRef(null);
  const command=state==='command';
+ const {luiOpenRequest}=useApp();
+ useEffect(()=>{setFull(false);},[luiOpenRequest]);
  useEffect(()=>{if(active)requestAnimationFrame(()=>root.current?.querySelector(command?'.ck-composer textarea,.ck-parameter-editor input':'.ck-panel-head button')?.focus({preventScroll:true}));},[active,command]);
  return <div className="ck-root suite-event-content" ref={root} data-detail-state={state} data-workspace-id={identity}><div className={'ck-event suite-record-workspace suite-command-workspace'+(full?' is-full':'')}>
   <LuiPanel label={command?'命令草稿面板':'请求记录面板'} scrollLabel="指令与请求内容滚动条" areaRef={leftScroll} composer={composer}
-   header={<LuiHeader title={title} onBack={onBack} backLabel="返回首页"/>}>{left}</LuiPanel>
+   header={<LuiHeader title={title} onBack={onBack} backLabel="返回首页">{!isTargetLui()&&<HistoryTool/>}</LuiHeader>}>{left}</LuiPanel>
   <section className="ck-canvas" aria-label={command?'待发送详情画布':'请求详情画布'}><header className="ck-canvas-head"><h2>全景画布</h2><CanvasExpandButton full={full} onToggle={()=>setFull(value=>!value)}/></header><ScrollArea areaRef={rightScroll} label="请求详情画布滚动条">{right}</ScrollArea></section>
  </div></div>;
 }
@@ -35,7 +38,7 @@ export function CommandDraftSession({commandId,draftId=commandId,active}){
 }
 
 export function RequestReceiptSession({taskId,active}){
- const {config,tasks,requestReceipts,openCommandDraft,submitPrompt,goCockpit,startNewConversation}=useApp();
+ const {config,tasks,requestReceipts,openCommandDraft,submitPrompt,goCockpit,startNewConversation,luiOpenRequest}=useApp();
  const shortcuts=useMemo(()=>businessShortcuts(config),[config]),task=tasks.find(item=>item.id===taskId),receipt=requestReceipts[taskId];
  if(!task)return <div className="ck-root suite-event-content"><section className="suite-event-empty"><h1>请求记录暂不可用</h1><p>当前任务台账中没有这条请求。</p><button type="button" onClick={goCockpit}>返回首页</button></section></div>;
  const submit=({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false});
@@ -45,6 +48,8 @@ export function RequestReceiptSession({taskId,active}){
   if(preset)return <div className="ck-root suite-event-content" data-detail-state="example-request">
    <EventWorkspace
     {...preset}
+    hostNewConversation
+    luiOpenRequest={luiOpenRequest}
     event={{...preset.event,id:'request:'+task.id,title:task.title,prompt:task.prompt,responseTitle:'设计稿预置 · '+preset.event.responseTitle}}
     composerActive={active}
     sourceSnapshot
@@ -54,7 +59,7 @@ export function RequestReceiptSession({taskId,active}){
     renderArtifact={artifact=><ArtifactContent artifact={artifact}/>}
    />
   </div>;
-  return <DemoEventDetail key={'author-demo:request:'+task.id} sessionId={'request:'+task.id} demoCase={resolveDemoCase(config,previewSearch())} prompt={task.prompt||task.title} active={active} shortcuts={shortcuts} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={submit}/>;
+  return <DemoEventDetail hostNewConversation luiOpenRequest={luiOpenRequest} key={'author-demo:request:'+task.id} sessionId={'request:'+task.id} demoCase={resolveDemoCase(config,previewSearch())} prompt={task.prompt||task.title} active={active} shortcuts={shortcuts} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={submit}/>;
  }
  const hasResult=task.result!=null&&(typeof task.result!=='object'||Object.keys(task.result).length>0),status=config.statusLabels[task.status]||task.status;
  const sourceNote=receipt?(receipt.integrated?'请求已提交至业务系统。':'等待业务系统接管，尚未执行业务操作。'):(task.detail||task.phase);

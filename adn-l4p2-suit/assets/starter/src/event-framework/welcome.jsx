@@ -1,24 +1,57 @@
 import React,{useState} from 'react';
-import Icon from './icon.jsx';
+import {Dropdown} from 'antd';
+import {useApp} from '../context.jsx';
+import {navigationIcons} from '../views/left-rail/navigation-icons.js';
 import './welcome.css';
 const root='./assets/event-framework/welcome/';
 export const welcomeShortcuts=[['data','查数据','帮我查询设备运行数据。'],['knowledge','问知识','帮我查询网络运维知识。'],['fault','故障处理','帮我分析当前网络故障。'],['assessment','看网评估','帮我评估当前网络运行状况。'],['all','全部','展示智能运维可以帮助处理的问题。']].map(([id,label,prompt])=>({id,label,prompt,iconSrc:root+'category-'+id+'.svg'}));
 const demoScenarios=[{title:'查询设备指标异常原因',description:'今天 [设备] 发生 [高信道利用率] 的原因',prompt:'帮我查询今天设备高信道利用率的原因。'},{title:'查询指标超阈值用户',description:'宿舍用户连不上无线网是什么原因',prompt:'帮我查询宿舍用户连不上无线网的原因。'},{title:'查询重保应用',description:'排查一下 [今天] [区域] 的 [高干扰] 问题',prompt:'帮我排查今天园区的高干扰问题。'}];
 
-function WelcomeTool({name,label,onClick,pressed}){
+export function WelcomeTool({name,label,onClick,pressed,src}){
   return <button type="button" className="ck-welcome-tool-button" aria-label={label} aria-pressed={pressed} onClick={onClick}>
-    <span className="ck-welcome-tool" data-tool={name} style={{'--ck-tool-src':`url("${root}${name}.svg")`}} aria-hidden="true"/>
+    <span className="ck-welcome-tool" data-tool={name} style={{'--ck-tool-src':`url("${src||root+name+'.svg'}")`}} aria-hidden="true"/>
   </button>;
 }
 
-export function WelcomeHeader({onNewConversation,focused,onToggleFocus,onClose,children}){
+export function HistoryTool({onAction}) {
+  const app = useApp();
+  const openHistory = onAction
+    ? () => onAction('历史记录')
+    : app?.toast && (() => app.toast('历史记录入口尚未接入业务系统。'));
+  if (!openHistory) return null;
+  return <WelcomeTool name="history" label="历史记录" onClick={openHistory}
+    src={navigationIcons.history[app?.isDark ? 'dark' : 'light']}/>;
+}
+
+const headerMenuItems=[
+  {key:'settings',label:'设置'},
+  {key:'favorites',label:'收藏列表'}
+];
+
+export function LuiHeaderMenu({onAction}){
+  const app=useApp();
+  const [open,setOpen]=useState(false);
+  const handleAction=onAction||(app?.toast&&((label)=>app.toast(label+'入口尚未接入业务系统。')));
+  const items=handleAction?headerMenuItems:headerMenuItems.map(item=>({...item,disabled:true}));
+  return <Dropdown open={open} onOpenChange={setOpen} trigger={['click']} placement="bottomRight"
+    getPopupContainer={trigger=>trigger.parentElement}
+    overlayClassName="ck-landed-header-menu" menu={{items,onClick:({key})=>{
+      setOpen(false);
+      handleAction?.(headerMenuItems.find(item=>item.key===key).label);
+    }}}>
+    <button type="button" className="ck-landed-more" aria-label="LUI更多" aria-haspopup="menu" aria-expanded={open}>
+      <span className="ck-welcome-tool" aria-hidden="true"/>
+    </button>
+  </Dropdown>;
+}
+
+export function WelcomeHeader({onNewConversation,focused,onToggleFocus,onClose,onHistory,onMenuAction,showHistory=false}){
   return <header className="ck-panel-head ck-welcome-header">
-    <WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation}/>
-    <WelcomeTool name="expand-lui" label={focused?'退出Aico专注模式':'Aico专注模式'} pressed={focused} onClick={onToggleFocus}/>
-    <details className="ck-welcome-tools-more">
-      <summary aria-label="Aico更多"><Icon name="more" size={20}/></summary>
-      <div className="ck-menu">{children}</div>
-    </details>
+    {onNewConversation&&<WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation}/>}
+    <WelcomeTool name={focused?'restore-lui':'expand-lui'} label={focused?'缩小LUI面板':'全屏LUI面板'} pressed={focused}
+      src={focused?'./assets/event-framework/welcome/restore-lui.svg':undefined} onClick={onToggleFocus}/>
+    {showHistory&&<HistoryTool onAction={onHistory}/>}
+    <LuiHeaderMenu onAction={onMenuAction}/>
     <WelcomeTool name="close-lui" label="关闭Aico面板" onClick={onClose}/>
   </header>;
 }

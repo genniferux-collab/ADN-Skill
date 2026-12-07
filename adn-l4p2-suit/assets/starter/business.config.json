@@ -7075,7 +7075,7 @@
       },
       "phase": "running",
       "motion": {
-        "enabled": false
+        "enabled": false, "processing": true
       },
       "steps": [
         {

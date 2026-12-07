@@ -67,3 +67,5 @@
 地理矢量以本轮从同一原稿 3:83094 原生「复制为 SVG」取得的完整内容为准，替代先前复用的旧地图几何。保留原路径及 43 条蓝色描边：31 条 0.5px、10 条 1px、2 条 2px；基础色为 #9AC2F5，陆地基础填充 #E7ECF1。0.5px 是线宽基准，其余分别保留 2／4 倍层级，不能统一改成细线。原生复制内容未携带所选地理层的 80% 透明度，呈现时仅在该地理层补一次 0.8，不再由父容器整体淡化；不透明海域路径也不能覆盖原 PNG。原 PNG 像素不改，地图外部延伸使用 #E6EFFC，绿线、支行／DC、任务 UI 及控件保持各自原有透明度和交互。
 
 本次对照原导出 PNG 与合成图，两个海域采样点均为 RGB(230,239,252)，所查内陆点均为 RGB(234,238,243)。蓝边在 3px 容差内的覆盖率仍有区域差异：西北 97.2%、南海 99.2%、东北 69.9%。这些是局部核对结果，不增加业务数据，也不等于整图像素完全一致。当前角色与验收边界分别以[设计 Token](design-tokens.md#智慧沙盘的浅色常态-token)及[智慧沙盘指南](home-modules/intelligent-sandbox.md#浅色常态细节383086)为准。
+
+驾舱左栏六个功能图标的深浅主题绑定维护在 [navigation-icons.js](../assets/starter/src/views/left-rail/navigation-icons.js)。构建验证每项两种主题的 SVG 随包存在。任务报告的深色素材 [nav-toolbox-dark.svg](../assets/starter/assets/event-framework/icons/nav-toolbox-dark.svg) 取自 [Pixso「ic_public_toolbox」节点 3:78564](https://pixso.cn/app/design/mWi6uLzz3CHYi05K6LePlw?item-id=3:78564)。对包含多色或依靠填充色区分内部细节的素材，按原图渲染。

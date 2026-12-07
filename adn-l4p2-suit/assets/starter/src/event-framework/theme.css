@@ -219,5 +219,9 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
 .suite-agent-welcome[data-composer-style="target"]) .ck-composer-wrap{padding-bottom:1.5rem}
 html:not(.dark) :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
 .suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-light.svg")}
+html:not(.dark) :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
+.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-light.svg")}
 html.dark :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
 .suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-dark.svg")}
+html.dark :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
+.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-dark.svg")}

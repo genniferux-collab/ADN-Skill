@@ -2,14 +2,15 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {Table} from 'antd';
 import {useApp} from './context.jsx';
 import {adapters} from './adapters.js';
-import {previewSearch} from './lib/preview-search.js';
+import {isTargetLui,previewSearch} from './lib/preview-search.js';
+import {HistoryTool,LuiHeaderMenu} from './event-framework/welcome.jsx';
 import {eventRecord,normalizeEventDetail,sourceEventPrompt,workspaceId} from './event-experience.js';
 import {businessShortcuts} from './command-experience.js';
 import {authorDemoPrompt,detailPreviewMode,allowsExamplePlayback,resolveDemoCase} from './author-demo.js';
 import DemoEventDetail,{ExampleReplayWorkspace} from './demo-event-detail.jsx';
 import EventWorkspace,{ArtifactTag,ArtifactTitle,CanvasExpandButton} from './event-framework/event-workspace.jsx';
 import LuiPanel,{LuiHeader} from './event-framework/lui-panel.jsx';
-import {ConversationResponse,ConversationStep,ProcessMenu} from './event-framework/conversation.jsx';
+import {ConversationResponse,ConversationStep} from './event-framework/conversation.jsx';
 import Composer from './event-framework/composer.jsx';
 import ScrollArea from './event-framework/scroll-area.jsx';
 import {scrollToTarget} from './event-framework/scroll-to.js';
@@ -109,9 +110,10 @@ function FaultRecordCards({record,config}){
   </div>;
 }
 
-export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer,targetLui=false}) {
+export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer,targetLui=false,luiOpenRequest=0}) {
   const [full,setFull]=useState(false),left=useRef(null),right=useRef(null),relatedTasks=useRef(null);
   const [expanded,setExpanded]=useState(true),[closedSteps,setClosedSteps]=useState({});
+  useEffect(()=>{setFull(false);},[luiOpenRequest]);
   if(!record)return <section className="suite-event-empty" aria-label="事件详情空态"><h1>暂无可查看的事件</h1><p>当前数据来源未提供事件记录。</p><button type="button" onClick={onBack}>返回首页</button></section>;
   const {event,object,tasks,missingTaskIds,statusLabel}=record;
   const fault=isNetworkFault(record);
@@ -126,7 +128,8 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
   };
   return <div className={'ck-event suite-record-workspace'+(full?' is-full':'')} data-event-id={event.id} data-detail-state="record" data-phase="record">
     <LuiPanel areaRef={left} composer={composer} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页">
-      {hasProcess&&<ProcessMenu expanded={expanded} onToggle={toggleProcess}/>}
+      {!isTargetLui(targetLui)&&<HistoryTool/>}
+      <LuiHeaderMenu/>
     </LuiHeader>}>
       <ConversationResponse prompt={sourceEventPrompt(record)} title={statusLabel} processStatus={targetLui?statusLabel:undefined} complete={event.status==='closed'}
         icon={attentionStatusIcons[event.status]||'thought'}
@@ -187,7 +190,7 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
 }
 
 function EventDetailSession({eventId,active,entry}){
-  const {config,attentionEvents,tasks,goCockpit,openNetworkTask,submitPrompt,startNewConversation,demoExecutions}=useApp();
+  const {config,attentionEvents,tasks,goCockpit,openNetworkTask,submitPrompt,startNewConversation,demoExecutions,toast,luiOpenRequest}=useApp();
   const record=useMemo(()=>eventRecord(config,attentionEvents,tasks,eventId),[config,attentionEvents,tasks,eventId]);
   const fault=isNetworkFault(record);
   const fromAttention=entry==='attention';
@@ -225,7 +228,7 @@ function EventDetailSession({eventId,active,entry}){
   </>;
   const submit=({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false});
   useEffect(()=>{if(active)requestAnimationFrame(()=>heading.current?.querySelector('button')?.focus({preventScroll:true}));},[active,eventId,!!detail]);
-  if(authorDemo&&!fromAttention&&!detail&&(!fault||config.experience?.useAuthorDemo))return <DemoEventDetail key={'author-demo:event:'+eventId} sessionId={'event:'+eventId} demoCase={resolveDemoCase(config,previewSearch())} prompt={authorDemoPrompt} active={active} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={submit}/>;
+  if(authorDemo&&!fromAttention&&!detail&&(!fault||config.experience?.useAuthorDemo))return <DemoEventDetail hostNewConversation luiOpenRequest={luiOpenRequest} key={'author-demo:event:'+eventId} sessionId={'event:'+eventId} demoCase={resolveDemoCase(config,previewSearch())} prompt={authorDemoPrompt} active={active} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={submit}/>;
   return <div ref={heading} className="ck-root suite-event-content" data-active-event-id={record?.event.id||''}>
     {detail?<>
       {!exampleDetail&&!fromAttention&&<div className="suite-detail-source-status">
@@ -238,6 +241,8 @@ function EventDetailSession({eventId,active,entry}){
         composerActive={active}
         key={detailWorkspaceId}
         {...detail}
+        hostNewConversation
+        luiOpenRequest={luiOpenRequest}
         executionState={execution?.state}
         sourceSnapshot
         responseIcon={fromAttention&&detail.phase==='complete'?attentionStatusIcons[record.event.status]:undefined}
@@ -250,10 +255,12 @@ function EventDetailSession({eventId,active,entry}){
         duration={detail.duration||''}
         shortcuts={businessShortcuts(config)}
         onBack={goCockpit}
+        onNewConversation={startNewConversation}
+        onHeaderAction={label=>toast(label+'入口尚未接入业务系统。')}
         onSubmit={submit}
         renderArtifact={artifact=><ArtifactContent artifact={artifact}/>}
       />
-    </>:<RecordWorkspace key={record?.event.id||'empty'} record={record} config={config} targetLui={fromAttention} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
+    </>:<RecordWorkspace luiOpenRequest={luiOpenRequest} key={record?.event.id||'empty'} record={record} config={config} targetLui={fromAttention} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
       loadPending={source?.pending}
       composer={authorDemo&&(fromAttention||fault)&&<Composer inlineCommands={fromAttention} active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
     />}
@@ -262,7 +269,7 @@ function EventDetailSession({eventId,active,entry}){
 
 // Keep visited event sessions mounted: drafts, tabs and scroll belong to each event execution.
 export default function EventDetailPage(){
-  const {experienceRoute,config,goCockpit,startNewConversation,submitPrompt}=useApp();
+  const {experienceRoute,config,goCockpit,startNewConversation,submitPrompt,luiOpenRequest}=useApp();
   const {eventId:id,entry,view}=experienceRoute;
   const [visited,setVisited]=useState(()=>new Map(id?[[id,entry]]:[]));
   useEffect(()=>{
@@ -277,6 +284,6 @@ export default function EventDetailPage(){
         <EventDetailSession eventId={eventId} active={active} entry={sessionEntry}/>
       </div>;
     })}
-    {view==='event'&&!id&&(detailPreviewMode(config,adapters)==='demo'?<DemoEventDetail sessionId="standalone-author-example" active demoCase={resolveDemoCase(config,previewSearch())} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false})}/>:<div className="ck-root suite-event-content"><RecordWorkspace record={null} config={config} onBack={goCockpit}/></div>)}
+    {view==='event'&&!id&&(detailPreviewMode(config,adapters)==='demo'?<DemoEventDetail hostNewConversation luiOpenRequest={luiOpenRequest} sessionId="standalone-author-example" active demoCase={resolveDemoCase(config,previewSearch())} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false})}/>:<div className="ck-root suite-event-content"><RecordWorkspace record={null} config={config} onBack={goCockpit}/></div>)}
   </>;
 }

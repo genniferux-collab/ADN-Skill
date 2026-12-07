@@ -1,13 +1,6 @@
 import Icon,{Chevron} from './icon.jsx';
 import {MotionTitle,SoftHeight} from './motion.jsx';
 
-export function ProcessMenu({expanded,onToggle}){
-  return <details>
-    <summary aria-label="LUI更多"><Icon name="more" size={20}/></summary>
-    <div className="ck-menu"><button type="button" onClick={onToggle}>{expanded?'收起':'展开'}全部步骤</button></div>
-  </details>;
-}
-
 export function ConversationResponse({prompt,title,icon,expanded,onToggle,process,processStatus,complete=false,animate=false,paused=true,children}){
   return <>
     {prompt&&<div className="ck-user-message">{prompt}</div>}

@@ -48,6 +48,8 @@ const BusinessProvider=memo(function BusinessProvider({children}){
  const [experienceRoute,setExperienceRoute]=useState(()=>initialRoute(config));
  const [commandDrafts,setCommandDrafts]=useState({}),[requestReceipts,setRequestReceipts]=useState({});
  const [newConversationSequence,setNewConversationSequence]=useState(0);
+ const [luiOpenRequest,setLuiOpenRequest]=useState(0);
+ const [inlineGuideRoute,setInlineGuideRoute]=useState(null);
  const commandDraftsRef=useRef(commandDrafts),sentCommandDrafts=useRef(new Set());commandDraftsRef.current=commandDrafts;
  const selectHomeCapability=useCallback((id,{toggle=false}={})=>{if(id===null||homeCapabilityIds(config).includes(id))setActiveHomeCapabilityId(current=>toggle&&current===id?null:id);},[]);
  const [isDark,setIsDark]=useState(config.appearance?.theme==='dark'),[luiOpen,setLuiOpen]=useState(false),[selectedTaskId,setSelectedTaskId]=useState(null),[submission,setSubmission]=useState(null),[submitting,setSubmitting]=useState(false),[submitError,setSubmitError]=useState(''),[toastText,setToastText]=useState(''),[toastVersion,setToastVersion]=useState(0);
@@ -68,7 +70,24 @@ const BusinessProvider=memo(function BusinessProvider({children}){
  const homeViewConfig=useMemo(()=>resolveHomeScope(config,activeHomeCapabilityId?[activeHomeCapabilityId]:homeCapabilityIds(config)),[activeHomeCapabilityId]);
  const homeTasks=useMemo(()=>deriveHomeSnapshot(homeViewConfig,tasks,period,clock,attentionEvents,includeExampleReplays),[homeViewConfig,tasks,period,clock,attentionEvents,includeExampleReplays]);
  const openAgentHome=useCallback((composerStyle)=>{lastComposerFocus.current=document.activeElement;setExperienceRoute(current=>({...current,view:'home',composerStyle:composerStyle==='target'?'target':undefined}));setSubmission(null);setSubmitError('');setLuiOpen(true);},[]);
- const startNewConversation=useCallback(()=>{lastComposerFocus.current=document.activeElement;setPromptText('');setNewConversationSequence(value=>value+1);setExperienceRoute(current=>({...current,view:'home'}));setSubmission(null);setSubmitError('');setLuiOpen(true);requestAnimationFrame(()=>document.getElementById('prompt')?.focus({preventScroll:true}));},[]);
+ const revealAgent=useCallback(()=>{
+  const route=routeRef.current;
+  if(route.view!=='home'){
+   setLuiOpenRequest(value=>value+1);
+  }else if(!luiOpen){
+   openAgentHome(route.composerStyle);
+  }
+ },[luiOpen,openAgentHome]);
+ const startNewConversation=useCallback(()=>{lastComposerFocus.current=document.activeElement;setPromptText('');setNewConversationSequence(value=>value+1);setSubmission(null);setSubmitError('');
+  const route=routeRef.current;
+  if(route.view!=='home'){
+   setInlineGuideRoute(route);
+   setLuiOpenRequest(value=>value+1);
+   return;
+  }
+  setInlineGuideRoute(null);
+  setLuiOpen(true);
+  requestAnimationFrame(()=>document.getElementById('prompt')?.focus({preventScroll:true}));},[]);
  const goCockpit=useCallback(()=>{const returning=routeRef.current.view!=='home',entry=eventReturnFocus.current;setExperienceRoute(current=>({...current,view:'home'}));setLuiOpen(false);setSelectedTaskId(null);setSubmission(null);eventReturnFocus.current=null;requestAnimationFrame(()=>{const origin=entry?.element?.isConnected?entry.element:entry?.eventId?Array.from(document.querySelectorAll('[data-event-id]')).find(element=>element.dataset.eventId===entry.eventId):lastComposerFocus.current;if(origin?.isConnected&&!origin.closest?.('[inert]'))origin.focus({preventScroll:true});else document.querySelector?.('.fabric-home-composer-entry')?.focus({preventScroll:true});});if(returning&&(adapters.loadTasks||adapters.loadAttentionEvents))reloadTasksRef.current?.();},[]);
  const openEvent=useCallback((id,returnFocus=document.activeElement)=>{
   const event=attentionEvents?.find(item=>item.id===id);
@@ -149,6 +168,6 @@ const BusinessProvider=memo(function BusinessProvider({children}){
   }catch{if(seq===refreshSequence.current)toast('数据刷新失败，保留上一次快照。');}
  };
  reloadTasksRef.current=reloadTasks;
- const value={config,demoExecutions:includeExampleReplays?demoExecutions:undefined,experienceRoute,experienceMode:config.experience?.mode||'linked',openEvent,openCommandDraft,resumeCommandDraft,commandDrafts,requestReceipts,homeViewConfig,homeCardTasks,activeHomeCapabilityId,selectHomeCapability,tasks,setTasks,attentionEvents,setAttentionEvents,clock,period,setPeriod,networkTasks,homeTasks,isDark,toggleDark:()=>setIsDark(v=>!v),luiOpen,setLuiOpen,openAgentHome,startNewConversation,newConversationSequence,goCockpit,toggleAgent:()=>luiOpen||experienceRoute.view!=='home'?goCockpit():openAgentHome(),openNetworkTask,selectedTaskId,setSelectedTaskId,submission,submitting,submitError,submitPrompt,reloadTasks,toast,toastText,toastVersion,taskEntry:null,agentActive:luiOpen||experienceRoute.view!=='home',luiView:experienceRoute.view,locate:()=>{},focusLuiArtifact:()=>{}};
+ const value={config,demoExecutions:includeExampleReplays?demoExecutions:undefined,experienceRoute,experienceMode:config.experience?.mode||'linked',openEvent,openCommandDraft,resumeCommandDraft,commandDrafts,requestReceipts,homeViewConfig,homeCardTasks,activeHomeCapabilityId,selectHomeCapability,tasks,setTasks,attentionEvents,setAttentionEvents,clock,period,setPeriod,networkTasks,homeTasks,isDark,toggleDark:()=>setIsDark(v=>!v),luiOpen,setLuiOpen,openAgentHome,revealAgent,luiOpenRequest,inlineGuideRoute,startNewConversation,newConversationSequence,goCockpit,toggleAgent:()=>luiOpen||experienceRoute.view!=='home'?goCockpit():openAgentHome(),openNetworkTask,selectedTaskId,setSelectedTaskId,submission,submitting,submitError,submitPrompt,reloadTasks,toast,toastText,toastVersion,taskEntry:null,agentActive:luiOpen||experienceRoute.view!=='home',luiView:experienceRoute.view,locate:()=>{},focusLuiArtifact:()=>{}};
  return <Context.Provider value={value}>{children}</Context.Provider>;
 });

@@ -13,7 +13,13 @@
 @keyframes ck-spin{to{transform:rotate(360deg)}}@keyframes ck-highlight{0%,100%{opacity:0}10%,75%{opacity:.8}}@keyframes ck-highlight-repeat{0%,100%{opacity:0}10%,75%{opacity:.8}}
 @media(prefers-reduced-motion:reduce){.ck-step-node.is-running img{animation:none}.ck-root .is-highlight:after{animation:none;opacity:.8}}
 @media(max-width:800px){.ck-top{padding:0 var(--spacing-4)}.ck-top-left{gap:var(--spacing-4)}.ck-top-right{gap:var(--spacing-3)}.ck-account{display:none}}
-.ck-artifact-tag>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.ck-artifact-tag>.ck-icon{flex-shrink:0}
+.ck-artifact-tag>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.ck-artifact-tag > .ck-icon { flex: none; display: block; }
+.ck-artifact-tag { box-sizing: border-box; }
+.ck-artifact-tag > span:not(.ck-icon) { display: block; line-height: 1.25rem; }
+html.dark .ck-artifact-tag > .ck-mask-icon[data-icon="remarks"] {
+  mask-image: url("./assets/event-framework/icons/chat.svg") !important;
+  -webkit-mask-image: url("./assets/event-framework/icons/chat.svg") !important;
+}
 .ck-artifact-heading{position:relative;min-height:1.5rem}.ck-artifact-heading:has(>.ck-open-artifact){padding-right:var(--ck-space-22)}.ck-artifact-heading h2>span:not(.ck-icon){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ck-root .ck-open-artifact{position:absolute;right:0;top:50%;transform:translateY(-50%);width:0.875rem;height:0.875rem;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:0;z-index:3}.ck-root .ck-open-artifact:hover{color:var(--ck-icon-hover)}.ck-artifact-body{min-width:0}.ck-artifact-slot[hidden]{display:none}.ck-artifact-slot>.ck-artifact-card{margin-bottom:var(--spacing-4)}.ck-demo-content{min-height:18.75rem;color:var(--ck-secondary);padding-top:0;}
 .ck-root .ck-artifact-tag{font-size:var(--font-size-base);line-height:var(--ck-line-height-20);font-weight:var(--font-weight-normal)}.ck-root .ck-capsules>button{font-size:var(--font-size-base);line-height:var(--ck-line-height-20);font-weight:var(--font-weight-normal)}
 
@@ -46,7 +52,7 @@
 .ck-root .ck-composer-actions .ck-mask-icon{color:var(--ck-icon-secondary)}
 .ck-root :is(button,summary):has(>.ck-mask-icon){background:transparent;filter:none}
 .ck-root :is(button,summary):has(>.ck-mask-icon):is(:hover,:focus-visible):not(:disabled){background:transparent;opacity:1;filter:none}
-.ck-root :is(button,summary):is(:hover,:focus-visible):not(:disabled)>.ck-mask-icon:not([data-icon="completed"]):not([data-icon="thought"]){color:var(--ck-icon-hover)}
+.ck-root :is(button,summary):where(:not(.ck-artifact-tag)):is(:hover,:focus-visible):not(:disabled)>.ck-mask-icon:not([data-icon="completed"]):not([data-icon="thought"]){color:var(--ck-icon-hover)}
 .ck-root .ck-response-tools button[aria-pressed=true]>.ck-mask-icon{color:var(--ck-link)}
 .ck-root .ck-response-tools button[aria-pressed=true]:is(:hover,:focus-visible)>.ck-mask-icon{color:var(--ck-icon-hover)}
 .ck-root .ck-canvas-head .ck-expand:is(:hover,:focus-visible){filter:none}
@@ -112,6 +118,11 @@
 .ck-root .ck-response-title>[data-icon="completed"]{color:var(--color-icon-primary)}
 
 .ck-root .ck-thought [data-icon="thought"]{color:var(--color-icon-secondary)}
+html:not(.dark) .ck-root .ck-thought > summary > .ck-mask-icon[data-icon="thought"],
+html:not(.dark) .ck-root .ck-history-summary > .ck-mask-icon[data-icon="thought"] {
+  mask-image: url("./assets/event-framework/icons/ic_bpit_data_service.svg") !important;
+  -webkit-mask-image: url("./assets/event-framework/icons/ic_bpit_data_service.svg") !important;
+}
 .ck-root .ck-response-title>.ck-chevron,.ck-root .ck-step-actions .ck-chevron{color:var(--color-icon-primary)}
 .ck-root .ck-thought summary>.ck-chevron{color:var(--color-icon-secondary)}
 .ck-root .ck-completion{border-top-color:var(--color-border-separator-sbutle)}

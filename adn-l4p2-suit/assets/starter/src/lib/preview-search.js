@@ -4,3 +4,8 @@ export function previewSearch() {
     ? new URL(document.baseURI).search
     : window.location.search;
 }
+
+export function isTargetLui(defaultTarget = false) {
+  const variant = new URLSearchParams(previewSearch()).get('lui');
+  return variant === 'target' || (variant !== 'landed' && defaultTarget);
+}

@@ -2,6 +2,14 @@ try {
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.resolve(__dirname,'..'),rawConfig=JSON.parse(fs.readFileSync(path.join(root,'business.config.json'),'utf8'));
 const {resolveHomeScope}=require('../src/home-scope.js'),config=resolveHomeScope(rawConfig);
+const {navigationIcons}=require('../src/views/left-rail/navigation-icons.js');
+for(const [item,variants] of Object.entries(navigationIcons)){
+  for(const theme of ['light','dark']){
+    const asset=variants[theme];
+    const entry=asset&&fs.statSync(path.join(root,asset),{throwIfNoEntry:false});
+    if(!entry?.isFile()||entry.size===0)throw Error('Missing navigation icon: '+item+' ('+theme+') '+asset);
+  }
+}
 const ict=require('./ict-check.cjs');ict.bindTokens(root);
 const errors=require('./validate-config.cjs').validate(config);if(errors.length)throw Error(errors.join('\n'));
 require('./examples/data-center-legacy.cjs').upgradeBundledExamples(rawConfig);

@@ -1,12 +1,13 @@
-import WelcomeHome,{WelcomeHeader,welcomeShortcuts} from './welcome.jsx';
+import WelcomeHome,{HistoryTool,LuiHeaderMenu,WelcomeHeader,WelcomeTool,welcomeShortcuts} from './welcome.jsx';
 import ArtifactTags from './artifact-tags.jsx';
+import {Checkbox} from 'antd';
 import FinalArtifact from './result-card.jsx';
 export {FinalArtifact};
 import PreparingCanvas from './preparing.jsx';
 import React,{useCallback,useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import Icon,{Chevron,ArtifactIcon} from './icon.jsx';
 import LuiPanel,{LuiHeader} from './lui-panel.jsx';
-import {ConversationResponse,ConversationStep,ProcessMenu} from './conversation.jsx';
+import {ConversationResponse,ConversationStep} from './conversation.jsx';
 import ScrollArea from './scroll-area.jsx';
 import Composer from './composer.jsx';
 import IntelligenceBeam from './beam.jsx';
@@ -14,6 +15,7 @@ import {stepState,nextFeedback,disclosureState,artifactState,stepArtifactIds,own
 import {scrollToTarget,cancelScroll} from './scroll-to.js';
 import {StreamText,MotionTitle,streamDuration,useRevealAfter} from './motion.jsx';
 import {navigateHorizontalTabs} from '../lib/horizontal-tabs.js';
+import {isTargetLui} from '../lib/preview-search.js';
 import './motion.css';
 import {ProcessHistory,ProcessConclusion} from './intent-process.jsx';
 
@@ -48,13 +50,41 @@ function Completion({blocks,artifact,artifacts,actionEventId,artifactActions,tim
  return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line,i)=><StreamText key={i} {...line} speed={speed} animate={animate}/>)}{ready&&artifact&&<FinalArtifact key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight}/>}</section>;
 }
 
-export default function EventWorkspace({attentionEntry=false,event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,composerActive=true,sourceSnapshot=false,replayingSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId}){
+export default function EventWorkspace({attentionEntry=false,event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,hostNewConversation=false,onHeaderAction,composerActive=true,sourceSnapshot=false,replayingSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId,showConclusionFilter=false}){
  const generatedAt=completedAt||(sourceSnapshot?'':'未提供完成时间');
  const lui=useRef(null),canvas=useRef(null),root=useRef(null),timer=useRef(null),pending=useRef(null),sequence=useRef(0),followed=useRef(false),scrollPositions=useRef(new Map()),followLui=useRef(true),followCanvas=useRef(true);
  const pauseFollow=side=>{(side==='lui'?followLui:followCanvas).current=false;cancelScroll(side==='lui'?lui.current:canvas.current);};
  const [expanded,setExpanded]=useState(()=>phase!=='complete'||completeBehavior==='expanded');
  useEffect(()=>{setFull(false);},[luiOpenRequest]);
  const [luiFocus,setLuiFocus]=useState(false);
+ const focusScroll=useRef(null),splitScrollTop=useRef(0);
+ const toggleLandedFocus=()=>{
+  const area=lui.current;
+  if(area){
+   cancelScroll(area);
+   if(!luiFocus)splitScrollTop.current=area.scrollTop;
+   const firstStep=area.querySelector('.ck-step');
+   const nearStart=firstStep&&firstStep.getBoundingClientRect().top>=area.getBoundingClientRect().top;
+   focusScroll.current=luiFocus?splitScrollTop.current:nearStart?0:area.scrollTop;
+  }
+  setLuiFocus(value=>!value);
+ };
+ useLayoutEffect(()=>{
+  const top=focusScroll.current,area=lui.current;
+  if(top===null||!area)return;
+  focusScroll.current=null;
+  const holdScroll=()=>{
+   const next=Math.min(top,Math.max(0,area.scrollHeight-area.clientHeight));
+   const message=area.querySelector('.ck-user-message');
+   const messageBottom=message?message.getBoundingClientRect().bottom-area.getBoundingClientRect().top+area.scrollTop:0;
+   area.scrollTo({top:luiFocus&&next<messageBottom&&next>0?0:next,behavior:'instant'});
+  };
+  holdScroll();
+  const observer=new ResizeObserver(holdScroll);
+  observer.observe(area);
+  const timeout=setTimeout(()=>{holdScroll();observer.disconnect();},550);
+  return ()=>{clearTimeout(timeout);observer.disconnect();};
+ },[luiFocus]);
  const [draft,setDraft]=useState(null);
  const [open,setOpen]=useState(()=>disclosureState(steps,phase,activeIndex,completeBehavior).open),[selected,setSelected]=useState(null),[highlight,setHighlight]=useState(null),[tabs,setTabs]=useState([]),[activeTab,setActiveTab]=useState(null),[full,setFull]=useState(false),[feedback,setFeedback]=useState(null),[notice,setNotice]=useState(''),[thinkingOpen,setThinkingOpen]=useState(phase==='thinking'),[presented,setPresented]=useState(false),[forceReveal,setForceReveal]=useState(false);
  const [conclusionsOnly,setConclusionsOnly]=useState(false);
@@ -67,7 +97,7 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
  const sharedHeading=intentProcess&&steps.find(step=>step.id===canvasHeadingStepId);
  const canvasGroups=intentProcess?[{step:sharedHeading||steps[activeIndex],artifacts:groups.flatMap(group=>group.artifacts)}]:groups;
  const hasProcess=!sourceSnapshot||steps.length>0||!!event.thought||!!event.intent;
- const targetLui=!newConversation&&(attentionEntry||phase==='thinking'||phase==='running');
+ const targetLui=isTargetLui(!newConversation&&(attentionEntry||phase==='thinking'||phase==='running'));
  const responseTitle=(sourceSnapshot&&event.responseTitle)||(running?'正在执行处置步骤':'已完成思考');
  useEffect(()=>{const next=disclosureState(steps,phase,activeIndex,completeBehavior);setOpen(next.open);setExpanded(next.expanded);setSelected(phase==='running'?steps[activeIndex]?.id:null);setThinkingOpen(phase==='thinking');if(phase!=='complete'){setPresented(false);setForceReveal(false);}},[phase,activeIndex,event.id,completeBehavior]);
  useEffect(()=>{setLuiFocus(false);setFull(false);setTabs([]);setActiveTab(null);setConclusionsOnly(false);setFeedback(null);setHighlight(null);setNotice('');scrollPositions.current.clear();followLui.current=true;followCanvas.current=true;},[event.id]);
@@ -119,24 +149,38 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
  };
  const preparingWithoutEvidence=replayingSnapshot&&phase==='running'&&!artifacts.some(a=>stateFor(a).visible);
  const processCanvas=intentProcess&&!thinking;
- const filterActive=processCanvas&&conclusionsOnly&&!activeTab;
+ const canFilterConclusions=processCanvas&&showConclusionFilter;
+ const filterActive=canFilterConclusions&&conclusionsOnly&&!activeTab;
  const conclusion=intentProcess?visibleConclusion(event,phase,final,artifacts,stateFor):null;
  const artifactContent=a=>renderArtifact?renderArtifact(a,{...stateFor(a),loadingStage:loadingStage(a,stateFor(a)),phase,activeIndex}):<p>通过 renderArtifact 接入此产物内容。</p>;
  return <div ref={root} data-phase={phase} data-canvas-variant={canvasVariant} className={'ck-event'+(newConversation?' is-new-conversation':'')+(luiFocus?' is-lui-focus':'')+(full?' is-full':'')} onWheelCapture={e=>{if(e.deltaY<0)pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onPointerDownCapture={e=>{if(e.target.closest('.ck-scroll-track'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onKeyDownCapture={e=>{if(['ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('input,textarea'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}}>
-  <LuiPanel areaRef={lui} header={newConversation?<WelcomeHeader
-    onNewConversation={()=>{setDraft(null);onNewConversation?.();}}
+  <LuiPanel areaRef={lui} targetStyle={targetLui} header={newConversation?<WelcomeHeader
+    onNewConversation={!hostNewConversation&&onNewConversation?()=>{setDraft(null);onNewConversation();}:undefined}
     focused={luiFocus}
+    showHistory={!targetLui}
+    onHistory={onHeaderAction}
     onToggleFocus={()=>setLuiFocus(value=>!value)}
     onClose={()=>{setLuiFocus(false);setFull(true);}}
-   >
-    <button type="button" onClick={()=>setDraft({text:'帮我查询设备运行数据。',eventId:event.id})}>查询设备数据</button>
-   </WelcomeHeader>:<LuiHeader title={event.title} onBack={onBack}>{hasProcess&&<ProcessMenu expanded={expanded} onToggle={toggleProcess}/>}</LuiHeader>}
+    onMenuAction={onHeaderAction}
+   />:<LuiHeader title={event.title} onBack={onBack} showBack={targetLui}>
+     {targetLui ? <LuiHeaderMenu onAction={onHeaderAction}/> : (
+       <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
+         {!hostNewConversation&&onNewConversation&&<WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation}/>}
+         <WelcomeTool name={luiFocus?'restore-lui':'expand-lui'} label={luiFocus?'缩小LUI面板':'全屏LUI面板'} pressed={luiFocus}
+           src={luiFocus?'./assets/event-framework/welcome/restore-lui.svg':undefined}
+           onClick={toggleLandedFocus}/>
+         <HistoryTool onAction={onHeaderAction}/>
+         <LuiHeaderMenu onAction={onHeaderAction}/>
+         <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={()=>{setLuiFocus(false);setFull(true);}}/>
+       </div>
+     )}
+   </LuiHeader>}
    composer={<Composer inlineCommands={targetLui} active={composerActive} key={event.id} draftRequest={draft?.eventId===event.id?draft:null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer}/>}
   >
    {newConversation&&<WelcomeHome onChoose={text=>setDraft({text,eventId:event.id})}/>}{!newConversation&&<ConversationResponse
     processStatus={targetLui?(running?'进行中':'已完成'):undefined} complete={!running}
     prompt={event.prompt} title={responseTitle} icon={responseIcon||(!hasProcess?'thought':running?'processing':'completed')}
-    expanded={expanded} onToggle={toggleProcess} paused={paused||!enabled} animate={running&&enabled}
+    expanded={expanded} onToggle={toggleProcess} paused={paused||!(motion.processing??enabled)} animate={running&&enabled}
     process={hasProcess&&<>{(!sourceSnapshot||event.thought)&&<details className={'ck-thought'+(!thinking&&steps.some((step,i)=>stepState(i,phase,activeIndex,selected,step.id,step.completed).visible)?' has-connector':'')} open={thinkingOpen} onToggle={e=>{if(e.currentTarget.open!==thinkingOpen)setThinkingOpen(e.currentTarget.open);}}><summary onClick={()=>pauseFollow('lui')}><Icon name="thought" size={14}/><MotionTitle text={thinking?'正在思考':'已思考'} active={thinking&&enabled}/><Chevron open={thinkingOpen}/></summary><StreamText as="div" className="ck-thinking-copy" text={event.thought||'正在整理任务上下文。'} animate={thinking&&enabled} speed={speed}/></details>}
      {!thinking&&(!sourceSnapshot||event.intent)&&<p>{event.intent||'已理解您的意图，开始处理当前事件。'}</p>}
      <div className="ck-steps">{steps.map((step,i)=>{
@@ -168,7 +212,7 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
     {notice&&<p className="ck-notice" role="status">{notice}</p>}
    </ConversationResponse>}
   </LuiPanel>
-  <section className="ck-canvas" aria-label="全景画布">
+  <section className="ck-canvas" aria-label="全景画布" inert={luiFocus?'':undefined}>
    <header className="ck-canvas-head">
     <div className="ck-tabs" role="tablist" aria-label="画布页签">
      <div className={'ck-tab ck-panorama'+(!activeTab?' is-active':'')}>
@@ -194,7 +238,7 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
        className="ck-canvas-step" hidden={!visible&&!(processCanvas&&!activeTab)}>
       {!thinking&&!activeTab&&(group.step||intentProcess)&&<header className="ck-canvas-step-heading">
        {group.step&&<><h2>{group.step.title}</h2><button aria-label={'定位左侧步骤：'+group.step.title} onClick={()=>locateStep('lui',group.step.id)}><Icon name="locate" size={12}/></button></>}
-       {processCanvas&&<label className="ck-conclusion-filter"><input type="checkbox" checked={conclusionsOnly} onChange={e=>{pauseFollow('canvas');setConclusionsOnly(e.target.checked);}}/>仅看结论</label>}
+       {canFilterConclusions&&<Checkbox className="ck-conclusion-filter" checked={conclusionsOnly} onChange={e=>{pauseFollow('canvas');setConclusionsOnly(e.target.checked);}}>仅看结论</Checkbox>}
       </header>}
       {filterActive&&<ProcessConclusion conclusion={conclusion} artifacts={artifacts} showEvidence={phase==='running'} onLocate={locateCanvas}/>}
       {group.artifacts.map(artifact=>{

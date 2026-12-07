@@ -1,5 +1,32 @@
 .suite-agent-welcome .suite-welcome-content>.ck-lui{height:100%}
-.stage-root.pc-layout #lui.is-welcome-focused{width:calc(100% - 3rem)}
+.stage-root.pc-layout #lui.suite-agent-welcome {
+  z-index: 20;
+  transition: width 360ms cubic-bezier(.2,.7,.25,1), transform 180ms ease;
+}
+.stage-root.pc-layout #lui.suite-agent-welcome.is-welcome-focused {
+  width: calc(100% - 48px);
+}
+.suite-agent-welcome .ck-scroll-content {
+  max-width: 67.5rem;
+  margin-inline: auto;
+}
+.suite-agent-welcome .ck-ai-welcome-screen {
+  transition: width 360ms cubic-bezier(.2,.7,.25,1);
+}
+.suite-agent-welcome.is-welcome-focused .ck-ai-welcome-screen {
+  width: 100%;
+}
+.suite-agent-welcome .ck-lui > .ck-composer-wrap {
+  width: 100%;
+  max-width: calc(67.5rem + 2 * var(--spacing-4));
+  align-self: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-root.pc-layout #lui.suite-agent-welcome,
+  .suite-agent-welcome .ck-ai-welcome-screen {
+    transition: none;
+  }
+}
 .suite-welcome-content .ck-scroll-content:has(>.suite-welcome-receipt){display:flex;flex-direction:column;justify-content:center;padding-block:var(--spacing-8)}
 .suite-welcome-content .ck-composer-wrap{flex:none}
 .suite-welcome-content .suite-task-link{margin-right:var(--spacing-5);color:var(--ck-link);padding-block:var(--spacing-2)}
@@ -15,7 +42,10 @@
 @media(max-height:800px){.suite-welcome-content .ck-scroll-content:has(>.suite-welcome-receipt){justify-content:flex-start;padding-block:var(--spacing-4)}}
 
 /* Keep the expanded send action on the home entry's bottom-right anchor. */
-.stage-root.pc-layout #lui[data-composer-style="target"]{border-right:0;transition:none}
+.stage-root.pc-layout #lui.suite-agent-welcome[data-composer-style="target"]{border-right:0;transition-property:width}
+@media (prefers-reduced-motion: reduce) {
+  .stage-root.pc-layout #lui.suite-agent-welcome[data-composer-style="target"]{transition:none}
+}
 .suite-agent-welcome[data-composer-style="target"] .ck-composer-wrap{position:relative;padding-bottom:1.5rem}
 @media(prefers-reduced-motion:no-preference){
   .suite-agent-welcome[data-composer-style="target"]:not(.closed) .ck-composer{animation:home-composer-expand .18s ease-out}

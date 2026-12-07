@@ -20,6 +20,7 @@ function validateEventDetail(detail, eventId) {
   const ids = new Set(artifacts.map(artifact => artifact?.id)), owners = new Set();
   const validEvidence = refs => Array.isArray(refs) && new Set(refs).size === refs.length && refs.every(id => ids.has(id));
   if (detail.canvasVariant !== undefined) need(detail.canvasVariant === 'intent-process', 'canvasVariant 使用 intent-process');
+  if (detail.showConclusionFilter !== undefined) need(typeof detail.showConclusionFilter === 'boolean', 'showConclusionFilter 必须为布尔值');
   if (detail.canvasHeadingStepId !== undefined) need(steps.some(step => step?.id === detail.canvasHeadingStepId) && text(detail.canvasHeadingStepId), 'canvasHeadingStepId 必须引用已有步骤');
   const conclusion = detail.event?.processConclusion;
   if (conclusion !== undefined) {
