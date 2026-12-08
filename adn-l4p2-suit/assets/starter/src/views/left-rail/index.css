@@ -1,5 +1,6 @@
-/* Pixso light home 3:86741: 48px home selection, 36px inner hover cap and native linear geometry. */
-.stage-root.pc-layout .rail.shell-rail.floating-navigation{top:48px;bottom:0;left:0;width:var(--adn-home-nav-hit-size);padding:var(--spacing-2) 0;gap:0;overflow:hidden;align-items:stretch;background:var(--adn-home-nav-surface);border-right:var(--border-width-thin) solid var(--adn-home-nav-border);z-index:40;transition:width 220ms cubic-bezier(.2,.7,.25,1),box-shadow 220ms ease}
+/* The 48px navigation hit area contains an inset highlight that follows the rail width. */
+.stage-root.pc-layout .rail.shell-rail.floating-navigation{top:48px;bottom:0;left:0;width:var(--adn-home-nav-hit-size);padding:var(--spacing-2) 0;gap:0;overflow:hidden;align-items:stretch;background:var(--adn-home-nav-surface);border-right:0;z-index:40;transition:width 220ms cubic-bezier(.2,.7,.25,1),box-shadow 220ms ease}
+.stage-root.pc-layout .rail.shell-rail.floating-navigation::after{content:"";position:absolute;inset:0 0 0 auto;width:var(--border-width-thin);background:var(--adn-home-nav-border);pointer-events:none}
 .stage-root.pc-layout .rail.shell-rail.floating-navigation.is-expanded{width:250px;box-shadow:var(--shadow-popover)}
 .floating-navigation .shell-rail-items{display:flex;flex-direction:column;width:100%}
 .stage-root.pc-layout .floating-navigation .shell-assistant-button,.stage-root.pc-layout .floating-navigation .shell-rail-item{position:relative;display:flex;justify-content:flex-start;align-items:center;width:100%;min-width:0;overflow:hidden;height:var(--adn-home-nav-hit-size);min-height:var(--adn-home-nav-hit-size);flex:none;gap:var(--spacing-4);padding:0 var(--spacing-4);border:0;border-radius:0;color:var(--adn-home-nav-text);background:transparent;white-space:nowrap;text-align:left;font-size:var(--adn-home-font-body);font-weight:var(--adn-home-weight-body);line-height:var(--adn-home-line-body);cursor:pointer}
@@ -10,7 +11,7 @@
 .floating-navigation .floating-nav-label{position:relative;z-index:1;opacity:0;transform:translateX(-4px);transition:opacity 140ms ease,transform 220ms cubic-bezier(.2,.7,.25,1);pointer-events:none}
 .floating-navigation.is-expanded .floating-nav-label{opacity:1;transform:none}
 .floating-navigation .floating-nav-title{font-size:var(--adn-home-font-group-title);font-weight:var(--adn-home-weight-title);line-height:var(--adn-home-line-group-title);color:var(--adn-home-text)}
-.stage-root.pc-layout .floating-navigation .shell-rail-item::before,.stage-root.pc-layout .floating-navigation .shell-assistant-button::before{content:"";position:absolute;inset:var(--spacing-1-5) auto auto var(--spacing-1-5);width:2.25rem;height:2.25rem;border-radius:var(--radius-lg);background:transparent;pointer-events:none}
+.stage-root.pc-layout .floating-navigation .shell-rail-item::before,.stage-root.pc-layout .floating-navigation .shell-assistant-button::before{content:"";position:absolute;inset:var(--spacing-1-5);width:auto;height:auto;border-radius:var(--radius-lg);background:transparent;pointer-events:none}
 .stage-root.pc-layout .floating-navigation .shell-rail-item.active{color:var(--adn-home-nav-selected-text)}
 .stage-root.pc-layout .floating-navigation .shell-rail-item.active::before{display:block;background:var(--adn-home-nav-selected-fill)}
 html:not(.dark) .stage-root.pc-layout .floating-navigation .shell-rail-item.active{color:var(--color-icon-hover)}

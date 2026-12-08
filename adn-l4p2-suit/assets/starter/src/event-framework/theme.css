@@ -200,6 +200,12 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
   box-shadow:-0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-violet) 17%,transparent),
     0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-orange) 17%,transparent);
 }
+:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer .ck-command-header,
+:is(.suite-agent-welcome,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer .ck-command-header{
+  height:auto;
+  margin:.25rem .5rem -.25rem 0;
+  padding:0 0 .5rem;
+}
 :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer::after,
 .suite-agent-welcome[data-composer-style="target"] .ck-composer::after{
   content:"";

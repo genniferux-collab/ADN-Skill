@@ -55,8 +55,7 @@
 | --- | --- | --- |
 | 导航点击区／常规图标 | `--adn-home-nav-hit-size`／`--adn-home-nav-icon-size` | 48px／16px |
 | Aico／收起图标 | `--adn-home-nav-assistant-size`／`--adn-home-nav-collapse-size` | 24px／14px |
-| 首页选中底圆角／内缩 | `--adn-home-nav-home-selected-radius`／`--adn-home-nav-home-selected-inset` | 0／0，铺满 48×48px 的直角底 |
-| 其他原生内层／对应悬浮底圆角及内缩 | `--adn-home-nav-selected-radius`／`--adn-home-nav-selected-inset` | 8px／6px，对应约 36×36px 内层，不用于首页选中底 |
+| 选中与悬浮色块的圆角／内缩 | `--adn-home-nav-selected-radius`／`--adn-home-nav-selected-inset` | 8px／6px |
 | 底色／分隔线 | `--adn-home-nav-surface`／`--adn-home-nav-border` | 白色／#DFDFDF |
 | 默认／选中图标 | `--adn-home-nav-text`／`--adn-home-nav-selected-text` | 主要中性色／链接蓝 |
 | 选中填充／悬浮 | `--adn-home-nav-selected-fill`／`--adn-home-nav-hover` | #E6F2FD／当前主题悬浮语义 |

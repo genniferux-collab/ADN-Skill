@@ -4,7 +4,7 @@ import {useApp} from '../context.jsx';
 import {navigationIcons} from '../views/left-rail/navigation-icons.js';
 import './welcome.css';
 const root='./assets/event-framework/welcome/';
-export const welcomeShortcuts=[['data','查数据','帮我查询设备运行数据。'],['knowledge','问知识','帮我查询网络运维知识。'],['fault','故障处理','帮我分析当前网络故障。'],['assessment','看网评估','帮我评估当前网络运行状况。'],['all','全部','展示智能运维可以帮助处理的问题。']].map(([id,label,prompt])=>({id,label,prompt,iconSrc:root+'category-'+id+'.svg'}));
+export const welcomeShortcuts=[['data','查数据','帮我查询设备运行数据。'],['knowledge','问知识','帮我查询网络运维知识。'],['fault','故障处置','帮我分析当前网络故障。'],['assessment','看网评估','帮我评估当前网络运行状况。'],['all','全部','展示智能运维可以帮助处理的问题。']].map(([id,label,prompt])=>({id,label,prompt,iconSrc:root+'category-'+id+'.svg'}));
 const demoScenarios=[{title:'查询设备指标异常原因',description:'今天 [设备] 发生 [高信道利用率] 的原因',prompt:'帮我查询今天设备高信道利用率的原因。'},{title:'查询指标超阈值用户',description:'宿舍用户连不上无线网是什么原因',prompt:'帮我查询宿舍用户连不上无线网的原因。'},{title:'查询重保应用',description:'排查一下 [今天] [区域] 的 [高干扰] 问题',prompt:'帮我排查今天园区的高干扰问题。'}];
 
 export function WelcomeTool({name,label,onClick,pressed,src}){

@@ -37,8 +37,8 @@ export default function Composer({inlineCommands=false,intentArea=config.intentA
  const inlineMenu=showCommands&&placement==='inline';
  const toolbar=(showThinking||inlineMenu)&& <div className="ck-inline-commands">
      {showThinking&&<button type="button" aria-pressed={deepThinking} onClick={()=>setDeepThinking(value=>!value)}><span className="ck-thinking-prefix" aria-hidden="true"/><span className="ck-capsule-label">深度思考</span></button>}
-     {inlineMenu&&<Dropdown trigger={['click']} placement="topLeft" menu={{
-       items:shortcuts.map(item=>({key:item.id,label:item.label})),
+     {inlineMenu&&<Dropdown trigger={['click']} placement="topLeft" overlayClassName="ck-command-menu" menu={{
+       items:shortcuts.map(item=>({key:item.id,label:item.label,icon:<Icon name={item.icon||'command-document'} src={item.iconSrc} size={14}/>})),
        onClick:({key})=>choose(shortcuts.find(item=>item.id===key))
      }}>
        <button type="button" aria-haspopup="menu"><span className="ck-command-prefix" aria-hidden="true"/><span className="ck-capsule-label">指令</span><span className="ck-command-chevron" aria-hidden="true"/></button>

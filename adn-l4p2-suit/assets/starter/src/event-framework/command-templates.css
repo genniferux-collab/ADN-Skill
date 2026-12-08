@@ -62,3 +62,5 @@ html.dark .ck-inline-commands>button:not([aria-pressed="true"]) :is(.ck-command-
 
 .ck-command-chevron{width:.75rem;height:.75rem;background:currentColor;mask:url('./assets/event-framework/icons/chevron-down.svg') center/contain no-repeat}
 .ck-inline-commands .ant-dropdown-open .ck-command-chevron{transform:rotate(180deg)}
+.ck-command-menu .ant-dropdown-menu-item{display:flex;align-items:center}
+.ck-command-menu .ant-dropdown-menu-item .ck-icon{display:block;flex:none;width:.875rem;height:.875rem}

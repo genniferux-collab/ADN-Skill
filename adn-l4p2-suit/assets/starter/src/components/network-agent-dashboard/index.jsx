@@ -114,7 +114,7 @@ export default function DataCenterNetworkAgent({onOpenAgent,onOpenSkill,onFocusE
           {!filtered.length&&<div className="cockpit-empty-state">{config.designReference?"暂无数据":"当前范围内暂无待关注事件"}</div>}
           {filtered.map(event=><button className={`fabric-home-event${event.status==="manual"?" is-priority":""}${focusedEventId===event.id?" is-map-focused":""}`} type="button" key={event.id} data-event-id={event.id} data-task-id={event.taskIds?.[0]||event.id} data-center-id={event.centerId||"all"} data-event-status={event.status} onMouseEnter={()=>onFocusEvent?.(event)} onMouseLeave={()=>onBlurEvent?.(event)} onFocus={()=>onFocusEvent?.(event)} onBlur={()=>onBlurEvent?.(event)} onClick={()=>openAttentionEvent(event)}>
             <div className="fabric-home-event-head">{isDark?<img src={eventIcons[event.status]} alt=""/>:<NativeIcon src={lightEventIcons[event.status]} tone={event.status}/>}<b title={event.title}>{event.title}</b>{event.statusLabel&&<span className="fabric-home-event-review-state">{event.statusLabel}</span>}</div>
-            <p className="fabric-home-event-body">{event.location&&<><span className="fabric-home-location"><img src={`${assetRoot}pin.svg`} alt=""/>{event.location}</span>{"  "}</>}{typeof event.cardDescription==="string"&&event.cardDescription.trim()?event.cardDescription:event.detail}</p>
+            <p className="fabric-home-event-body">{event.location&&<><span className="fabric-home-location"><img src={`${isDark?assetRoot:lightAssetRoot}pin.svg`} alt=""/>{event.location}</span>{"  "}</>}{typeof event.cardDescription==="string"&&event.cardDescription.trim()?event.cardDescription:event.detail}</p>
           </button>)}
         </div>
       </section>
