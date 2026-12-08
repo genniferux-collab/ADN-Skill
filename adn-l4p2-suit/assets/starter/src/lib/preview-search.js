@@ -5,7 +5,7 @@ export function previewSearch() {
     : window.location.search;
 }
 
-export function isTargetLui(defaultTarget = false) {
+export function isTargetLui() {
   const variant = new URLSearchParams(previewSearch()).get('lui');
-  return variant === 'target' || (variant !== 'landed' && defaultTarget);
+  return variant !== 'landed';
 }

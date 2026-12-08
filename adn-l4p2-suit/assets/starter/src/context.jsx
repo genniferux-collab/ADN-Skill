@@ -69,13 +69,13 @@ const BusinessProvider=memo(function BusinessProvider({children}){
  const homeCardTasks=useMemo(()=>deriveHomeSnapshot(config,tasks,period,clock,attentionEvents,includeExampleReplays),[tasks,period,clock,attentionEvents,includeExampleReplays]);
  const homeViewConfig=useMemo(()=>resolveHomeScope(config,activeHomeCapabilityId?[activeHomeCapabilityId]:homeCapabilityIds(config)),[activeHomeCapabilityId]);
  const homeTasks=useMemo(()=>deriveHomeSnapshot(homeViewConfig,tasks,period,clock,attentionEvents,includeExampleReplays),[homeViewConfig,tasks,period,clock,attentionEvents,includeExampleReplays]);
- const openAgentHome=useCallback((composerStyle)=>{lastComposerFocus.current=document.activeElement;setExperienceRoute(current=>({...current,view:'home',composerStyle:composerStyle==='target'?'target':undefined}));setSubmission(null);setSubmitError('');setLuiOpen(true);},[]);
+ const openAgentHome=useCallback(()=>{lastComposerFocus.current=document.activeElement;setExperienceRoute(current=>({...current,view:'home'}));setSubmission(null);setSubmitError('');setLuiOpen(true);},[]);
  const revealAgent=useCallback(()=>{
   const route=routeRef.current;
   if(route.view!=='home'){
    setLuiOpenRequest(value=>value+1);
   }else if(!luiOpen){
-   openAgentHome(route.composerStyle);
+   openAgentHome();
   }
  },[luiOpen,openAgentHome]);
  const startNewConversation=useCallback(()=>{lastComposerFocus.current=document.activeElement;setPromptText('');setNewConversationSequence(value=>value+1);setSubmission(null);setSubmitError('');

@@ -6256,7 +6256,7 @@
     {
       "id": "fault",
       "kind": "check",
-      "label": "故障处理",
+      "label": "故障处置",
       "capabilityId": "fault",
       "prompt": "用户提交信秒贷申请出现概率性失败"
     }
@@ -6287,6 +6287,9 @@
     "autoAdvance": false,
     "now": "2026-11-16T07:35:34.555Z",
     "timezone": "Asia/Shanghai"
+  },
+  "intentArea": {
+    "homeEntry": "inline"
   },
   "appearance": {
     "preserveSource": true,

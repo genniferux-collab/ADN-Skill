@@ -12,14 +12,14 @@ import './command-detail.css';
 import {isTargetLui} from './lib/preview-search.js';
 
 export default function AgentPanel(){
- const {experienceRoute,luiOpen,goCockpit,submission,submitError,config,openNetworkTask,startNewConversation,openCommandDraft,submitPrompt,newConversationSequence}=useApp();
+ const {luiOpen,goCockpit,submission,submitError,config,openNetworkTask,startNewConversation,openCommandDraft,submitPrompt,newConversationSequence}=useApp();
  const {promptText,setPromptText}=usePrompt();
  const composer=useRef(null),scroll=useRef(null),[focused,setFocused]=useState(false);
  const shortcuts=useMemo(()=>businessShortcuts(config),[config]);
  const chooseScenario=(prompt,id)=>{const command=shortcuts.find(item=>item.id===id)||shortcuts[0];if(command)composer.current?.chooseCommand(command,{fallbackText:prompt,replaceText:true});};
- const targetLui=isTargetLui(experienceRoute.composerStyle==='target');
+ const targetLui=isTargetLui();
  const closeWelcome=()=>{setFocused(false);goCockpit();};
- return <aside className={'lui suite-agent-welcome'+(focused?' is-welcome-focused':'')+(luiOpen?'':' closed')} id="lui" data-composer-style={experienceRoute.composerStyle} aria-label="智能体面板" aria-hidden={!luiOpen} inert={!luiOpen?'':undefined}>
+ return <aside className={'lui suite-agent-welcome'+(focused?' is-welcome-focused':'')+(luiOpen?'':' closed')} id="lui" data-composer-style={targetLui?'target':'landed'} aria-label="智能体面板" aria-hidden={!luiOpen} inert={!luiOpen?'':undefined}>
   <div className="ck-root suite-welcome-content"><section className="ck-lui">
    <WelcomeHeader showHistory={!targetLui} focused={focused} onToggleFocus={()=>setFocused(value=>!value)} onClose={closeWelcome}/>
    <ScrollArea areaRef={scroll} label="智能体欢迎页滚动条">{submission?<section className="ck-generated suite-welcome-receipt"><h2>请求已记录</h2><p className="suite-source-text">{submission.task.prompt}</p><p>{submission.integrated?'已提交至业务系统，可查看任务状态。':'等待业务系统接管，尚未执行业务操作。'}</p><button type="button" className="suite-task-link" onClick={()=>openNetworkTask(submission.task.id)}>查看任务</button><button type="button" className="suite-task-link" onClick={startNewConversation}>继续提问</button></section>:<WelcomeHome config={config} onChoose={chooseScenario}/>}</ScrollArea>

@@ -39,7 +39,7 @@
 
 ## 交互与业务边界
 
-点击事件进入对应详情。首页 AI 入口打开 Aico 引导页，linked／detail 的命令选择准备草稿，发送后才产生请求。已有任务按真实状态计数。命令、事件和任务的入口区分及返回见[页面联动](page-linking.md)，引导页视觉见[Aico 引导页](detail/components.md#6-aico引导页)，后端接入见[适配器](interactions.md#可选后端适配)。
+点击事件进入对应详情。首页底部入口和 Aico 引导页按[公共输入规则](shared-spec.md#首页紧凑入口与统一完整输入)交互，发送后才产生请求。已有任务按真实状态计数。命令、事件和任务的入口区分及返回见[页面联动](page-linking.md)，引导页视觉见[Aico 引导页](detail/components.md#6-aico引导页)，后端接入见[适配器](interactions.md#可选后端适配)。
 
 ## 验证与交付
 

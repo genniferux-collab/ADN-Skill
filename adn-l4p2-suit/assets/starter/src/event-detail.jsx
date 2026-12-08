@@ -110,7 +110,8 @@ function FaultRecordCards({record,config}){
   </div>;
 }
 
-export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer,targetLui=false,luiOpenRequest=0}) {
+export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadPending,composer,luiOpenRequest=0}) {
+  const targetLui=isTargetLui();
   const [full,setFull]=useState(false),left=useRef(null),right=useRef(null),relatedTasks=useRef(null);
   const [expanded,setExpanded]=useState(true),[closedSteps,setClosedSteps]=useState({});
   useEffect(()=>{setFull(false);},[luiOpenRequest]);
@@ -127,8 +128,8 @@ export function RecordWorkspace({record,config,onBack,onOpenTask,loadError,loadP
     scrollToTarget(right.current,target);
   };
   return <div className={'ck-event suite-record-workspace'+(full?' is-full':'')} data-event-id={event.id} data-detail-state="record" data-phase="record">
-    <LuiPanel areaRef={left} composer={composer} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页">
-      {!isTargetLui(targetLui)&&<HistoryTool/>}
+    <LuiPanel areaRef={left} composer={composer} targetStyle={targetLui} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页">
+      {!targetLui&&<HistoryTool/>}
       <LuiHeaderMenu/>
     </LuiHeader>}>
       <ConversationResponse prompt={sourceEventPrompt(record)} title={statusLabel} processStatus={targetLui?statusLabel:undefined} complete={event.status==='closed'}
@@ -260,9 +261,9 @@ function EventDetailSession({eventId,active,entry}){
         onSubmit={submit}
         renderArtifact={artifact=><ArtifactContent artifact={artifact}/>}
       />
-    </>:<RecordWorkspace luiOpenRequest={luiOpenRequest} key={record?.event.id||'empty'} record={record} config={config} targetLui={fromAttention} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
+    </>:<RecordWorkspace luiOpenRequest={luiOpenRequest} key={record?.event.id||'empty'} record={record} config={config} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error}
       loadPending={source?.pending}
-      composer={authorDemo&&(fromAttention||fault)&&<Composer inlineCommands={fromAttention} active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
+      composer={authorDemo&&(fromAttention||fault)&&<Composer inlineCommands={isTargetLui()} active={active} shortcuts={businessShortcuts(config)} onSubmit={submit}/>}
     />}
   </div>;
 }

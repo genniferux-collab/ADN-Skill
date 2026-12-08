@@ -75,7 +75,7 @@ export function DemoEventDetail({sessionId,prompt:initialPrompt=authorDemoPrompt
  useEffect(()=>{
   if(!active||paused||blank||state.phase==='complete')return;
   let skeletonTimer;
-  const timer=setTimeout(()=>{const next=nextDemoState(state,data.steps,data.generationMode);if(next.phase==='complete'){setCompletedAt(new Date().toLocaleString('zh-CN',{hour12:false}));setDuration(((Date.now()-started.current)/1000).toFixed(1));}setState(next);},demoDelay(state));
+  const timer=setTimeout(()=>{const next=nextDemoState(state,data.steps,data.generationMode);if(next.phase==='complete'){const d=new Date(),p=n=>String(n).padStart(2,'0');setCompletedAt(`${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`);setDuration(((Date.now()-started.current)/1000).toFixed(1));}setState(next);},demoDelay(state));
   if(state.phase==='running'&&!state.completed)skeletonTimer=setTimeout(()=>setState(previous=>({...previous,skeleton:true})),1600);
   return()=>{clearTimeout(timer);clearTimeout(skeletonTimer);};
  },[state.phase,state.index,state.artifactIndex,state.completed,run,active,paused,blank,data]);

@@ -51,14 +51,14 @@
 
 主／次／占位／链接颜色分别由 `--adn-home-text`、`--adn-home-muted`、`--adn-home-placeholder`、`--adn-home-link` 接明暗语义；浅色对应 #191919／#777777／#AEAEAE／#0067D1。
 
-| 智慧边栏角色 | Token | 浅色当前值 |
+| 智慧边栏角色 | Token | 取值参考 |
 | --- | --- | --- |
-| 导航点击区／常规图标 | `--adn-home-nav-hit-size`／`--adn-home-nav-icon-size` | 48px／16px |
-| Aico／收起图标 | `--adn-home-nav-assistant-size`／`--adn-home-nav-collapse-size` | 24px／14px |
-| 选中与悬浮色块的圆角／内缩 | `--adn-home-nav-selected-radius`／`--adn-home-nav-selected-inset` | 8px／6px |
+| 导航点击区／常规图标 | `--adn-home-nav-hit-size`／`--adn-home-nav-icon-size` | [默认导航套件](shared-spec.md#默认导航套件) |
+| Aico／收起图标 | `--adn-home-nav-assistant-size`／`--adn-home-nav-collapse-size` | [默认导航套件](shared-spec.md#默认导航套件) |
+| 选中与悬浮色块的圆角／内缩 | `--adn-home-nav-selected-radius`／`--adn-home-nav-selected-inset` | [默认导航套件](shared-spec.md#默认导航套件) |
 | 底色／分隔线 | `--adn-home-nav-surface`／`--adn-home-nav-border` | 白色／#DFDFDF |
-| 默认／选中图标 | `--adn-home-nav-text`／`--adn-home-nav-selected-text` | 主要中性色／链接蓝 |
-| 选中填充／悬浮 | `--adn-home-nav-selected-fill`／`--adn-home-nav-hover` | #E6F2FD／当前主题悬浮语义 |
+| 默认／选中图标 | `--adn-home-nav-text`／`--adn-home-nav-selected-text` | 主要中性色／[导航选中态](shared-spec.md#默认导航套件) |
+| 选中填充／悬浮 | `--adn-home-nav-selected-fill`／`--adn-home-nav-hover` | [默认导航套件](shared-spec.md#默认导航套件) |
 
 智慧边栏使用原生线性 SVG，品牌与多色图形保留原色。具体状态和模块边界见[智慧边栏指南](home-modules/intelligent-sidebar.md)，不使用整体滤镜制造线性图标。
 

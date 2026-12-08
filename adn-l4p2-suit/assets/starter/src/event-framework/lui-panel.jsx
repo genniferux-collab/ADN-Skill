@@ -14,7 +14,7 @@ export function LuiHeader({title,onBack,backLabel='返回',showBack=true,childre
   </header>;
 }
 
-export default function LuiPanel({header,areaRef,composer,children,label='LUI面板',scrollLabel='LUI 内容滚动条',targetStyle=false}){
+export default function LuiPanel({header,areaRef,composer,children,label='LUI面板',scrollLabel='LUI 内容滚动条',targetStyle}){
   const app=useApp();
   const guide=!!app?.inlineGuideRoute&&app.inlineGuideRoute===app.experienceRoute;
   const sequence=guide?app.newConversationSequence:0;
@@ -26,7 +26,7 @@ export default function LuiPanel({header,areaRef,composer,children,label='LUI面
     return ()=>cancelAnimationFrame(frame);
   },[areaRef,guide,sequence]);
   const shortcuts=guide?businessShortcuts(app.config):[];
-  return <aside className={'ck-lui'+(guide?' ck-lui-guide':'')} aria-label={label}>
+  return <aside className={'ck-lui'+(guide?' ck-lui-guide':'')} data-composer-style={targetStyle?'target':'landed'} aria-label={label}>
     {header}
     <ScrollArea areaRef={areaRef} label={scrollLabel}>{guide?<WelcomeHome key={sequence} config={app.config} onChoose={(prompt,id)=>{
       const command=shortcuts.find(item=>item.id===id)||shortcuts[0];

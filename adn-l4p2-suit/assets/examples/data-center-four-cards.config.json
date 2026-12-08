@@ -6267,7 +6267,7 @@
     {
       "id": "fault",
       "kind": "check",
-      "label": "故障处理",
+      "label": "故障处置",
       "capabilityId": "fault",
       "prompt": "用户提交信秒贷申请出现概率性失败"
     }

@@ -1,6 +1,6 @@
 import WelcomeHome,{HistoryTool,LuiHeaderMenu,WelcomeHeader,WelcomeTool,welcomeShortcuts} from './welcome.jsx';
 import ArtifactTags from './artifact-tags.jsx';
-import {Checkbox} from 'antd';
+import {Checkbox,Dropdown} from 'antd';
 import FinalArtifact from './result-card.jsx';
 export {FinalArtifact};
 import PreparingCanvas from './preparing.jsx';
@@ -50,8 +50,30 @@ function Completion({blocks,artifact,artifacts,actionEventId,artifactActions,tim
  return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line,i)=><StreamText key={i} {...line} speed={speed} animate={animate}/>)}{ready&&artifact&&<FinalArtifact key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight}/>}</section>;
 }
 
+const responseMoreItems=[{key:'favorite',label:'收藏'},{key:'share',label:'分享'},{key:'fork',label:'派生对话'}];
+const formatTime=(d=new Date())=>{const p=n=>String(n).padStart(2,'0');return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;};
+
 export default function EventWorkspace({attentionEntry=false,event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,hostNewConversation=false,onHeaderAction,composerActive=true,sourceSnapshot=false,replayingSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId,showConclusionFilter=false}){
- const generatedAt=completedAt||(sourceSnapshot?'':'未提供完成时间');
+ const runStartRef=useRef(phase==='complete'?null:Date.now());
+ const [fallbackAt,setFallbackAt]=useState(()=>phase==='complete'&&!completedAt?formatTime():'');
+ const [fallbackDuration,setFallbackDuration]=useState('');
+ useEffect(()=>{runStartRef.current=phase==='complete'?null:Date.now();},[event.id]);
+ useEffect(()=>{
+  if(phase==='thinking'||phase==='running'){
+   if(runStartRef.current===null)runStartRef.current=Date.now();
+   setFallbackAt('');setFallbackDuration('');return;
+  }
+  if(phase==='complete'){
+   if(!completedAt)setFallbackAt(prev=>prev||formatTime());
+   if(!duration&&runStartRef.current!==null){
+    const elapsed=Math.max(0.1,(Date.now()-runStartRef.current)/1000).toFixed(1);
+    setFallbackDuration(prev=>prev||elapsed);
+   }
+   runStartRef.current=null;
+  }
+ },[event.id,phase,completedAt,duration]);
+ const generatedAt=completedAt||fallbackAt;
+ const elapsedDuration=duration||fallbackDuration;
  const lui=useRef(null),canvas=useRef(null),root=useRef(null),timer=useRef(null),pending=useRef(null),sequence=useRef(0),followed=useRef(false),scrollPositions=useRef(new Map()),followLui=useRef(true),followCanvas=useRef(true);
  const pauseFollow=side=>{(side==='lui'?followLui:followCanvas).current=false;cancelScroll(side==='lui'?lui.current:canvas.current);};
  const [expanded,setExpanded]=useState(()=>phase!=='complete'||completeBehavior==='expanded');
@@ -97,7 +119,7 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
  const sharedHeading=intentProcess&&steps.find(step=>step.id===canvasHeadingStepId);
  const canvasGroups=intentProcess?[{step:sharedHeading||steps[activeIndex],artifacts:groups.flatMap(group=>group.artifacts)}]:groups;
  const hasProcess=!sourceSnapshot||steps.length>0||!!event.thought||!!event.intent;
- const targetLui=isTargetLui(!newConversation&&(attentionEntry||phase==='thinking'||phase==='running'));
+ const targetLui=isTargetLui();
  const responseTitle=(sourceSnapshot&&event.responseTitle)||(running?'正在执行处置步骤':'已完成思考');
  useEffect(()=>{const next=disclosureState(steps,phase,activeIndex,completeBehavior);setOpen(next.open);setExpanded(next.expanded);setSelected(phase==='running'?steps[activeIndex]?.id:null);setThinkingOpen(phase==='thinking');if(phase!=='complete'){setPresented(false);setForceReveal(false);}},[phase,activeIndex,event.id,completeBehavior]);
  useEffect(()=>{setLuiFocus(false);setFull(false);setTabs([]);setActiveTab(null);setConclusionsOnly(false);setFeedback(null);setHighlight(null);setNotice('');scrollPositions.current.clear();followLui.current=true;followCanvas.current=true;},[event.id]);
@@ -153,7 +175,7 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
  const filterActive=canFilterConclusions&&conclusionsOnly&&!activeTab;
  const conclusion=intentProcess?visibleConclusion(event,phase,final,artifacts,stateFor):null;
  const artifactContent=a=>renderArtifact?renderArtifact(a,{...stateFor(a),loadingStage:loadingStage(a,stateFor(a)),phase,activeIndex}):<p>通过 renderArtifact 接入此产物内容。</p>;
- return <div ref={root} data-phase={phase} data-canvas-variant={canvasVariant} className={'ck-event'+(newConversation?' is-new-conversation':'')+(luiFocus?' is-lui-focus':'')+(full?' is-full':'')} onWheelCapture={e=>{if(e.deltaY<0)pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onPointerDownCapture={e=>{if(e.target.closest('.ck-scroll-track'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onKeyDownCapture={e=>{if(['ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('input,textarea'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}}>
+ return <div ref={root} data-phase={phase} data-target-lui={targetLui?'true':undefined} data-canvas-variant={canvasVariant} className={'ck-event'+(newConversation?' is-new-conversation':'')+(luiFocus?' is-lui-focus':'')+(full?' is-full':'')} onWheelCapture={e=>{if(e.deltaY<0)pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onPointerDownCapture={e=>{if(e.target.closest('.ck-scroll-track'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onKeyDownCapture={e=>{if(['ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('input,textarea'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}}>
   <LuiPanel areaRef={lui} targetStyle={targetLui} header={newConversation?<WelcomeHeader
     onNewConversation={!hostNewConversation&&onNewConversation?()=>{setDraft(null);onNewConversation();}:undefined}
     focused={luiFocus}
@@ -207,7 +229,7 @@ export default function EventWorkspace({attentionEntry=false,event,actionEventId
        </React.Fragment>;
      })}</div>
     </>}>
-    {phase==='complete'&&<><Completion key={event.id} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={completedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui',final?.id)} onPresented={onPresented} forceReveal={forceReveal}/>{presented&&<footer className="ck-response-footer">{(generatedAt||duration)&&<span>{generatedAt}{duration?'｜用时'+duration+'秒':''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20}/></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20}/></button>{['like','dislike'].map(value=><button key={value} aria-label={value==='like'?'点赞':'点踩'} aria-pressed={feedback===value} onClick={()=>{const next=nextFeedback(feedback,value);setFeedback(next);onFeedback?.(next);}}><Icon name={value} size={20}/></button>)}<details><summary aria-label="回答更多操作"><Icon name="tools-more" size={20}/></summary><div className="ck-menu"><button disabled={!final} onClick={()=>final&&locateCanvas(final.id)}>定位最终产物</button></div></details></div></footer>}</>}
+    {phase==='complete'&&<><Completion key={event.id} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={generatedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui',final?.id)} onPresented={onPresented} forceReveal={forceReveal}/>{presented&&<footer className="ck-response-footer">{(generatedAt||elapsedDuration)&&<span>{generatedAt}{generatedAt&&elapsedDuration?' | ':''}{elapsedDuration?'用时'+elapsedDuration+'秒':''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20}/></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20}/></button>{['like','dislike'].map(value=><button key={value} aria-label={value==='like'?'点赞':'点踩'} aria-pressed={feedback===value} onClick={()=>{const next=nextFeedback(feedback,value);setFeedback(next);onFeedback?.(next);}}><Icon name={value} size={20}/></button>)}<Dropdown trigger={['click']} placement="topRight" overlayClassName="ck-landed-header-menu" getPopupContainer={trigger=>trigger.closest('.ck-root')||document.body} menu={{items:responseMoreItems,onClick:({key})=>{const messages={favorite:'已收藏该回答',share:'已复制分享链接',fork:'已从当前上下文派生新对话'};setNotice(messages[key]||'');}}}><button type="button" aria-label="回答更多操作" aria-haspopup="menu"><Icon name="tools-more" size={20}/></button></Dropdown></div></footer>}</>}
     {sourceNotice}
     {notice&&<p className="ck-notice" role="status">{notice}</p>}
    </ConversationResponse>}

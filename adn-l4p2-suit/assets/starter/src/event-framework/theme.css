@@ -140,7 +140,7 @@ html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-6:rg
 
 /* Process layout and interaction emphasis are shared across themes. */
 :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-.suite-agent-welcome[data-composer-style="target"]{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"]{
   --ck-process-border:var(--gray-10);
   --ck-process-current:var(--color-link);
   --ck-process-violet:#9566FF;
@@ -191,8 +191,7 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
   }
 }
 
-:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer,
-.suite-agent-welcome[data-composer-style="target"] .ck-composer{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer{
   min-height:5.5rem;
   padding:.5rem .5rem .5rem 1rem;
   gap:.75rem;
@@ -200,14 +199,12 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
   box-shadow:-0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-violet) 17%,transparent),
     0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-orange) 17%,transparent);
 }
-:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer .ck-command-header,
-:is(.suite-agent-welcome,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer .ck-command-header{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer .ck-command-header{
   height:auto;
   margin:.25rem .5rem -.25rem 0;
   padding:0 0 .5rem;
 }
-:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) .ck-composer::after,
-.suite-agent-welcome[data-composer-style="target"] .ck-composer::after{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer::after{
   content:"";
   position:absolute;
   inset:0;
@@ -219,15 +216,9 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
 }
 
 /* Target LUI, Pixso 185:175630. The lower inset is part of the panel. */
-:is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-.suite-agent-welcome[data-composer-style="target"]) .ck-disclaimer{display:none}
-:is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-.suite-agent-welcome[data-composer-style="target"]) .ck-composer-wrap{padding-bottom:1.5rem}
-html:not(.dark) :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-light.svg")}
-html:not(.dark) :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-light.svg")}
-html.dark :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-dark.svg")}
-html.dark :is(:is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-.suite-agent-welcome[data-composer-style="target"]) .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-dark.svg")}
+:is(.suite-agent-welcome,.ck-lui)[data-composer-style="target"] .ck-disclaimer{display:none}
+:is(.suite-agent-welcome,.ck-lui)[data-composer-style="target"] .ck-composer-wrap{padding-bottom:1.5rem}
+html:not(.dark) :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-light.svg")}
+html:not(.dark) :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-light.svg")}
+html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-dark.svg")}
+html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-dark.svg")}

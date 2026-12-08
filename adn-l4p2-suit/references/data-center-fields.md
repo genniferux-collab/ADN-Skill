@@ -29,7 +29,7 @@
 | 西三旗 DC 黄金基线挖掘 | 进度 24%，分析范围来自 `preview/src/views/lui-panel/uc2-chat.jsx`。 |
 | 西三旗 DC 生成检查规则 | 进度 36%，规则目标来自 `preview/src/mock/uc3-rule.js`。已完成任务的测试结果保留在对应记录中。 |
 
-[引导页输入区](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A98526)的「故障处理」指令预填「用户提交信秒贷申请出现概率性失败」。显式发送后，演示模式复用嘉定会话预置，业务模式按实际回执显示。[真实详情配置](page-linking.md#真实详情配置)
+[引导页输入区](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A98526)的「故障处置」指令预填「用户提交信秒贷申请出现概率性失败」。显式发送后，演示模式复用嘉定会话预置，业务模式按实际回执显示。[真实详情配置](page-linking.md#真实详情配置)
 
 ## 整体成效
 

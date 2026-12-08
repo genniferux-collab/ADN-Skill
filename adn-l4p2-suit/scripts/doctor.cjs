@@ -49,6 +49,21 @@ try {
 } catch (error) {
   check('Package installation', false, error.message);
 }
+try {
+  const examples = path.join(root, 'assets', 'examples');
+  const configs = [path.join(starter, 'business.config.json'), ...fs.readdirSync(examples)
+    .filter(name => name.endsWith('.config.json'))
+    .map(name => path.join(examples, name))];
+  const mismatchedFaultLabels = configs.filter(file => {
+    const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return config.commands?.some(command => command.id === 'fault' && command.label !== '故障处置');
+  });
+  check('Bundled command labels', mismatchedFaultLabels.length === 0, mismatchedFaultLabels.length
+    ? 'Use 故障处置 for the fault command: ' + mismatchedFaultLabels.map(file => path.relative(root, file)).join(', ')
+    : 'fault uses the current label');
+} catch (error) {
+  check('Bundled command labels', false, error.message);
+}
 const result = { ok: checks.every(item => item.ok), checks, browser: 'Open the generated index.page.html with its assets directory, or serve it via scripts/preview.cjs. Voice input is optional and browser-dependent.' };
 if (process.argv.includes('--json')) console.log(JSON.stringify(result, null, 2));
 else {
