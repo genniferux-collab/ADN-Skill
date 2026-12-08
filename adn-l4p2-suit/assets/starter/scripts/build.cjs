@@ -1,6 +1,7 @@
 try {
 const fs=require('fs'),path=require('path'),vm=require('vm');
-const root=path.resolve(__dirname,'..'),rawConfig=JSON.parse(fs.readFileSync(path.join(root,'business.config.json'),'utf8'));
+const {loadConfig}=require('./load-config.cjs');
+const root=path.resolve(__dirname,'..'),rawConfig=loadConfig(path.join(root,'business.config.json'));
 const {resolveHomeScope}=require('../src/home-scope.js'),config=resolveHomeScope(rawConfig);
 const {navigationIcons}=require('../src/views/left-rail/navigation-icons.js');
 for(const [item,variants] of Object.entries(navigationIcons)){
@@ -21,7 +22,7 @@ for(const [field,asset] of [
     ['Aico welcome logo.light','./assets/uploads/pixso-ai-welcome/brand-light.svg'],
   ]:[]),
   ['map.background',config.map.background],
-  ...['fault.svg','event-review.svg','event-processing.svg','pin.svg'].map(name=>['Light sidebar icon','./assets/uploads/pixso-home-light/'+name]),
+  ...['fault.svg','event-manual.svg','event-review.svg','event-processing.svg','pin.svg'].map(name=>['Light sidebar icon','./assets/uploads/pixso-home-light/'+name]),
   ...config.capabilities.map(cap=>['capabilities.homeMetric.artwork',cap.homeMetric?.artwork]),
   ...config.summaryMetrics.map(metric=>['summaryMetrics.artwork',metric.artwork]),
   ...config.summaryMetrics.map(metric=>['summaryMetrics.artworkDark',metric.artworkDark]),
@@ -56,6 +57,7 @@ const css=['base','light','theme','dark','ant'].map(inlineThemeSheet).join('\n')
 const iconLibrary=JSON.parse(fs.readFileSync(path.join(root,'assets/library/lucide-icon-nodes.json'),'utf8'));
 const iconNames=new Set(['circle-help','circle-question-mark']);
 for(const id of modules.keys()){
+ if(id.startsWith('assets/map-data/'))continue;
  const source=fs.readFileSync(path.join(root,id),'utf8');
  if(!source.includes('<Icon')&&!source.includes('<Ic')&&id!=='src/business-config.js')continue;
  for(const match of source.matchAll(/["'`]([a-zA-Z][a-zA-Z0-9-]*)["'`]/g)){
@@ -69,6 +71,11 @@ const bundle='const ReactJsxRuntime={Fragment:React.Fragment,jsx:(type,props,key
 const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const appHtml='<!doctype html><html lang="zh-CN" class="'+(config.appearance?.theme==='dark'?'dark':'')+'"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(config.agent.title)+'</title>'+['react.production.min.js','react-dom.production.min.js','dayjs.min.js','antd.min.js'].map(f=>'<script src="./assets/library/'+f+'"></script>').join('')+'<style>'+css+'</style></head><body><div id="root"></div><script>'+bundle.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
 const html=require('./preview-page.cjs').renderPreviewPage({appHtml,title:config.agent.title});
-fs.writeFileSync(path.join(root,'index.page.html'),html.replace(/\r\n?/g,'\n'));fs.writeFileSync(path.join(root,'build-report.json'),JSON.stringify({ict:ictReport,modules:[...modules.keys()],styles:[...styles],title:config.agent.title,icons:Object.keys(includedIcons).length,availableIcons:Object.keys(iconLibrary).length},null,2));console.log('Built '+modules.size+' modules / '+styles.size+' styles → index.page.html');
+fs.writeFileSync(path.join(root,'index.page.html'),html.replace(/\r\n?/g,'\n'));
+const verified=!process.argv.includes('--no-verify')?require('./verify-build.cjs').verify(root):null;
+fs.writeFileSync(path.join(root,'build-report.json'),JSON.stringify({ict:ictReport,verified:verified?{rootName:verified.rootName,antdVersion:verified.antdVersion}:null,modules:[...modules.keys()],styles:[...styles],title:config.agent.title,icons:Object.keys(includedIcons).length,availableIcons:Object.keys(iconLibrary).length},null,2));
+if(ictReport.warnings?.length)for(const w of ictReport.warnings)console.log('WARN  '+w);
+console.log('Built '+modules.size+' modules / '+styles.size+' styles → index.page.html');
+console.log('RESULT: OK | index.page.html '+(verified?'verified (<'+verified.rootName+'/>, antd '+verified.antdVersion+')':'built'));
 
-} catch(error) { console.error('Build failed: '+error.message); process.exitCode=1; }
+} catch(error) { console.error('RESULT: FAIL | '+error.message); process.exitCode=1; }

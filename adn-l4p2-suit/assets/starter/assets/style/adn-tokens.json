@@ -32,7 +32,7 @@
     },
     "--adn-home-review": {
       "type": "color",
-      "value": "var(--critical)"
+      "value": "var(--error)"
     },
     "--adn-home-running": {
       "type": "color",
@@ -60,7 +60,7 @@
     },
     "--adn-home-icon-review": {
       "type": "color",
-      "value": "var(--critical)"
+      "value": "var(--error)"
     },
     "--adn-home-icon-muted": {
       "type": "color",

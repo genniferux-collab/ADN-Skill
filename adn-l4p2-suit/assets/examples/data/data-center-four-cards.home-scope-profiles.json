@@ -1,0 +1,1230 @@
+[
+  {
+    "id": "home-fault",
+    "capabilityIds": [
+      "fault"
+    ],
+    "summaryLayout": "design-reference",
+    "taskNoun": "故障任务",
+    "preserveSource": true,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：故障自动处置率92%，使用原蓝色趋势及2%下降标记、目标值 NA。原稿未提供完整分母定义，不用任务完成率替代；时间切换或任务新增不重算此业务观测。",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-trend.svg"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "artwork": "./assets/uploads/pixso-home/reference-handling-donut.svg",
+        "legend": [
+          {
+            "label": "自动",
+            "color": "#2CB8C9"
+          },
+          {
+            "label": "人工",
+            "color": "#715AFB"
+          }
+        ],
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工已处置11、自动已处置261，保留原青色自动、紫色人工环形素材；与任务卡及关注事件分别统计。"
+      },
+      {
+        "label": "故障总数",
+        "value": 284,
+        "unit": "↑",
+        "visual": "bar",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-types.svg",
+        "legend": [
+          {
+            "label": "业务类故障",
+            "value": 6,
+            "color": "#2070F3"
+          },
+          {
+            "label": "协议类故障",
+            "value": 18,
+            "color": "#2CB8C9"
+          },
+          {
+            "label": "设备类故障",
+            "value": 81,
+            "color": "#715AFB"
+          },
+          {
+            "label": "网络类故障",
+            "value": 175,
+            "color": "#5CA2E9"
+          }
+        ],
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "原样保留设计稿独立快照：故障总数284；业务类6、协议类18、设备类81、网络类175及原四色细条。分类合计280，原稿差额4不补造分类或明细。"
+      }
+    ]
+  },
+  {
+    "id": "home-inspection",
+    "capabilityIds": [
+      "inspection"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "检查中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "inspection",
+          "executionState": "running"
+        },
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "已完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "inspection",
+          "group": "completed"
+        },
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。"
+      }
+    ]
+  },
+  {
+    "id": "home-fault-inspection",
+    "capabilityIds": [
+      "fault",
+      "inspection"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": true,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的故障自动处置率92%。原稿未提供完整分母定义，不用当前任务完成率替代；时间切换不会伪造同期业务观测。",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-trend-compact.svg"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工11、自动261；当前任务卡、关注事件分别按各自记录统计。",
+        "chart": {
+          "label": "设计稿已处置方式分布",
+          "palette": "handling",
+          "segments": [
+            {
+              "label": "自动",
+              "value": 261
+            },
+            {
+              "label": "人工",
+              "value": 11
+            }
+          ]
+        }
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。",
+        "visual": "distribution",
+        "chart": {
+          "label": "累计检查设备类型占比",
+          "palette": "equipment",
+          "demo": true,
+          "segments": [
+            {
+              "label": "交换机",
+              "value": 2460
+            },
+            {
+              "label": "防火墙",
+              "value": 492
+            },
+            {
+              "label": "其他",
+              "value": 328
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-generation",
+    "capabilityIds": [
+      "generation"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "处理中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "executionState": "running"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "处理完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "group": "completed"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "成果趋势",
+        "value": "—",
+        "visual": "trend",
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "chart": {
+          "label": "当前业务独立成果历史：尚未提供数据",
+          "series": []
+        },
+        "help": "尚未提供此业务的独立成果历史，不借用其他业务的检查曲线，也不根据任务进度推算成果。"
+      },
+      {
+        "label": "业务成果",
+        "value": "—",
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "尚未提供已核验的独立业务成果观测；任务处理完成不直接代表设备生效、合规通过或产出的规则数量。"
+      }
+    ]
+  },
+  {
+    "id": "home-fault-generation",
+    "capabilityIds": [
+      "fault",
+      "generation"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的故障自动处置率92%。原稿未提供完整分母定义，不用当前任务完成率替代；时间切换不会伪造同期业务观测。"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工11、自动261；当前任务卡、关注事件分别按各自记录统计。",
+        "chart": {
+          "label": "设计稿已处置方式分布",
+          "palette": "handling",
+          "segments": [
+            {
+              "label": "自动",
+              "value": 261
+            },
+            {
+              "label": "人工",
+              "value": 11
+            }
+          ]
+        }
+      },
+      {
+        "label": "处理中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "executionState": "running"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "处理完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "group": "completed"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      }
+    ]
+  },
+  {
+    "id": "home-inspection-generation",
+    "capabilityIds": [
+      "inspection",
+      "generation"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "处理中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "executionState": "running"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "处理完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "group": "completed"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。"
+      }
+    ]
+  },
+  {
+    "id": "home-fault-inspection-generation",
+    "capabilityIds": [
+      "fault",
+      "inspection",
+      "generation"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": true,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的故障自动处置率92%。原稿未提供完整分母定义，不用当前任务完成率替代；时间切换不会伪造同期业务观测。",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-trend-compact.svg"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工11、自动261；当前任务卡、关注事件分别按各自记录统计。",
+        "chart": {
+          "label": "设计稿已处置方式分布",
+          "palette": "handling",
+          "segments": [
+            {
+              "label": "自动",
+              "value": 261
+            },
+            {
+              "label": "人工",
+              "value": 11
+            }
+          ]
+        }
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。",
+        "visual": "distribution",
+        "chart": {
+          "label": "累计检查设备类型占比",
+          "palette": "equipment",
+          "demo": true,
+          "segments": [
+            {
+              "label": "交换机",
+              "value": 2460
+            },
+            {
+              "label": "防火墙",
+              "value": 492
+            },
+            {
+              "label": "其他",
+              "value": 328
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-baseline",
+    "capabilityIds": [
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "分析中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "baseline",
+          "executionState": "running"
+        },
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "已完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "baseline",
+          "group": "completed"
+        },
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "成果趋势",
+        "value": "—",
+        "visual": "trend",
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "chart": {
+          "label": "当前业务独立成果历史：尚未提供数据",
+          "series": []
+        },
+        "help": "尚未提供此业务的独立成果历史，不借用其他业务的检查曲线，也不根据任务进度推算成果。"
+      },
+      {
+        "label": "业务成果",
+        "value": "—",
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "help": "尚未提供已核验的独立业务成果观测；任务处理完成不直接代表设备生效、合规通过或产出的规则数量。"
+      }
+    ]
+  },
+  {
+    "id": "home-fault-baseline",
+    "capabilityIds": [
+      "fault",
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": true,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的故障自动处置率92%。原稿未提供完整分母定义，不用当前任务完成率替代；时间切换不会伪造同期业务观测。",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-trend-compact.svg"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工11、自动261；当前任务卡、关注事件分别按各自记录统计。",
+        "chart": {
+          "label": "设计稿已处置方式分布",
+          "palette": "handling",
+          "segments": [
+            {
+              "label": "自动",
+              "value": 261
+            },
+            {
+              "label": "人工",
+              "value": 11
+            }
+          ]
+        }
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。",
+        "visual": "distribution",
+        "chart": {
+          "label": "累计检查设备类型占比",
+          "palette": "equipment",
+          "demo": true,
+          "segments": [
+            {
+              "label": "交换机",
+              "value": 2460
+            },
+            {
+              "label": "防火墙",
+              "value": 492
+            },
+            {
+              "label": "其他",
+              "value": 328
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-inspection-baseline",
+    "capabilityIds": [
+      "inspection",
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "检查中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "executionState": "running"
+        },
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "已完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "group": "completed"
+        },
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。"
+      }
+    ]
+  },
+  {
+    "id": "home-fault-inspection-baseline",
+    "capabilityIds": [
+      "fault",
+      "inspection",
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": true,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的故障自动处置率92%。原稿未提供完整分母定义，不用当前任务完成率替代；时间切换不会伪造同期业务观测。",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-trend-compact.svg"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工11、自动261；当前任务卡、关注事件分别按各自记录统计。",
+        "chart": {
+          "label": "设计稿已处置方式分布",
+          "palette": "handling",
+          "segments": [
+            {
+              "label": "自动",
+              "value": 261
+            },
+            {
+              "label": "人工",
+              "value": 11
+            }
+          ]
+        }
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。",
+        "visual": "distribution",
+        "chart": {
+          "label": "累计检查设备类型占比",
+          "palette": "equipment",
+          "demo": true,
+          "segments": [
+            {
+              "label": "交换机",
+              "value": 2460
+            },
+            {
+              "label": "防火墙",
+              "value": 492
+            },
+            {
+              "label": "其他",
+              "value": 328
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-generation-baseline",
+    "capabilityIds": [
+      "generation",
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "处理中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "executionState": "running"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "处理完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "group": "completed"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。"
+      }
+    ]
+  },
+  {
+    "id": "home-fault-generation-baseline",
+    "capabilityIds": [
+      "fault",
+      "generation",
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": true,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的故障自动处置率92%。原稿未提供完整分母定义，不用当前任务完成率替代；时间切换不会伪造同期业务观测。",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-trend-compact.svg"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工11、自动261；当前任务卡、关注事件分别按各自记录统计。",
+        "chart": {
+          "label": "设计稿已处置方式分布",
+          "palette": "handling",
+          "segments": [
+            {
+              "label": "自动",
+              "value": 261
+            },
+            {
+              "label": "人工",
+              "value": 11
+            }
+          ]
+        }
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。",
+        "visual": "distribution",
+        "chart": {
+          "label": "累计检查设备类型占比",
+          "palette": "equipment",
+          "demo": true,
+          "segments": [
+            {
+              "label": "交换机",
+              "value": 2460
+            },
+            {
+              "label": "防火墙",
+              "value": 492
+            },
+            {
+              "label": "其他",
+              "value": 328
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-inspection-generation-baseline",
+    "capabilityIds": [
+      "inspection",
+      "generation",
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": false,
+    "summaryMetrics": [
+      {
+        "label": "处理中",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "executionState": "running"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "只统计当前业务范围内实际执行中的任务，排除待执行和暂停。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "处理完成",
+        "unit": "项任务",
+        "source": {
+          "kind": "taskCount",
+          "category": "generation",
+          "group": "completed"
+        },
+        "relatedCapabilityIds": [
+          "generation"
+        ],
+        "help": "按当前业务范围内已完成任务统计。数量单位是任务，不是设备数、配置项或规则产量。"
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。"
+      }
+    ]
+  },
+  {
+    "id": "home-fault-inspection-generation-baseline",
+    "capabilityIds": [
+      "fault",
+      "inspection",
+      "generation",
+      "baseline"
+    ],
+    "summaryLayout": null,
+    "taskNoun": "任务",
+    "preserveSource": true,
+    "summaryMetrics": [
+      {
+        "label": "故障自动处置率",
+        "value": 92,
+        "unit": "%",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的故障自动处置率92%。原稿未提供完整分母定义，不用当前任务完成率替代；时间切换不会伪造同期业务观测。",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home/reference-fault-trend-compact.svg"
+      },
+      {
+        "label": "人工/自动已处置数",
+        "value": "11/261",
+        "visual": "distribution",
+        "relatedCapabilityIds": [
+          "fault"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "设计稿独立快照：人工11、自动261；当前任务卡、关注事件分别按各自记录统计。",
+        "chart": {
+          "label": "设计稿已处置方式分布",
+          "palette": "handling",
+          "segments": [
+            {
+              "label": "自动",
+              "value": 261
+            },
+            {
+              "label": "人工",
+              "value": 11
+            }
+          ]
+        }
+      },
+      {
+        "label": "近期检查合规率",
+        "value": 90,
+        "unit": "%",
+        "visual": "trend",
+        "artwork": "./assets/uploads/pixso-home-map/trend-light.svg",
+        "artworkDark": "./assets/uploads/pixso-home-map/trend.svg",
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的近期检查合规率90%及原趋势样式；这是独立检查成果快照，不用当前检查任务完成率替代。"
+      },
+      {
+        "label": "累计检查设备",
+        "value": 3280,
+        "relatedCapabilityIds": [
+          "inspection",
+          "baseline"
+        ],
+        "snapshot": {
+          "kind": "design-reference",
+          "url": "https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A83086"
+        },
+        "help": "用户已确认设计稿的累计检查设备3280；设备数与检查任务数、关注事件数分别统计。",
+        "visual": "distribution",
+        "chart": {
+          "label": "累计检查设备类型占比",
+          "palette": "equipment",
+          "demo": true,
+          "segments": [
+            {
+              "label": "交换机",
+              "value": 2460
+            },
+            {
+              "label": "防火墙",
+              "value": 492
+            },
+            {
+              "label": "其他",
+              "value": 328
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

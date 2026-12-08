@@ -14,7 +14,7 @@
 
 默认事件卡按[画板 3:84491](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A84491)的实测 528×106px。实现固定外高 `--adn-home-event-height` **106px**（含边框），内距 16px 按边宽补偿，圆角 12px、卡间距 12px。标题单行高 22px，至正文间距 8px；正文缩进 22px，预留两行共 44px，超长省略。不同文案长度、状态和悬浮／选中均等高。
 
-模块标题 16px／24px Bold，卡标题 14px／22px Medium，正文 14px／22px Regular。主文字 #191919、次文字 #777777、链接 #0067D1。人工核验用橙色人物，自动处置用蓝色机器人；状态色配对应文字，长标题与地点为状态留位。[设计 Token](../design-tokens.md) · [H11 浅色基线](../component-spec.md#h11-浅色公共基线)
+模块标题 16px／24px Bold，卡标题 14px／22px Medium，正文 14px／22px Regular。主文字 #191919、次文字 #777777、链接 #0067D1。人工核验在深浅主题均用红色小扳手图标与红色状态点（`--adn-home-review` / `--adn-home-icon-review` → `--error`），自动处置用蓝色机器人；状态色配对应文字，长标题与地点为状态留位。[设计 Token](../design-tokens.md) · [H11 浅色基线](../component-spec.md#h11-浅色公共基线)
 
 收起统计卡后切换长短列表时，关注标题及页签保持原位。短列表可回有效顶部。反向滚动恢复自动收起；手动收起从展开入口恢复。[统计折叠规则](task-statistics.md)
 

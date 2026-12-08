@@ -11,10 +11,10 @@
 | 浅色侧栏卡片默认边框 | `--adn-home-border` | 保留设计稿主文字基色，按最新预览要求将不透明度从 10% 调到 20% |
 | 悬浮／选中边框 | `--adn-home-hover`／`--adn-home-selected` | 主文字／`--selected`，#191919／#0067D1 |
 | 填充 | `--adn-home-fill` | ICT `--color-fill` |
-| 人工核验／执行中／已处置 | `--adn-home-review`／`--adn-home-running`／`--adn-home-completed` | `--critical`／`--info`／`--success` |
+| 人工核验／执行中／已处置 | `--adn-home-review`／`--adn-home-running`／`--adn-home-completed` | `--error`／`--info`／`--success` |
 | 待执行／暂停／失败 | `--adn-home-queued`／`--adn-home-paused`／`--adn-home-error` | 次文字／`--critical`／`--error` |
 | 能力与自动任务图标 | `--adn-home-icon` | `--info`，#2070F3 |
-| 人工核验／中性图标 | `--adn-home-icon-review`／`--adn-home-icon-muted` | `--critical`／次文字 |
+| 人工核验／中性图标 | `--adn-home-icon-review`／`--adn-home-icon-muted` | `--error`／次文字 |
 | 正文／卡片标题 | `--adn-home-font-body`／`--adn-home-font-title` | 14px，行高由 `--adn-home-line-body` 控制为 22px |
 | 数字／主卡与成效指标说明 | `--adn-home-font-number`／`--adn-home-font-label` | 最新浅色原稿 24px／14px，行高分别由 number／body 角色控制为 32px／22px；次卡与四卡辅助说明保留 caption 12px／20px |
 | 卡片内距／间距／圆角 | `--adn-home-card-padding`／`--adn-home-card-gap`／`--adn-home-card-radius` | 16px／12px／12px |

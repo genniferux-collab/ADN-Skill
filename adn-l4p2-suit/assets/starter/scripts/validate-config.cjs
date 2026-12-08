@@ -156,5 +156,6 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
  }
  return errors;
 }
-module.exports={validate};
-if(require.main===module){try{const file=process.argv[2]||path.join(__dirname,'../business.config.json'),errors=validate(require('../src/home-scope.js').resolveHomeScope(JSON.parse(fs.readFileSync(file,'utf8'))));if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log('配置有效');}catch(e){console.error(e.message);process.exitCode=1;}}
+const {loadConfig}=require('./load-config.cjs');
+module.exports={validate,loadConfig};
+if(require.main===module){try{const file=process.argv[2]||path.join(__dirname,'../business.config.json'),errors=validate(require('../src/home-scope.js').resolveHomeScope(loadConfig(file)));if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log('配置有效');}catch(e){console.error(e.message);process.exitCode=1;}}

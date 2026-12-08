@@ -1,5 +1,5 @@
 /* ICT light semantic values + preliminary cockpit surface mapping. */
-html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){
+html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track) {
   --color-text-primary:var(--gray-90);
   --color-text-secondary:var(--gray-50);
   --color-text-placeholder:var(--gray-30);
@@ -61,20 +61,40 @@ html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){
   --ck-title-shine:rgba(255,255,255,.82);
   --ck-tags-shadow-color:rgb(from var(--gray-100) r g b / 0.16);
 }
-.ck-root{color-scheme:dark}
-html:not(.dark) .ck-root{color-scheme:light}
-html:not(.dark) .ck-tab.is-active{color:var(--ck-text)}
-
-html:not(.dark) .ck-root{--ck-nav-selected-bg:var(--color-select)}
-
+.ck-root {
+  color-scheme:dark
+}
+html:not(.dark) .ck-root {
+  color-scheme:light
+}
+html:not(.dark) .ck-tab.is-active {
+  color:var(--ck-text)
+}
+html:not(.dark) .ck-root {
+  --ck-nav-selected-bg:var(--color-select)
+}
 /* Original light artwork for the detail toolbar and panorama tab. */
-html:not(.dark) .ck-mask-icon[data-icon="regenerate"] { --ck-action-mask: url("./assets/event-framework/icons/regenerate-light.svg"); }
-html:not(.dark) .ck-mask-icon[data-icon="copy"] { --ck-action-mask: url("./assets/event-framework/icons/copy-light.svg"); }
-html:not(.dark) .ck-mask-icon[data-icon="like"] { --ck-action-mask: url("./assets/event-framework/icons/like-light.svg"); }
-html:not(.dark) .ck-mask-icon[data-icon="dislike"] { --ck-action-mask: url("./assets/event-framework/icons/dislike-light.svg"); }
-html:not(.dark) .ck-mask-icon[data-icon="attachment"] { --ck-action-mask: url("./assets/event-framework/icons/attachment-light.svg"); }
-html:not(.dark) .ck-mask-icon[data-icon="microphone"] { --ck-action-mask: url("./assets/event-framework/icons/microphone-light.svg"); }
-html:not(.dark) .ck-mask-icon[data-icon="panorama"] { --ck-action-mask: url("./assets/event-framework/icons/ic_ict_deployment-light.svg"); }
+html:not(.dark) .ck-mask-icon[data-icon="regenerate"] {
+  --ck-action-mask: url("./assets/event-framework/icons/regenerate-light.svg");
+}
+html:not(.dark) .ck-mask-icon[data-icon="copy"] {
+  --ck-action-mask: url("./assets/event-framework/icons/copy-light.svg");
+}
+html:not(.dark) .ck-mask-icon[data-icon="like"] {
+  --ck-action-mask: url("./assets/event-framework/icons/like-light.svg");
+}
+html:not(.dark) .ck-mask-icon[data-icon="dislike"] {
+  --ck-action-mask: url("./assets/event-framework/icons/dislike-light.svg");
+}
+html:not(.dark) .ck-mask-icon[data-icon="attachment"] {
+  --ck-action-mask: url("./assets/event-framework/icons/attachment-light.svg");
+}
+html:not(.dark) .ck-mask-icon[data-icon="microphone"] {
+  --ck-action-mask: url("./assets/event-framework/icons/microphone-light.svg");
+}
+html:not(.dark) .ck-mask-icon[data-icon="panorama"] {
+  --ck-action-mask: url("./assets/event-framework/icons/ic_ict_deployment-light.svg");
+}
 html:not(.dark) .ck-mask-icon:is([data-icon="regenerate"], [data-icon="copy"], [data-icon="like"], [data-icon="dislike"], [data-icon="attachment"], [data-icon="microphone"], [data-icon="panorama"]) {
   mask-image: var(--ck-action-mask) !important;
   -webkit-mask-image: var(--ck-action-mask) !important;
@@ -83,64 +103,154 @@ html:not(.dark) .ck-composer-actions .ck-mask-icon:is([data-icon="attachment"], 
   mask-size: 1.25rem;
   -webkit-mask-size: 1.25rem;
 }
-
 /* ICT linear assets for light navigation. */
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="home"]{mask-image:url('./assets/event-framework/icons/home-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/home-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="chat"]{mask-image:url('./assets/event-framework/icons/chat-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/chat-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="resource"]{mask-image:url('./assets/event-framework/icons/resource-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/resource-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="checks"]{mask-image:url('./assets/event-framework/icons/checks-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/checks-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="menu"]{mask-image:url('./assets/event-framework/icons/menu-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/menu-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="search"]{mask-image:url('./assets/event-framework/icons/search-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/search-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="theme"]{mask-image:url('./assets/event-framework/icons/theme-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/theme-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="navigation"]{mask-image:url('./assets/event-framework/icons/navigation-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/navigation-light.svg')!important}
-html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="user"]{mask-image:url('./assets/event-framework/icons/user-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/user-light.svg')!important}
-
-.ck-brand-light{display:none;width:8.5rem;height:1.5rem;align-items:center;gap:0.375rem;white-space:nowrap;font-size:1.125rem;line-height:1.5rem;color:var(--ck-text)}
-.ck-brand-mark{display:block;flex:none;width:1.5rem;height:1.5rem;overflow:hidden}.ck-brand-mark img{display:block;max-width:none}
-html:not(.dark) .ck-brand-default{display:none}html:not(.dark) .ck-brand-light{display:flex}
-
-html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-3:var(--gray-0);--color-bg-5:var(--gray-0);}
-
-html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-1:var(--gray-05);}
-html:not(.dark) .ck-lui{background:var(--color-bg-1)}
-
-html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-2:var(--gray-0);}
-
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="home"] {
+  mask-image:url('./assets/event-framework/icons/home-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/home-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="chat"] {
+  mask-image:url('./assets/event-framework/icons/chat-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/chat-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="resource"] {
+  mask-image:url('./assets/event-framework/icons/resource-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/resource-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="checks"] {
+  mask-image:url('./assets/event-framework/icons/checks-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/checks-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="menu"] {
+  mask-image:url('./assets/event-framework/icons/menu-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/menu-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="search"] {
+  mask-image:url('./assets/event-framework/icons/search-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/search-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="theme"] {
+  mask-image:url('./assets/event-framework/icons/theme-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/theme-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="navigation"] {
+  mask-image:url('./assets/event-framework/icons/navigation-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/navigation-light.svg')!important
+}
+html:not(.dark) .ck-root :is(.ck-top,.ck-rail) .ck-mask-icon[data-icon="user"] {
+  mask-image:url('./assets/event-framework/icons/user-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/user-light.svg')!important
+}
+.ck-brand-light {
+  display:none;
+  width:8.5rem;
+  height:1.5rem;
+  align-items:center;
+  gap:0.375rem;
+  white-space:nowrap;
+  font-size:1.125rem;
+  line-height:1.5rem;
+  color:var(--ck-text)
+}
+.ck-brand-mark {
+  display:block;
+  flex:none;
+  width:1.5rem;
+  height:1.5rem;
+  overflow:hidden
+}
+.ck-brand-mark img {
+  display:block;
+  max-width:none
+}
+html:not(.dark) .ck-brand-default {
+  display:none
+}
+html:not(.dark) .ck-brand-light {
+  display:flex
+}
+html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track) {
+  --color-bg-3:var(--gray-0);
+  --color-bg-5:var(--gray-0);
+}
+html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track) {
+  --color-bg-1:var(--gray-05);
+}
+html:not(.dark) .ck-lui {
+  background:var(--color-bg-1)
+}
+html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track) {
+  --color-bg-2:var(--gray-0);
+}
 /* Light sidebar uses the original linear SVG set. */
-html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-home"]{mask-image:url('./assets/event-framework/icons/nav-home-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/nav-home-light.svg')!important}
-html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-new-chat"]{mask-image:url('./assets/event-framework/icons/nav-new-chat-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/nav-new-chat-light.svg')!important}
-html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-history"]{mask-image:url('./assets/event-framework/icons/nav-history-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/nav-history-light.svg')!important}
-html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-policy"]{mask-image:url('./assets/event-framework/icons/nav-policy-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/nav-policy-light.svg')!important}
-html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-collapse"]{mask-image:url('./assets/event-framework/icons/nav-collapse-light.svg')!important;-webkit-mask-image:url('./assets/event-framework/icons/nav-collapse-light.svg')!important}
-html:not(.dark) .ck-root .ck-rail .ck-rail-item.is-active>.ck-mask-icon{color:var(--color-brand)}
-html:not(.dark) .ck-root .ck-rail .ck-rail-item.is-active:is(:hover,:focus-visible)>.ck-mask-icon{color:var(--color-brand)}
-
+html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-home"] {
+  mask-image:url('./assets/event-framework/icons/nav-home-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/nav-home-light.svg')!important
+}
+html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-new-chat"] {
+  mask-image:url('./assets/event-framework/icons/nav-new-chat-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/nav-new-chat-light.svg')!important
+}
+html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-history"] {
+  mask-image:url('./assets/event-framework/icons/nav-history-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/nav-history-light.svg')!important
+}
+html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-policy"] {
+  mask-image:url('./assets/event-framework/icons/nav-policy-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/nav-policy-light.svg')!important
+}
+html:not(.dark) .ck-root .ck-rail .ck-mask-icon[data-icon="nav-collapse"] {
+  mask-image:url('./assets/event-framework/icons/nav-collapse-light.svg')!important;
+  -webkit-mask-image:url('./assets/event-framework/icons/nav-collapse-light.svg')!important
+}
+html:not(.dark) .ck-root .ck-rail .ck-rail-item.is-active>.ck-mask-icon {
+  color:var(--color-brand)
+}
+html:not(.dark) .ck-root .ck-rail .ck-rail-item.is-active:is(:hover,:focus-visible)>.ck-mask-icon {
+  color:var(--color-brand)
+}
 /* Shared composer theme; never scope its appearance to the welcome screen. */
-html:not(.dark) .ck-capsules{margin-bottom:var(--spacing-3)}
-html:not(.dark) .ck-root .ck-capsules>button{color:var(--color-text-primary)}
-
-html:not(.dark) .ck-composer{background:var(--color-bg-5);box-shadow:var(--shadow-sm)}
-html:not(.dark) .ck-composer-actions>button[type=submit]>.ck-icon{content:url('./assets/event-framework/welcome/send-active-light.svg')}
-html:not(.dark) .ck-composer-actions>button[type=submit]:disabled>.ck-icon{content:url('./assets/event-framework/welcome/send-light.svg')}
-
+html:not(.dark) .ck-capsules {
+  margin-bottom:var(--spacing-3)
+}
+html:not(.dark) .ck-root .ck-capsules>button {
+  color:var(--color-text-primary)
+}
+html:not(.dark) .ck-composer {
+  background:var(--color-bg-5);
+  box-shadow:var(--shadow-sm)
+}
+html:not(.dark) .ck-composer-actions>button[type=submit]>.ck-icon {
+  content:url('./assets/event-framework/welcome/send-active-light.svg')
+}
+html:not(.dark) .ck-composer-actions>button[type=submit]:disabled>.ck-icon {
+  content:url('./assets/event-framework/welcome/send-light.svg')
+}
 /* Confirmed landed LUI light theme. ICT bg-1 is gray; answer surface is white bg-2. */
-html:not(.dark) .ck-root{--color-border-separator-sbutle:var(--gray-05)}
-
-
-
-html:not(.dark) .ck-root{--ck-step-connector:var(--gray-20);}
-
+html:not(.dark) .ck-root {
+  --color-border-separator-sbutle:var(--gray-05)
+}
+html:not(.dark) .ck-root {
+  --ck-step-connector:var(--gray-20);
+}
 /* Original 16px light step-status assets; never recolor with a monochrome filter. */
-html:not(.dark) .ck-step-node.is-running>.ck-icon{content:url('./assets/event-framework/icons/step-running-light.svg')}
-html:not(.dark) .ck-step-node.is-running[data-selected="true"]>.ck-icon{content:url('./assets/event-framework/icons/step-running-selected-light.svg')}
-html:not(.dark) .ck-step-node:not(.is-running):not([data-node-state="record"])>.ck-icon{content:url('./assets/event-framework/icons/step-done-light.svg')}
-html:not(.dark) .ck-step-node:not(.is-running):not([data-node-state="record"])[data-selected="true"]>.ck-icon{content:url('./assets/event-framework/icons/step-selected-light.svg')}
-
-html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-6:rgb(from var(--gray-20) r g b / 0.2);}
-
+html:not(.dark) .ck-step-node.is-running>.ck-icon {
+  content:url('./assets/event-framework/icons/step-running-light.svg')
+}
+html:not(.dark) .ck-step-node.is-running[data-selected="true"]>.ck-icon {
+  content:url('./assets/event-framework/icons/step-running-selected-light.svg')
+}
+html:not(.dark) .ck-step-node:not(.is-running):not([data-node-state="record"])>.ck-icon {
+  content:url('./assets/event-framework/icons/step-done-light.svg')
+}
+html:not(.dark) .ck-step-node:not(.is-running):not([data-node-state="record"])[data-selected="true"]>.ck-icon {
+  content:url('./assets/event-framework/icons/step-selected-light.svg')
+}
+html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track) {
+  --color-bg-6:rgb(from var(--gray-20) r g b / 0.2);
+}
 /* Process layout and interaction emphasis are shared across themes. */
 :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation),
-:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"]{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] {
   --ck-process-border:var(--gray-10);
   --ck-process-current:var(--color-link);
   --ck-process-violet:#9566FF;
@@ -149,49 +259,45 @@ html:not(.dark) :is(.ck-root,.ck-tags-popover,.ck-overlay-track){--color-bg-6:rg
   --ck-process-orange:#FF935C;
   --ck-process-accent:conic-gradient(from -90deg,var(--ck-process-violet),var(--ck-process-rose) 29%,var(--ck-process-orange) 50%,var(--ck-process-blue) 78%,var(--ck-process-violet));
 }
-html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation){
+html:not(.dark) :is(.ck-event[data-phase="thinking"],.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event):not(.is-new-conversation) {
   --ck-process-border:var(--gray-10);
   --ck-step-connector:var(--ck-process-border);
 }
-
-:is(.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event) .ck-step-heading>:first-child{
+:is(.ck-event[data-phase="running"],.suite-event-session[data-event-entry="attention"] .ck-event) .ck-step-heading>:first-child {
   font-weight:var(--font-weight-medium);
 }
-.ck-event[data-phase="running"] .ck-step.is-running .ck-step-heading>button:first-child:not(:hover,:focus-visible) .ck-motion-title{
+.ck-event[data-phase="running"] .ck-step.is-running .ck-step-heading>button:first-child:not(:hover,:focus-visible) .ck-motion-title {
   color:var(--ck-process-current);
 }
-
-html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
+html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing) {
   box-shadow:inset 0 0 0 1px var(--ck-line);
 }
-.ck-event[data-phase="running"] .ck-artifact-slot[data-compact] .ck-demo-content{
+.ck-event[data-phase="running"] .ck-artifact-slot[data-compact] .ck-demo-content {
   min-height:0;
 }
-
-@container ck-canvas (min-width: 740px){
-  .ck-event[data-phase="running"] .ck-canvas-step:not([hidden]){
+@container ck-canvas (min-width: 740px) {
+  .ck-event[data-phase="running"] .ck-canvas-step:not([hidden]) {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:var(--spacing-4);
   }
-  .ck-event[data-phase="running"] .ck-canvas-step>:is(.ck-canvas-step-heading,.ck-artifact-slot){
+  .ck-event[data-phase="running"] .ck-canvas-step>:is(.ck-canvas-step-heading,.ck-artifact-slot) {
     grid-column:1 / -1;
     min-width:0;
     margin-bottom:0;
   }
-  .ck-event[data-phase="running"] .ck-artifact-slot>.ck-artifact-card{
+  .ck-event[data-phase="running"] .ck-artifact-slot>.ck-artifact-card {
     height:100%;
     margin-bottom:0;
   }
   .ck-event[data-phase="running"] :is(
     .ck-artifact-slot[data-compact]:not([hidden]):has(+.ck-artifact-slot[data-compact]:not([hidden])),
     .ck-artifact-slot[data-compact]:not([hidden])+.ck-artifact-slot[data-compact]:not([hidden])
-  ){
+  ) {
     grid-column:auto;
   }
 }
-
-:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer {
   min-height:5.5rem;
   padding:.5rem .5rem .5rem 1rem;
   gap:.75rem;
@@ -199,12 +305,12 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
   box-shadow:-0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-violet) 17%,transparent),
     0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-orange) 17%,transparent);
 }
-:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer .ck-command-header{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer .ck-command-header {
   height:auto;
   margin:.25rem .5rem -.25rem 0;
   padding:0 0 .5rem;
 }
-:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer::after{
+:is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer::after {
   content:"";
   position:absolute;
   inset:0;
@@ -214,11 +320,22 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing){
   mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);
   pointer-events:none;
 }
-
 /* Target LUI, Pixso 185:175630. The lower inset is part of the panel. */
-:is(.suite-agent-welcome,.ck-lui)[data-composer-style="target"] .ck-disclaimer{display:none}
-:is(.suite-agent-welcome,.ck-lui)[data-composer-style="target"] .ck-composer-wrap{padding-bottom:1.5rem}
-html:not(.dark) :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-light.svg")}
-html:not(.dark) :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-light.svg")}
-html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]>.ck-icon{content:url("./assets/event-framework/icons/target-send-dark.svg")}
-html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]:enabled>.ck-icon{content:url("./assets/event-framework/icons/target-send-active-dark.svg")}
+:is(.suite-agent-welcome,.ck-lui)[data-composer-style="target"] .ck-disclaimer {
+  display:none
+}
+:is(.suite-agent-welcome,.ck-lui)[data-composer-style="target"] .ck-composer-wrap {
+  padding-bottom:1.5rem
+}
+html:not(.dark) :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]>.ck-icon {
+  content:url("./assets/event-framework/icons/target-send-light.svg")
+}
+html:not(.dark) :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]:enabled>.ck-icon {
+  content:url("./assets/event-framework/icons/target-send-active-light.svg")
+}
+html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]>.ck-icon {
+  content:url("./assets/event-framework/icons/target-send-dark.svg")
+}
+html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]:enabled>.ck-icon {
+  content:url("./assets/event-framework/icons/target-send-active-dark.svg")
+}

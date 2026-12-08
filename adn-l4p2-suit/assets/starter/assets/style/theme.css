@@ -122,14 +122,14 @@
   --adn-home-hover: var(--on-surface);
   --adn-home-selected: var(--selected);
   --adn-home-fill: var(--color-fill);
-  --adn-home-review: var(--critical);
+  --adn-home-review: var(--error);
   --adn-home-running: var(--info);
   --adn-home-completed: var(--success);
   --adn-home-queued: var(--on-surface-variant);
   --adn-home-paused: var(--critical);
   --adn-home-error: var(--error);
   --adn-home-icon: var(--info);
-  --adn-home-icon-review: var(--critical);
+  --adn-home-icon-review: var(--error);
   --adn-home-icon-muted: var(--on-surface-variant);
   --adn-home-font-body: var(--font-size-md);
   --adn-home-font-title: var(--font-size-md);

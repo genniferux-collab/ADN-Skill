@@ -1,0 +1,795 @@
+{
+  "attention-demo-fault-running-0": {
+    "event": {
+      "title": "【故障治理】网络故障影响分析与处置任务",
+      "prompt": "用户提交信秒贷申请出现概率性失败",
+      "summary": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
+      "id": "attention-demo-fault-running-0",
+      "responseTitle": "处置中",
+      "processConclusion": {
+        "text": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
+        "artifactIds": [
+          "fault-ifit-session"
+        ],
+        "emphasis": "377619"
+      }
+    },
+    "phase": "running",
+    "motion": {
+      "enabled": false,
+      "processing": true
+    },
+    "steps": [
+      {
+        "id": "fault-skill",
+        "title": "技能调用「业务连通性诊断技能」",
+        "completed": true
+      },
+      {
+        "id": "fault-impact",
+        "title": "检测网络通信是否存在异常，并输出网络丢包情况",
+        "description": "首先我需要查询信秒贷业务会话详情，分析信秒贷业务异常时间的网络会话，检测该会话是否存在异常（丢包、时延超阈值等），并输出故障发生时间以及故障前后的网络丢包情况。",
+        "history": [
+          {
+            "id": "session",
+            "title": "查询信秒贷业务会话详情",
+            "description": "查询到信秒贷业务会话为 *-> 73.10.10.1/24",
+            "artifactIds": [
+              "fault-business-session"
+            ]
+          },
+          {
+            "id": "ifit",
+            "title": "查询IFIT会话与丢包信息",
+            "description": "查询到信秒贷业务会话为 *-> 73.10.10.1/24",
+            "artifactIds": [
+              "fault-ifit-session"
+            ]
+          },
+          {
+            "id": "observation",
+            "title": "结论",
+            "description": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
+            "emphasis": "377619"
+          }
+        ],
+        "completed": true,
+        "initiallyExpanded": true
+      },
+      {
+        "id": "fault-session",
+        "title": "查询信秒贷业务会话详情",
+        "description": "查询到信秒贷业务会话为 *-> 73.10.10.1/24",
+        "completed": true,
+        "artifactIds": [
+          "fault-business-session"
+        ],
+        "initiallyExpanded": true
+      },
+      {
+        "id": "fault-ifit",
+        "title": "查询IFIT会话与丢包信息",
+        "runningText": "查询到信秒贷业务会话为 *-> 73.10.10.1/24 · 分析故障影响 46%",
+        "artifactIds": [
+          "fault-ifit-session",
+          "fault-packet-loss"
+        ]
+      },
+      {
+        "id": "fault-verification",
+        "title": "处置验证"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "fault-business-session",
+        "title": "信秒贷业务会话详情",
+        "icon": "remarks",
+        "titleIconSize": 14,
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "应用名称",
+              "value": "信秒贷"
+            },
+            {
+              "label": "IP地址规划数",
+              "value": "250"
+            },
+            {
+              "label": "修改日期",
+              "value": "2026-04-14 16:28"
+            },
+            {
+              "label": "数据来源",
+              "value": "手动录入"
+            },
+            {
+              "label": "定义规则",
+              "value": "集群1：IP=73.10.10.1/24，端口=any",
+              "wide": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "fault-ifit-session",
+        "title": "IFIT会话信息",
+        "icon": "remarks",
+        "titleIconSize": 14,
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "会话",
+              "value": "*-> 73.10.10.1/24"
+            },
+            {
+              "label": "总流量",
+              "value": "1.02TB"
+            },
+            {
+              "label": "任务名称",
+              "value": "信秒贷业务监控任务"
+            },
+            {
+              "label": "协议",
+              "value": "TCP"
+            },
+            {
+              "label": "丢弃包数/总包数",
+              "value": "377619/1510479",
+              "emphasis": "377619"
+            },
+            {
+              "label": "丢包率",
+              "value": "25%",
+              "emphasis": "25%"
+            },
+            {
+              "label": "最近一次丢包时间",
+              "value": "2026-04-14 16:28"
+            },
+            {
+              "label": "检测结果",
+              "value": "3 个红色分段，共 15 段",
+              "indicator": {
+                "segments": 15,
+                "highlighted": 3
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "fault-packet-loss",
+        "title": "丢包记录异常事件",
+        "kind": "ordinary",
+        "surface": "plain",
+        "loadingStage": "preparing",
+        "generatingLabel": "内容生成中..."
+      }
+    ],
+    "activeIndex": 3,
+    "activeArtifactIndex": 1,
+    "canvasVariant": "intent-process",
+    "canvasHeadingStepId": "fault-impact"
+  },
+  "attention-demo-fault-state-running": {
+    "event": {
+      "id": "attention-demo-fault-state-running",
+      "title": "【故障治理·演示】网络故障影响分析与处置任务",
+      "responseTitle": "处置中",
+      "intent": "正在分析外高桥DC的故障影响。先对齐异常时间窗和关联记录，再核对受影响的业务与网络路径。"
+    },
+    "phase": "running",
+    "motion": {
+      "enabled": false
+    },
+    "steps": [
+      {
+        "id": "fault-context",
+        "title": "汇总事件和关联任务",
+        "description": "已读取事件范围和关联任务进度。",
+        "completed": true
+      },
+      {
+        "id": "fault-impact",
+        "title": "分析影响范围及排查方向",
+        "runningText": "分析故障影响 · 36%。待对照站点告警和业务异常记录，确认受影响范围。",
+        "artifactIds": [
+          "fault-event-facts",
+          "fault-impact-checks",
+          "fault-pending-impact"
+        ]
+      },
+      {
+        "id": "fault-verification",
+        "title": "处置验证"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "fault-event-facts",
+        "title": "故障事件线索",
+        "icon": "remarks",
+        "titleIconSize": 14,
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "关联范围",
+              "value": "外高桥DC"
+            },
+            {
+              "label": "任务状态",
+              "value": "处置中"
+            },
+            {
+              "label": "当前阶段",
+              "value": "分析故障影响"
+            },
+            {
+              "label": "台账进度",
+              "value": "36%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fault-impact-checks",
+        "title": "影响范围核对",
+        "icon": "remarks",
+        "titleIconSize": 14,
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "对照项",
+              "value": "站点告警、接口丢弃计数和业务失败记录",
+              "wide": true
+            },
+            {
+              "label": "待核验线索",
+              "value": "若记录在同一异常窗口同步变化，优先核对对应网络路径。",
+              "wide": true
+            },
+            {
+              "label": "后续动作",
+              "value": "确认影响边界后再进入处置验证。",
+              "wide": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "fault-pending-impact",
+        "title": "故障影响记录",
+        "kind": "ordinary",
+        "surface": "plain",
+        "loadingStage": "preparing",
+        "generatingLabel": "内容生成中..."
+      }
+    ],
+    "activeIndex": 1,
+    "activeArtifactIndex": 2
+  },
+  "dc-event-inspection": {
+    "event": {
+      "id": "dc-event-inspection",
+      "title": "【周期检查】核心区交换机配置检查任务",
+      "responseTitle": "待人工核验",
+      "summary": "已检查76台设备，核验24条适用规则，2台设备未通过检查。检查报告已生成，当前等待人工审阅，请查看不合规详情、影响说明与修复建议，确认后继续处置。",
+      "intent": "结合核心区交换机的现网配置和适用基线，核对检查结果，并汇总需要人工审阅的不合规项。"
+    },
+    "phase": "complete",
+    "motion": {
+      "enabled": false
+    },
+    "steps": [
+      {
+        "id": "scan",
+        "title": "扫描现网拓扑",
+        "completed": true,
+        "description": "检查范围为嘉定DC · 核心区。"
+      },
+      {
+        "id": "configuration",
+        "title": "定位设备配置",
+        "completed": true,
+        "description": "本次检查共覆盖76台设备。"
+      },
+      {
+        "id": "match",
+        "title": "匹配检查规则",
+        "completed": true,
+        "description": "按 V1.2 版基线核验24条适用规则。"
+      },
+      {
+        "id": "check",
+        "title": "执行基线检查",
+        "completed": true,
+        "artifactIds": [
+          "inspection-summary",
+          "inspection-findings"
+        ],
+        "description": "74台设备通过检查，2台未通过。检查报告已生成，等待人工审阅。"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "inspection-summary",
+        "title": "周期检查报告",
+        "kind": "table",
+        "surface": "plain",
+        "loadingStage": "content",
+        "content": {
+          "type": "table",
+          "columns": [
+            {
+              "key": "scope",
+              "title": "检查范围"
+            },
+            {
+              "key": "deviceCount",
+              "title": "设备数"
+            },
+            {
+              "key": "ruleCount",
+              "title": "检查规则数"
+            },
+            {
+              "key": "passedDevices",
+              "title": "通过"
+            },
+            {
+              "key": "failedDevices",
+              "title": "未通过"
+            },
+            {
+              "key": "version",
+              "title": "规则版本"
+            }
+          ],
+          "rows": [
+            {
+              "scope": "嘉定DC · 核心区",
+              "deviceCount": 76,
+              "ruleCount": 24,
+              "passedDevices": 74,
+              "failedDevices": 2,
+              "version": "V1.2"
+            }
+          ]
+        },
+        "artifactType": "report",
+        "subtitle": "嘉定DC · 核心区，76台设备已检查，2台未通过。报告已生成，待人工审阅。"
+      },
+      {
+        "id": "inspection-findings",
+        "title": "不合规规则明细",
+        "kind": "table",
+        "surface": "plain",
+        "loadingStage": "content",
+        "content": {
+          "type": "table",
+          "columns": [
+            {
+              "key": "device",
+              "title": "设备"
+            },
+            {
+              "key": "model",
+              "title": "型号"
+            },
+            {
+              "key": "rule",
+              "title": "规则"
+            },
+            {
+              "key": "reason",
+              "title": "不合规原因"
+            },
+            {
+              "key": "path",
+              "title": "配置位置"
+            }
+          ],
+          "rows": [
+            {
+              "device": "SW-JD-01",
+              "model": "CE12800",
+              "rule": "管理IP地址必须与规划地址一致",
+              "reason": "管理 IP 与该设备规划地址 10.20.1.1 不一致",
+              "path": "interface MEth0/0/0"
+            },
+            {
+              "device": "SW-JD-02",
+              "model": "S12500",
+              "rule": "NTP 备用时钟源符合规划",
+              "reason": "当前配置与本规则要求不一致",
+              "path": "系统视图"
+            },
+            {
+              "device": "SW-JD-02",
+              "model": "S12500",
+              "rule": "Trunk 仅放通规划VLAN",
+              "reason": "额外放通未规划的VLAN 300",
+              "path": "interface 100GE1/0/1"
+            }
+          ]
+        }
+      }
+    ],
+    "completeBehavior": "collapsed",
+    "finalArtifactId": "inspection-summary"
+  },
+  "dc-event-generation": {
+    "event": {
+      "id": "dc-event-generation",
+      "title": "生成检查规则",
+      "responseTitle": "处置中",
+      "prompt": "帮我创建规则：用户接口空闲超时时间不能超过10分钟"
+    },
+    "phase": "running",
+    "motion": {
+      "enabled": false
+    },
+    "steps": [
+      {
+        "id": "intent",
+        "title": "意图分析",
+        "completed": true
+      },
+      {
+        "id": "target",
+        "title": "明确检查目标",
+        "completed": true,
+        "artifactId": "rule-target"
+      },
+      {
+        "id": "logic",
+        "title": "生成检查逻辑",
+        "runningText": "生成检查规则 · 36%",
+        "artifactId": "task-record"
+      },
+      {
+        "id": "tests",
+        "title": "模拟测试"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "rule-target",
+        "title": "规则检查目标",
+        "kind": "ordinary",
+        "surface": "plain",
+        "loadingStage": "content",
+        "content": {
+          "type": "text",
+          "text": "检查华为交换机的 VTY、Console、AUX 用户接口；空闲超时时间应大于 0 且不超过 600 秒。"
+        }
+      },
+      {
+        "id": "task-record",
+        "title": "关联任务进度",
+        "kind": "table",
+        "surface": "plain",
+        "loadingStage": "content",
+        "content": {
+          "type": "table",
+          "columns": [
+            {
+              "key": "scope",
+              "title": "执行范围"
+            },
+            {
+              "key": "status",
+              "title": "任务状态"
+            },
+            {
+              "key": "phase",
+              "title": "当前阶段"
+            },
+            {
+              "key": "progress",
+              "title": "进度"
+            }
+          ],
+          "rows": [
+            {
+              "scope": "西三旗DC",
+              "status": "处置中",
+              "phase": "生成检查规则",
+              "progress": "36%"
+            }
+          ]
+        }
+      }
+    ],
+    "activeIndex": 2
+  },
+  "dc-event-baseline": {
+    "event": {
+      "id": "dc-event-baseline",
+      "title": "【基线挖掘】交换机配置共性与候选规则",
+      "responseTitle": "处置中",
+      "prompt": "帮我自动挖掘一下西三旗DC的黄金基线，看看现网有哪些不合规？",
+      "intent": "正在分析现网设备配置与角色共性，当前阶段为“黄金基线挖掘”，任务进度24%。后续将提取黄金基线候选规则并汇总偏离项，生成报告后请确认适用范围与采纳建议。"
+    },
+    "phase": "running",
+    "motion": {
+      "enabled": false
+    },
+    "steps": [
+      {
+        "id": "intent",
+        "title": "意图分析",
+        "completed": true,
+        "artifactId": "analysis-range"
+      },
+      {
+        "id": "restore",
+        "title": "设备还原",
+        "completed": true
+      },
+      {
+        "id": "baseline",
+        "title": "黄金基线挖掘",
+        "runningText": "黄金基线挖掘 · 24%",
+        "artifactId": "task-record"
+      },
+      {
+        "id": "report",
+        "title": "生成报告"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "analysis-range",
+        "title": "分析范围",
+        "kind": "ordinary",
+        "surface": "plain",
+        "loadingStage": "content",
+        "content": {
+          "type": "text",
+          "text": "西三旗 DC｜核心区、外联区、业务1区、业务2区｜交换机。重点关注一致性处于 95%～99.9% 的配置规则。"
+        }
+      },
+      {
+        "id": "task-record",
+        "title": "关联任务进度",
+        "kind": "table",
+        "surface": "plain",
+        "loadingStage": "content",
+        "content": {
+          "type": "table",
+          "columns": [
+            {
+              "key": "scope",
+              "title": "执行范围"
+            },
+            {
+              "key": "status",
+              "title": "任务状态"
+            },
+            {
+              "key": "phase",
+              "title": "当前阶段"
+            },
+            {
+              "key": "progress",
+              "title": "进度"
+            }
+          ],
+          "rows": [
+            {
+              "scope": "西三旗DC",
+              "status": "处置中",
+              "phase": "黄金基线挖掘",
+              "progress": "24%"
+            }
+          ]
+        }
+      }
+    ],
+    "activeIndex": 2
+  },
+  "dc-event-live-waigaoqiao-bgp": {
+    "event": {
+      "id": "dc-event-live-waigaoqiao-bgp",
+      "title": "【故障治理】外高桥DC 出口 BGP 邻居中断",
+      "prompt": "请排查外高桥DC 主出口 BGP 邻居中断的原因，恢复后核对业务路由。",
+      "intent": "核对邻居状态、互联口两端记录和路由变化，再用恢复后的邻居状态与前缀数量交叉验证。",
+      "summary": "主出口 BGP 邻居中断，正在定位受影响的互联链路。随后将核对接口记录和业务前缀，确定处置范围。"
+    },
+    "demoExecution": true,
+    "phase": "running",
+    "activeIndex": 0,
+    "steps": [
+      {
+        "id": "wgq-bgp-alert",
+        "title": "定位出口邻居中断",
+        "runningText": "核对出口设备的邻居告警，确认中断时间、受影响的对等体和业务前缀范围。",
+        "description": "主出口邻居由 Established 转为 Idle，该邻居原通告的 12 条业务前缀撤回。",
+        "artifactIds": [
+          "wgq-bgp-alert-record"
+        ]
+      },
+      {
+        "id": "wgq-bgp-diagnose",
+        "title": "核对互联口与维护记录",
+        "runningText": "正在对齐互联口两端的接口事件、对端维护记录和 BGP 会话信息。",
+        "description": "对端互联口在维护后仍处于关闭状态，本端同时记录链路 Down，BGP 配置未发生变更。",
+        "artifactIds": [
+          "wgq-bgp-diagnostics"
+        ]
+      },
+      {
+        "id": "wgq-bgp-mitigate",
+        "title": "恢复互联口并核对邻居重建",
+        "runningText": "正在处理受影响的互联口，并等待对端接口状态与邻居会话回执。",
+        "description": "维护记录确认对端互联口已恢复，两端链路 Up。BGP 会话重建并重新接收业务前缀。",
+        "artifactIds": [
+          "wgq-bgp-change-record"
+        ]
+      },
+      {
+        "id": "wgq-bgp-verify",
+        "title": "验证邻居与业务前缀",
+        "runningText": "正在核对邻居稳定性、接收前缀数和出口可达性。",
+        "description": "连续三个采样周期内邻居保持 Established，全部 12 条业务前缀恢复，主出口业务探测可达。",
+        "artifactIds": [
+          "wgq-bgp-recovery-report"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "wgq-bgp-alert-record",
+        "title": "外高桥 BGP 告警记录",
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "监测范围",
+              "value": "外高桥DC · 主出口"
+            },
+            {
+              "label": "告警时间",
+              "value": "2026/11/16 15:35:20"
+            },
+            {
+              "label": "邻居状态",
+              "value": "Established → Idle"
+            },
+            {
+              "label": "路由变化",
+              "value": "来自该邻居的 12 条业务前缀撤回"
+            }
+          ]
+        }
+      },
+      {
+        "id": "wgq-bgp-diagnostics",
+        "title": "BGP 中断关联分析",
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "关联对象",
+              "value": "主出口点对点互联"
+            },
+            {
+              "label": "本端接口",
+              "value": "链路 Down"
+            },
+            {
+              "label": "对端维护记录",
+              "value": "互联口维护后尚未恢复"
+            },
+            {
+              "label": "BGP 配置核对",
+              "value": "两端邻居配置无变更"
+            }
+          ]
+        }
+      },
+      {
+        "id": "wgq-bgp-change-record",
+        "title": "互联口与邻居恢复记录",
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "处置对象",
+              "value": "主出口对端互联口"
+            },
+            {
+              "label": "处置回执",
+              "value": "对端维护记录已确认互联口恢复"
+            },
+            {
+              "label": "链路核对",
+              "value": "两端接口均为 Up"
+            },
+            {
+              "label": "邻居重建",
+              "value": "会话状态转为 Established"
+            }
+          ]
+        }
+      },
+      {
+        "id": "wgq-bgp-recovery-report",
+        "title": "外高桥DC BGP 邻居恢复验证报告",
+        "kind": "report",
+        "surface": "plain",
+        "content": {
+          "type": "table",
+          "columns": [
+            {
+              "key": "item",
+              "title": "验证项"
+            },
+            {
+              "key": "before",
+              "title": "处置前"
+            },
+            {
+              "key": "after",
+              "title": "恢复验证"
+            },
+            {
+              "key": "result",
+              "title": "结论"
+            }
+          ],
+          "rows": [
+            {
+              "item": "邻居状态",
+              "before": "Idle",
+              "after": "连续三个采样周期保持 Established",
+              "result": "邻居已稳定"
+            },
+            {
+              "item": "该邻居的业务前缀",
+              "before": "0 条",
+              "after": "12 / 12 条恢复",
+              "result": "与中断前一致"
+            },
+            {
+              "item": "主出口探测",
+              "before": "经该邻居的探测路径不可达",
+              "after": "经恢复的主出口路径可达",
+              "result": "转发恢复"
+            }
+          ]
+        },
+        "artifactType": "report",
+        "summary": "对端互联口恢复后，BGP 邻居重新进入 Established，12 条业务前缀全部恢复。连续三个采样周期邻居稳定，主出口业务探测可达。"
+      }
+    ],
+    "finalArtifactId": "wgq-bgp-recovery-report",
+    "completeBehavior": "collapsed",
+    "executionResult": {
+      "taskId": "demo-fault-bgp-recovery-running",
+      "summary": "对端互联口恢复后，BGP 邻居重新进入 Established，12 条业务前缀全部恢复。连续三个采样周期邻居稳定，主出口业务探测可达。"
+    }
+  }
+}
