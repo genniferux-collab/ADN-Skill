@@ -1,3 +1,4 @@
+const {isAttentionStatus}=require('../src/attention-status.cjs');
 const fs=require('fs'),path=require('path');
 const {validateExperience}=require('../src/event-experience.js');
 
@@ -65,7 +66,7 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
   }
   if(cap.pairMetric){const p=cap.pairMetric,keys=['total','verification','analyzing','processing','queued','paused','completed'];need(keys.includes(p.primary)&&keys.includes(p.secondary)&&nonempty(p.note),'pairMetric 需要有效统计字段及原项目配对说明');}
  }
- if(c.attentionTabs!==undefined){const tabs=array(c.attentionTabs,'attentionTabs');need(tabs.length>=2&&tabs.length<=4,'attentionTabs 支持 2–4 项');for(const tab of tabs){need(nonempty(tab.label),'关注页签 label 不能为空');if(tab.snapshotCount!==undefined)need(c.runtime?.demo===true&&nonempty(c.designReference?.url)&&Number.isInteger(tab.snapshotCount)&&tab.snapshotCount>=0,'snapshotCount 仅接受有设计来源的非负整数演示快照');need(Array.isArray(tab.statuses)&&tab.statuses.length>0&&tab.statuses.every(s=>statuses.has(s)),'关注页签 statuses 必须引用已映射状态');}}
+ if(c.attentionTabs!==undefined){const tabs=array(c.attentionTabs,'attentionTabs');need(tabs.length>=2&&tabs.length<=4,'attentionTabs 支持 2–4 项');for(const tab of tabs){need(nonempty(tab.label),'关注页签 label 不能为空');if(tab.snapshotCount!==undefined)need(c.runtime?.demo===true&&nonempty(c.designReference?.url)&&Number.isInteger(tab.snapshotCount)&&tab.snapshotCount>=0,'snapshotCount 仅接受有设计来源的非负整数演示快照');need(Array.isArray(tab.statuses)&&tab.statuses.length>0&&tab.statuses.every(s=>statuses.has(s)||isAttentionStatus(s)),'关注页签 statuses 必须引用已映射状态');}}
  const homeIds=new Set(c.homeCardIds||caps.slice(0,1).map(cap=>cap.id));
  if(c.attentionEvents!==undefined){
   const events=array(c.attentionEvents,'attentionEvents'),taskIds=new Set(tasks.map(task=>task.id));unique(events,'id','关注事件');
@@ -73,7 +74,8 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
    if(!event||typeof event!=='object'||Array.isArray(event)){need(false,'关注事件必须是对象');continue;}
    need(nonempty(event.title)&&typeof event.detail==='string','关注事件需要原文标题和描述');
    if(event.cardDescription!==undefined)need(nonempty(event.cardDescription),'关注事件 cardDescription 必须为非空文本');
-   need(['manual','processing','queued','paused','closed'].includes(event.status)&&Number.isFinite(event.updatedAt),'关注事件状态或时间无效');
+   need(isAttentionStatus(event.status)&&Number.isFinite(event.updatedAt),'关注事件状态或时间无效');
+   if(event.badgeLabel!==undefined)need(typeof event.badgeLabel==='string','关注事件 badgeLabel 必须为文本');
    need(Array.isArray(event.capabilityIds)&&event.capabilityIds.length>0&&event.capabilityIds.every(id=>capIds.has(id)),'关注事件需引用已有能力');
    need(Array.isArray(event.taskIds)&&new Set(event.taskIds).size===event.taskIds.length&&event.taskIds.every(id=>taskIds.has(id)),'关注事件 taskIds 必须引用已有且不重复的任务');
    need(event.objectId==null||objIds.has(event.objectId),'关注事件引用未知对象');

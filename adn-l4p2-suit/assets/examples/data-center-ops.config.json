@@ -387,7 +387,6 @@
       ],
       "status": "manual",
       "rawStatus": "awaiting-review",
-      "statusLabel": "待人工核验",
       "updatedAt": 1794814474555,
       "cardDescription": "故障处置的记录进度为 100%，仍待人工审阅故障分析与处置结果。人工核验完成后再继续处理。"
     },
@@ -460,7 +459,6 @@
       ],
       "status": "manual",
       "rawStatus": "awaiting-review",
-      "statusLabel": "待人工核验",
       "updatedAt": 1794814534555
     },
     {

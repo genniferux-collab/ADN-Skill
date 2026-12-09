@@ -22,7 +22,7 @@ for(const [field,asset] of [
     ['Aico welcome logo.light','./assets/uploads/pixso-ai-welcome/brand-light.svg'],
   ]:[]),
   ['map.background',config.map.background],
-  ...['fault.svg','event-review.svg','event-processing.svg','pin.svg'].map(name=>['Light sidebar icon','./assets/uploads/pixso-home-light/'+name]),
+  ...['fault.svg','event-manual.svg','event-review.svg','event-processing.svg','pin.svg'].map(name=>['Light sidebar icon','./assets/uploads/pixso-home-light/'+name]),
   ...config.capabilities.map(cap=>['capabilities.homeMetric.artwork',cap.homeMetric?.artwork]),
   ...config.summaryMetrics.map(metric=>['summaryMetrics.artwork',metric.artwork]),
   ...config.summaryMetrics.map(metric=>['summaryMetrics.artworkDark',metric.artworkDark]),

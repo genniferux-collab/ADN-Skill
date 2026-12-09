@@ -1,3 +1,5 @@
+import {eventStates,isAttentionStatus} from './attention-status.cjs';
+
 // Domain-neutral task ledger. Presentation groups are mapped by the business configuration.
 export function groupFor(config,status){for(const [group,states] of Object.entries(config.stateGroups))if(states.includes(status))return group;return status==='cancelled'?'cancelled':'processing';}
 export function executionStateFor(config, status) {
@@ -77,7 +79,7 @@ export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=con
   };
 
   const eventStatuses = {review: 'manual', running: 'processing', queued: 'queued', paused: 'paused'};
-  const eventOrder = {manual: 0, processing: 1, closed: 1, queued: 2, paused: 2};
+  const byEventState = (a,b) => eventStates[a.status].order - eventStates[b.status].order || byRecentUpdate(a,b);
   const waitingLabels = {queued: '待执行', paused: '已暂停'};
   let events = tasks.filter(task => stateOf(task) !== 'completed' && task.attention !== false).map(task => {
     const status = eventStatuses[stateOf(task)];
@@ -88,7 +90,7 @@ export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=con
       reviewLabel, statusLabel: reviewLabel || (waitingLabels[status] && (config.statusLabels[task.status] || waitingLabels[status])),
       status, rawStatus: task.status, updatedAt: task.updatedAt
     };
-  }).sort((a, b) => eventOrder[a.status] - eventOrder[b.status] || byRecentUpdate(a, b));
+  }).sort(byEventState);
   if(Array.isArray(rawEvents))events=rawEvents.filter(event=>{
     if(event.updatedAt<cutoff||event.updatedAt>now)return false;
     if(event.status!=='closed')return true;
@@ -96,9 +98,10 @@ export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=con
     return example?.phase==='complete'&&example.autoplay===true||example?.phase==='running'&&example.demoExecution===true;
   }).map(event=>({
     ...event,centerId:event.objectId||null,location:event.location||config.objects.find(object=>object.id===event.objectId)?.name||config.labels.allObjects,
-    statusLabel:event.statusLabel||({manual:'待人工核验',queued:'待执行',paused:'已暂停'})[event.status]||null,
+    statusLabel:eventStates[event.status].label,
+    badgeLabel:typeof event.badgeLabel==='string'?event.badgeLabel.trim():null,
     rawStatus:event.rawStatus||event.status,
-  })).sort((a,b)=>eventOrder[a.status]-eventOrder[b.status]||byRecentUpdate(a,b));
+  })).sort(byEventState);
 
   const centers = {};
   for (const object of config.objects) {
@@ -127,7 +130,7 @@ export function assertTaskLedger(config,tasks){
 export function assertAttentionLedger(config,events,tasks){
  if(!Array.isArray(events))throw Error('关注事件必须是数组');
  const ids=new Set(),taskIds=new Set(tasks.map(t=>t.id)),caps=new Set(config.capabilities.map(c=>c.id)),objects=new Set(config.objects.map(o=>o.id));
- for(const event of events){if(!event||typeof event.id!=='string'||!event.id||ids.has(event.id)||typeof event.title!=='string'||!event.title||!['manual','processing','queued','paused','closed'].includes(event.status)||!Number.isFinite(event.updatedAt)||!Array.isArray(event.taskIds)||new Set(event.taskIds).size!==event.taskIds.length||event.taskIds.some(id=>!taskIds.has(id))||!Array.isArray(event.capabilityIds)||!event.capabilityIds.length||event.capabilityIds.some(id=>!caps.has(id))||(event.objectId!=null&&!objects.has(event.objectId)))throw Error('关注事件字段或关联引用无效');ids.add(event.id);}
+ for(const event of events){if(!event||typeof event.id!=='string'||!event.id||ids.has(event.id)||typeof event.title!=='string'||!event.title||!isAttentionStatus(event.status)||!Number.isFinite(event.updatedAt)||!Array.isArray(event.taskIds)||new Set(event.taskIds).size!==event.taskIds.length||event.taskIds.some(id=>!taskIds.has(id))||!Array.isArray(event.capabilityIds)||!event.capabilityIds.length||event.capabilityIds.some(id=>!caps.has(id))||(event.objectId!=null&&!objects.has(event.objectId)))throw Error('关注事件字段或关联引用无效');ids.add(event.id);}
  return events;
 }
 

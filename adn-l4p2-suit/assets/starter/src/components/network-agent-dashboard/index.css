@@ -1086,19 +1086,16 @@
   height:0.375rem;
   flex:none;
   border-radius:50%;
-  background:var(--adn-home-queued)
+  background:var(--event-status-color)
 }
-.fabric-home-event[data-event-status="manual"] .fabric-home-event-review-state::before {
-  background:var(--adn-home-review)
+.fabric-home-event-head .fabric-home-native-icon.event-status{
+  background:var(--event-status-color)
 }
-.fabric-home-event[data-event-status="processing"] .fabric-home-event-review-state::before {
-  background:var(--adn-home-running)
-}
-.fabric-home-event[data-event-status="closed"] .fabric-home-event-review-state::before {
-  background:var(--adn-home-completed)
-}
-.fabric-home-event[data-event-status="paused"] .fabric-home-event-review-state::before {
-  background:var(--adn-home-paused)
+.fabric-home-event-state-glyph{
+  flex:none;
+  width:var(--adn-home-icon-size);
+  height:var(--adn-home-icon-size);
+  color:var(--event-status-color)
 }
 .fabric-home-event.is-map-focused {
   background:var(--fabric-home-card)

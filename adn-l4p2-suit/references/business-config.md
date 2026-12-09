@@ -119,8 +119,8 @@
 
 ## 独立关注事件与数据中心四卡
 
-`attentionEvents[]` 每项含 `id / title / detail / status / updatedAt / taskIds / capabilityIds / objectId`；关联任务可为零到多条，引用须属于已声明能力。显式空数组表示无事件。旧配置省略字段时沿用任务派生卡及任务摘要，`task.attention: false` 只过滤该派生展示。闭环后的可见性及来源语义见[页面联动](page-linking.md#演示与真实来源)。
+`attentionEvents[]` 每项含 `id / title / detail / status / updatedAt / taskIds / capabilityIds / objectId`；`status` 控制事件分组和状态图标，取值见[事件状态](home-modules/attention.md#可配状态的颜色与标识)。可选 `badgeLabel` 自定义卡片右上角的补充文案，圆点沿用状态图标色。卡片默认省略角标，只有明确设置非空文案时才展示。关联任务可为零到多条，引用须属于已声明能力。显式空数组表示无事件。旧配置省略字段时沿用任务派生卡及任务摘要，`task.attention: false` 只过滤该派生展示。闭环后的可见性及来源语义见[页面联动](page-linking.md#演示与真实来源)。
 
-`cardDescription` 是可选的非空首页文案，缺省使用 `detail`，详情保留来源正文。写作和两行验收见[关注卡文案](home-modules/attention.md#生成事件卡描述)。数据中心默认页签为全部／待您接管／处置中。`attentionTabs[].statuses` 引用已映射状态；`snapshotCount` 仅用于有设计来源的独立演示计数。
+`cardDescription` 是可选的非空首页文案，缺省使用 `detail`，详情保留来源正文。写作和两行验收见[关注卡文案](home-modules/attention.md#生成事件卡描述)。数据中心默认页签为全部／待您接管／处置中。`attentionTabs[].statuses` 可引用任务的已映射状态或事件状态；`snapshotCount` 仅用于有设计来源的独立演示计数。
 
 [数据中心四卡示例](../assets/examples/data-center-four-cards.config.json)复用同一业务台账，将 UC2 黄金基线挖掘单列为能力，用独立时间戳测试不同周期。四卡使用 C04 简洁布局；综合与逐卡选择读取各自的范围配置及事件。

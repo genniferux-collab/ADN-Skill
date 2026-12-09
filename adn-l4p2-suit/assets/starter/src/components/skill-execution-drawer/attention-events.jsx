@@ -1,3 +1,4 @@
+import {eventStates} from '../../attention-status.cjs';
 import {useState} from 'react';
 import {Button,Empty,Input} from 'antd';
 import {Icon} from '../../../assets/shared/icon.jsx';
@@ -7,10 +8,8 @@ import {dateText} from './index.jsx';
 import {navigateHorizontalTabs} from '../../lib/horizontal-tabs.js';
 import './table-layout.css';
 
-const statusText={manual:'待人工核验',processing:'处置中',queued:'待执行',paused:'已暂停'};
-
 export function matchesAttentionTab(event,tab){
- return tab.statuses?tab.statuses.includes(event.rawStatus):!tab.filter||event.status===tab.filter;
+ return tab.statuses?(tab.statuses.includes(event.rawStatus)||tab.statuses.includes(event.status)):!tab.filter||event.status===tab.filter;
 }
 
 export default function AttentionEventsDrawer({events,tabs,initialTab,onOpen,onClose,returnFocusRef}){
@@ -29,7 +28,7 @@ export default function AttentionEventsDrawer({events,tabs,initialTab,onOpen,onC
    <div className="skill-task-title-cell"><button type="button" className="skill-task-name attention-event-link" title={value} onClick={()=>onOpen(event)}>{value}</button></div>},
   {title:'关联范围',dataIndex:'location',key:'location',width:'12rem',sorter:compare('location')},
   {title:'事件状态',dataIndex:'status',key:'status',width:'9rem',render:(value,event)=>
-   <span className={'skill-task-state '+value}><i aria-hidden="true"/>{event.statusLabel||statusText[value]||'—'}</span>},
+   <span className="skill-task-state"><i style={{background:'var(--'+eventStates[value].tone+')'}} aria-hidden="true"/>{eventStates[value].label}</span>},
   {title:'更新时间',dataIndex:'updatedAt',key:'updatedAt',width:'10rem',sorter:(a,b)=>a.updatedAt-b.updatedAt,render:dateText},
   {title:'操作',key:'action',width:'4.5rem',render:(_,event)=>
    <button type="button" className="skill-task-action attention-event-link" aria-label={'查看事件：'+event.title} onClick={()=>onOpen(event)}><Icon name="eye" size="0.875rem"/></button>},

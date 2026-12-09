@@ -1,3 +1,5 @@
+import {eventStates} from '../../attention-status.cjs';
+import {Icon} from '../../../assets/shared/icon.jsx';
 import config from "../../business-config.js";
 import { Tooltip, Select, Modal, Button } from "antd";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -45,21 +47,7 @@ const waitingLabels = [{
   id: "paused",
   label: "已暂停"
 }];
-const eventIcons = {
-  manual: `${assetRoot}manual.svg`,
-  processing: `${assetRoot}robot.svg`,
-  queued: "./assets/uploads/pixso-site-tips/icons/timer.svg",
-  paused: "./assets/uploads/pixso-site-tips/icons/timer.svg",
-  closed: "./assets/event-framework/icons/step-done.svg"
-};
 const lightAssetRoot = './assets/uploads/pixso-home-light/';
-const lightEventIcons = {
-  manual: lightAssetRoot + 'event-review.svg',
-  processing: lightAssetRoot + 'event-processing.svg',
-  queued: lightAssetRoot + 'event-processing.svg',
-  paused: eventIcons.paused,
-  closed: "./assets/event-framework/icons/step-done-light.svg"
-};
 const periods = config.periods.map(p => ({
   label: p.label,
   value: p.label
@@ -228,7 +216,7 @@ export default function DataCenterNetworkAgent({
         <div className="fabric-home-events" id="fabric-home-events" ref={eventsRef} role="tabpanel" aria-labelledby={`fabric-home-tab-${activeTab}`}>
           {!filtered.length && <div className="cockpit-empty-state">{config.designReference ? "暂无数据" : "当前范围内暂无待关注事件"}</div>}
           {filtered.map(event => <button className={`fabric-home-event${event.status === "manual" ? " is-priority" : ""}${focusedEventId === event.id ? " is-map-focused" : ""}`} type="button" key={event.id} data-event-id={event.id} data-task-id={event.taskIds?.[0] || event.id} data-center-id={event.centerId || "all"} data-event-status={event.status} onMouseEnter={() => onFocusEvent?.(event)} onMouseLeave={() => onBlurEvent?.(event)} onFocus={() => onFocusEvent?.(event)} onBlur={() => onBlurEvent?.(event)} onClick={() => openAttentionEvent(event)}>
-            <div className="fabric-home-event-head">{isDark ? <img src={eventIcons[event.status]} alt="" /> : <NativeIcon src={lightEventIcons[event.status]} tone={event.status} />}<b title={event.title}>{event.title}</b>{event.statusLabel && <span className="fabric-home-event-review-state">{event.statusLabel}</span>}</div>
+            <AttentionEventHeading event={event} isDark={isDark} />
             <p className="fabric-home-event-body">{event.location && <><span className="fabric-home-location"><img src={`${isDark ? assetRoot : lightAssetRoot}pin.svg`} alt="" />{event.location}</span>{"  "}</>}{typeof event.cardDescription === "string" && event.cardDescription.trim() ? event.cardDescription : event.detail}</p>
           </button>)}
         </div>
@@ -245,7 +233,7 @@ export default function DataCenterNetworkAgent({
       });
       summaryReturnFocus.current = null;
     }} footer={null} width={560}>
-      {selectedAttentionEvent && <div className="adn-home-event-detail"><p>{selectedAttentionEvent.detail}</p><dl><div><dt>关联对象</dt><dd>{selectedAttentionEvent.location}</dd></div><div><dt>事件状态</dt><dd>{selectedAttentionEvent.statusLabel || "处置中"}</dd></div></dl><h3>关联任务（{selectedAttentionEvent.taskIds.length}）</h3>{selectedAttentionEvent.taskIds.length ? <div className="adn-home-related-tasks">{selectedAttentionEvent.taskIds.map(id => {
+      {selectedAttentionEvent && <div className="adn-home-event-detail"><p>{selectedAttentionEvent.detail}</p><dl><div><dt>关联对象</dt><dd>{selectedAttentionEvent.location}</dd></div><div><dt>事件状态</dt><dd>{eventStates[selectedAttentionEvent.status].label}</dd></div></dl><h3>关联任务（{selectedAttentionEvent.taskIds.length}）</h3>{selectedAttentionEvent.taskIds.length ? <div className="adn-home-related-tasks">{selectedAttentionEvent.taskIds.map(id => {
             const task = taskLedger.find(t => t.id === id);
             return <Button type="link" key={id} disabled={!task} onClick={() => {
               closeAttentionEvent();
@@ -268,6 +256,17 @@ function CapabilityIcon({
     isDark
   } = useApp();
   return !isDark && glyph === 'fault' ? <NativeIcon src={lightAssetRoot + 'fault.svg'} tone="capability" /> : <img src={`${assetRoot}${glyph}.svg`} alt="" />;
+}
+function AttentionEventHeading({event,isDark}) {
+  const state=eventStates[event.status];
+  const asset=isDark?state.dark:state.light;
+  const source=asset&&(!asset.startsWith('./')?'./assets/uploads/'+asset:asset);
+  return <div className="fabric-home-event-head" style={{'--event-status-color':'var(--'+state.tone+')'}}>
+    {!source?<Icon name="circle-x" size="1rem" className="fabric-home-event-state-glyph"/>
+      :<NativeIcon src={source} tone="event-status"/>}
+    <b title={event.title}>{event.title}</b>
+    {event.badgeLabel&&<span className="fabric-home-event-review-state">{event.badgeLabel}</span>}
+  </div>;
 }
 function NativeIcon({
   src,
