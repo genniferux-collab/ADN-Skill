@@ -22,12 +22,12 @@
 | 标题文字hover | ck-text-hover → interactive-link-hover | brand-20 | brand-40 |
 | 链接 | ck-link → interactive-link | brand-30 | brand-50 |
 | 公共分割线 | ck-line → divider → color-border-separator | gray-05的15% | gray-10 |
-| 生成卡片内结论分割线 | color-border-separator-sbutle | gray-05的10% | gray-05 |
+| 生成卡片内结论分割线 | ck-line → color-border-separator（与标题分割线统一） | gray-05的15% | gray-10 |
 | 步骤/思考展开连线 | ck-step-connector | gray-60 | gray-20 |
 
 浅色画布卡片的 1px 实线描边绑定 `ck-line → divider → color-border-separator → gray-10`，贯穿卡片显示后的执行与完成阶段。浅色过程态的连线使用 `ck-process-border → gray-10`，当前执行步骤文字用 `ck-process-current → color-link`。输入轮廓沿用 `ck-process-violet / blue / rose / orange`。浅色过程画板复用通用 PreparingCanvas 的高度、柔光与中心星光。
 
-`sbutle`为ICT原始Token拼写，保留以兼容；不能因为拼写而悄悄创建另一套分割线语义。完成勾的色值固定到主要图标角色，不参与hover；其他交互反馈见components.md。
+`color-border-separator-sbutle` 为 ICT 原始 Token 拼写，仅保留兼容定义，不再用于生成卡片内结论分割线。完成勾的色值固定到主要图标角色，不参与hover；其他交互反馈见components.md。
 
 ## 3. 背景、填充与派生色
 

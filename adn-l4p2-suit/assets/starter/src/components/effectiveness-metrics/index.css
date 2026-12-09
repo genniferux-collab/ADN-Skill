@@ -444,7 +444,8 @@
 .effectiveness-category-bar>span {
   display:block;
   min-width:var(--spacing-1);
-  border-radius:var(--radius-xs)
+  border-radius:var(--radius-xs);
+  transition:opacity .18s ease,filter .18s ease
 }
 .effectiveness-category-chart ul {
   display:flex;
@@ -462,7 +463,18 @@
   display:flex;
   align-items:center;
   gap:var(--spacing-0-5);
-  white-space:nowrap
+  white-space:nowrap;
+  transition:opacity .18s ease,color .18s ease
+}
+.effectiveness-category-chart.has-active-segment .effectiveness-category-bar>span:not(.is-active) {
+  opacity:.22;
+  filter:saturate(.35)
+}
+.effectiveness-category-chart.has-active-segment li:not(.is-active) {
+  opacity:.35
+}
+.effectiveness-category-chart.has-active-segment li.is-active {
+  color:var(--adn-home-text)
 }
 .effectiveness-category-chart li i {
   width:var(--spacing-1);

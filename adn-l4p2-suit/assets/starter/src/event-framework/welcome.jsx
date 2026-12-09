@@ -28,15 +28,17 @@ const headerMenuItems=[
   {key:'favorites',label:'收藏列表'}
 ];
 
-export function LuiHeaderMenu({onAction}){
+export function LuiHeaderMenu({onAction,focused=false,onToggleFocus}){
   const app=useApp();
   const [open,setOpen]=useState(false);
   const handleAction=onAction||(app?.toast&&((label)=>app.toast(label+'入口尚未接入业务系统。')));
-  const items=handleAction?headerMenuItems:headerMenuItems.map(item=>({...item,disabled:true}));
+  const baseItems=handleAction?headerMenuItems:headerMenuItems.map(item=>({...item,disabled:true}));
+  const items=onToggleFocus?[{key:'fullscreen',label:focused?'退出全屏':'全屏'},...baseItems]:baseItems;
   return <Dropdown open={open} onOpenChange={setOpen} trigger={['click']} placement="bottomRight"
     getPopupContainer={trigger=>trigger.parentElement}
     overlayClassName="ck-landed-header-menu" menu={{items,onClick:({key})=>{
       setOpen(false);
+      if(key==='fullscreen'){onToggleFocus?.();return;}
       handleAction?.(headerMenuItems.find(item=>item.key===key).label);
     }}}>
     <button type="button" className="ck-landed-more" aria-label="LUI更多" aria-haspopup="menu" aria-expanded={open}>

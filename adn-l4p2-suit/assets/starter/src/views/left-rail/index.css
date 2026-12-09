@@ -41,11 +41,11 @@
   height:var(--adn-home-nav-hit-size);
   min-height:var(--adn-home-nav-hit-size);
   flex:none;
-  gap:var(--spacing-4);
+  gap:var(--spacing-3);
   padding:0 var(--spacing-4);
   border:0;
   border-radius:0;
-  color:var(--adn-home-nav-text);
+  color:var(--color-text-primary);
   background:transparent;
   white-space:nowrap;
   text-align:left;
@@ -64,7 +64,7 @@
   height:var(--adn-home-nav-assistant-size);
   flex:none
 }
-.stage-root:is([data-lui-preview="landed"],:has(.ck-panel-head [data-tool="history"]:not([inert] *,[hidden] *,[aria-hidden="true"] *))) .floating-navigation [data-navigation="history"] {
+.stage-root:is([data-lui-preview="landed"],:has(.ck-panel-head [data-tool="history"]:not([inert] *,[hidden] *,[aria-hidden="true"] *))) .floating-navigation :is([data-navigation="history"],[data-navigation="chat"]) {
   display:none
 }
 .floating-navigation .shell-linear-icon {
@@ -74,7 +74,7 @@
   width:var(--adn-home-nav-icon-size);
   height:var(--adn-home-nav-icon-size);
   flex:none;
-  background:currentColor;
+  background:var(--color-icon-primary);
   mask:var(--navigation-icon) center/contain no-repeat;
   -webkit-mask:var(--navigation-icon) center/contain no-repeat
 }
@@ -107,17 +107,83 @@
   pointer-events:none
 }
 .stage-root.pc-layout .floating-navigation .shell-rail-item.active {
-  color:var(--adn-home-nav-selected-text)
+  color:var(--color-text-primary)
 }
 .stage-root.pc-layout .floating-navigation .shell-rail-item.active::before {
   display:block;
   background:var(--adn-home-nav-selected-fill)
 }
+html.dark .stage-root.pc-layout .floating-navigation .shell-rail-item.active>.shell-linear-icon {
+  background:var(--color-icon-inverse)
+}
 html:not(.dark) .stage-root.pc-layout .floating-navigation .shell-rail-item.active {
   color:var(--color-icon-hover)
 }
+html:not(.dark) .stage-root.pc-layout .floating-navigation .shell-rail-item.active>.shell-linear-icon {
+  background:var(--color-icon-hover)
+}
 .stage-root.pc-layout .floating-navigation .shell-rail-item:not(.active):hover::before,.stage-root.pc-layout .floating-navigation .shell-assistant-button:hover::before {
   background:var(--adn-home-nav-hover)
+}
+.stage-root.pc-layout .floating-navigation.is-expanded .shell-rail-item[data-navigation="history"],
+html:not(.dark) .stage-root.pc-layout .floating-navigation.is-expanded .shell-rail-item[data-navigation="history"].active {
+  height:2rem;
+  min-height:2rem;
+  margin-top:var(--spacing-1);
+  padding:0 var(--spacing-4);
+  gap:0;
+  font-size:var(--font-size-md);
+  color:var(--color-text-secondary);
+  cursor:default
+}
+.stage-root.pc-layout .floating-navigation.is-expanded .shell-rail-item[data-navigation="history"]::before,
+.stage-root.pc-layout .floating-navigation.is-expanded .shell-rail-item[data-navigation="history"]:hover::before {
+  background:transparent
+}
+.floating-navigation.is-expanded .shell-rail-item[data-navigation="history"]>.shell-linear-icon {
+  display:none
+}
+.floating-navigation .floating-nav-history {
+  display:flex;
+  flex-direction:column;
+  gap:var(--spacing-0-5);
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  padding:0 var(--spacing-1-5) var(--spacing-2);
+}
+.floating-navigation .floating-nav-history-item {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:2.25rem;
+  line-height:2.25rem;
+  padding:0 var(--spacing-2-5);
+  border:0;
+  border-radius:var(--radius-lg);
+  background:transparent;
+  color:var(--adn-home-text);
+  font-size:var(--font-size-md);
+  font-weight:var(--adn-home-weight-body);
+  text-align:left;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+.floating-navigation .floating-nav-history-item:hover {
+  background:var(--adn-home-nav-hover);
+  color:var(--adn-home-text);
+}
+.floating-navigation .floating-nav-history-item.is-current {
+  background:var(--adn-home-nav-selected-fill);
+  color:var(--color-text-primary);
+  font-weight:var(--adn-home-weight-title);
+}
+html:not(.dark) .floating-navigation .floating-nav-history-item.is-current {
+  color:var(--adn-home-nav-selected-text);
 }
 .stage-root.pc-layout .floating-navigation .floating-nav-toggle {
   margin-top:auto

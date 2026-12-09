@@ -1,7 +1,7 @@
 {
   "attention-demo-fault-running-0": {
     "event": {
-      "title": "【故障治理】网络故障影响分析与处置任务",
+      "title": "网络故障影响分析与处置任务",
       "prompt": "用户提交信秒贷申请出现概率性失败",
       "summary": "故障设备发生在Spine7，丢包数为377619，丢包原因为下行选路失败，报文丢弃。",
       "id": "attention-demo-fault-running-0",
@@ -182,7 +182,7 @@
   "attention-demo-fault-state-running": {
     "event": {
       "id": "attention-demo-fault-state-running",
-      "title": "【故障治理·演示】网络故障影响分析与处置任务",
+      "title": "网络故障影响分析与处置任务（演示）",
       "responseTitle": "处置中",
       "intent": "正在分析外高桥DC的故障影响。先对齐异常时间窗和关联记录，再核对受影响的业务与网络路径。"
     },
@@ -285,7 +285,7 @@
   "dc-event-inspection": {
     "event": {
       "id": "dc-event-inspection",
-      "title": "【周期检查】核心区交换机配置检查任务",
+      "title": "核心区交换机配置检查任务",
       "responseTitle": "待人工核验",
       "summary": "已检查76台设备，核验24条适用规则，2台设备未通过检查。检查报告已生成，当前等待人工审阅，请查看不合规详情、影响说明与修复建议，确认后继续处置。",
       "intent": "结合核心区交换机的现网配置和适用基线，核对检查结果，并汇总需要人工审阅的不合规项。"
@@ -520,7 +520,7 @@
   "dc-event-baseline": {
     "event": {
       "id": "dc-event-baseline",
-      "title": "【基线挖掘】交换机配置共性与候选规则",
+      "title": "交换机配置共性与候选规则",
       "responseTitle": "处置中",
       "prompt": "帮我自动挖掘一下西三旗DC的黄金基线，看看现网有哪些不合规？",
       "intent": "正在分析现网设备配置与角色共性，当前阶段为“黄金基线挖掘”，任务进度24%。后续将提取黄金基线候选规则并汇总偏离项，生成报告后请确认适用范围与采纳建议。"
@@ -606,7 +606,7 @@
   "dc-event-live-waigaoqiao-bgp": {
     "event": {
       "id": "dc-event-live-waigaoqiao-bgp",
-      "title": "【故障治理】外高桥DC 出口 BGP 邻居中断",
+      "title": "外高桥DC 出口 BGP 邻居中断",
       "prompt": "请排查外高桥DC 主出口 BGP 邻居中断的原因，恢复后核对业务路由。",
       "intent": "核对邻居状态、互联口两端记录和路由变化，再用恢复后的邻居状态与前缀数量交叉验证。",
       "summary": "主出口 BGP 邻居中断，正在定位受影响的互联链路。随后将核对接口记录和业务前缀，确定处置范围。"

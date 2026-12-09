@@ -33,6 +33,8 @@ node ./cockpit-demo/scripts/build.cjs
 # 5. 本地预览与环境体检
 node ./cockpit-demo/scripts/preview.cjs
 node "<skill-dir>/scripts/doctor.cjs"
+# 提示：老项目若尚未内置 inspect-config / patch-config / upsert-case / verify-build，可直接调用
+#       "<skill-dir>/scripts/<脚本>.cjs" 并传入目标项目或配置文件路径；若 node 不在 PATH，使用本机 node 绝对路径。
 ```
 
 ## 二、低 Token 与修改红线（MANDATORY）
@@ -57,7 +59,7 @@ node "<skill-dir>/scripts/doctor.cjs"
 | 找组件/样式文件路径与脚本命令 | [源码与样式精准定位表](references/quick-map.md) |
 | 首页侧栏、中台、任务卡、待关注、沙盘 | [首页指南](references/home-guide.md#首页模块索引)（再直达对应 1 篇子模块） |
 | 事件详情、步骤加载、产物胶囊、结果卡 | [详情指南](references/detail-guide.md#按改动读取) |
-| 数据口径、点击/提交/返回联动、真实来源 | [页面联动](references/page-linking.md) · [业务配置](references/business-config.md) |
+| 数据口径、点击/提交/返回联动、真实来源与后端适配 | [页面联动](references/page-linking.md) · [业务配置](references/business-config.md) · [交互与接入](references/interactions.md) |
 | 导航、欢迎页、输入框、字体、Token 与主题 | [公共规范](references/shared-spec.md) · [设计 Token](references/design-tokens.md) |
 | 视觉与交互回归检查 | [验收清单](references/acceptance.md) |
 | 协作合并、精简构建与分发 | [运行与分发](references/runtime-and-distribution.md) |

@@ -3,7 +3,7 @@ import {useApp} from './context.jsx';
 import {businessShortcuts} from './command-experience.js';
 import {adapters} from './adapters.js';
 import {isTargetLui,previewSearch} from './lib/preview-search.js';
-import {HistoryTool} from './event-framework/welcome.jsx';
+import {HistoryTool,LuiHeaderMenu,WelcomeHeader,WelcomeTool} from './event-framework/welcome.jsx';
 import {detailPreviewMode,resolveDemoCase} from './author-demo.js';
 import DemoEventDetail from './demo-event-detail.jsx';
 import {ArtifactContent} from './event-detail.jsx';
@@ -15,16 +15,27 @@ import Icon from './event-framework/icon.jsx';
 import './command-detail.css';
 
 function RecordLayout({title,state,identity,active,onBack,left,right,composer}){
- const [full,setFull]=useState(false),leftScroll=useRef(null),rightScroll=useRef(null),root=useRef(null);
+ const [full,setFull]=useState(false),[luiFocus,setLuiFocus]=useState(false),leftScroll=useRef(null),rightScroll=useRef(null),root=useRef(null);
  const command=state==='command';
  const targetLui=isTargetLui();
- const {luiOpenRequest}=useApp();
- useEffect(()=>{setFull(false);},[luiOpenRequest]);
+ const {luiOpenRequest,startNewConversation}=useApp();
+ useEffect(()=>{setFull(false);setLuiFocus(false);},[luiOpenRequest]);
  useEffect(()=>{if(active)requestAnimationFrame(()=>root.current?.querySelector(command?'.ck-composer textarea,.ck-parameter-editor input':'.ck-panel-head button')?.focus({preventScroll:true}));},[active,command]);
- return <div className="ck-root suite-event-content" ref={root} data-detail-state={state} data-workspace-id={identity}><div className={'ck-event suite-record-workspace suite-command-workspace'+(full?' is-full':'')}>
-  <LuiPanel targetStyle={targetLui} label={command?'命令草稿面板':'请求记录面板'} scrollLabel="指令与请求内容滚动条" areaRef={leftScroll} composer={composer}
-   header={<LuiHeader title={title} onBack={onBack} backLabel="返回首页">{!targetLui&&<HistoryTool/>}</LuiHeader>}>{left}</LuiPanel>
-  <section className="ck-canvas" aria-label={command?'待发送详情画布':'请求详情画布'}><header className="ck-canvas-head"><h2>全景画布</h2><CanvasExpandButton full={full} onToggle={()=>setFull(value=>!value)}/></header><ScrollArea areaRef={rightScroll} label="请求详情画布滚动条">{right}</ScrollArea></section>
+ const toggleFocus=()=>setLuiFocus(value=>!value);
+ const closeLui=()=>{setLuiFocus(false);if(onBack)onBack();else setFull(true);};
+ const guideHeader=<WelcomeHeader onNewConversation={!targetLui?startNewConversation:undefined} focused={luiFocus} showHistory={!targetLui} onToggleFocus={toggleFocus} onClose={closeLui}/>;
+ return <div className="ck-root suite-event-content" ref={root} data-detail-state={state} data-workspace-id={identity}><div className={'ck-event suite-record-workspace suite-command-workspace'+(luiFocus?' is-lui-focus':'')+(full?' is-full':'')}>
+  <LuiPanel targetStyle={targetLui} guideHeader={guideHeader} label={command?'命令草稿面板':'请求记录面板'} scrollLabel="指令与请求内容滚动条" areaRef={leftScroll} composer={composer}
+   header={<LuiHeader title={title} onBack={onBack} backLabel="返回首页" showBack={targetLui}>
+    {targetLui?<LuiHeaderMenu focused={luiFocus} onToggleFocus={toggleFocus}/>:<div className="ck-landed-header-actions" role="group" aria-label="面板操作">
+     <WelcomeTool name="new-conversation" label="新建对话" onClick={startNewConversation}/>
+     <WelcomeTool name={luiFocus?'restore-lui':'expand-lui'} label={luiFocus?'缩小LUI面板':'全屏LUI面板'} pressed={luiFocus} src={luiFocus?'./assets/event-framework/welcome/restore-lui.svg':undefined} onClick={toggleFocus}/>
+     <HistoryTool/>
+     <LuiHeaderMenu/>
+     <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={closeLui}/>
+    </div>}
+   </LuiHeader>}>{left}</LuiPanel>
+  <section className="ck-canvas" aria-label={command?'待发送详情画布':'请求详情画布'} inert={luiFocus?'':undefined}><header className="ck-canvas-head"><h2>全景画布</h2><CanvasExpandButton full={full} onToggle={()=>setFull(value=>!value)}/></header><ScrollArea areaRef={rightScroll} label="请求详情画布滚动条">{right}</ScrollArea></section>
  </div></div>;
 }
 
@@ -56,6 +67,7 @@ export function RequestReceiptSession({taskId,active}){
     sourceSnapshot
     shortcuts={shortcuts}
     onBack={goCockpit}
+    onNewConversation={startNewConversation}
     onSubmit={submit}
     renderArtifact={artifact=><ArtifactContent artifact={artifact}/>}
    />
@@ -67,7 +79,7 @@ export function RequestReceiptSession({taskId,active}){
  return <RecordLayout title={task.title} state="request" identity={'request:'+task.id} active={active} onBack={goCockpit}
   left={<><div className="ck-user-message">{task.prompt||task.title}</div><article className="ck-generated suite-event-record" data-request-task-id={task.id}><span className="suite-business-status">{status}</span><h2>请求已记录</h2><p>{sourceNote}</p>{receipt?.attachments.length>0&&<p className="suite-record-note">附件：{receipt.attachments.map(file=>file.name).join('、')}{!receipt.integrated?'（仅保留本次选择，尚未上传）':''}</p>}<p className="suite-record-note">继续输入将创建新的请求。</p></article></>}
   right={<><section className="ck-artifact-card is-plain suite-record-card"><h2>请求摘要</h2><p className="suite-source-text">{task.prompt||task.title}</p><dl><div><dt>请求状态</dt><dd>{status}</dd></div><div><dt>执行范围</dt><dd>{task.scope||config.labels.allObjects}</dd></div><div><dt>任务阶段</dt><dd>{task.phase}</dd></div><div><dt>更新时间</dt><dd>{new Date(task.updatedAt).toLocaleString('zh-CN',{timeZone:config.runtime.timezone||'Asia/Shanghai'})}</dd></div></dl></section><section className="ck-artifact-card is-plain suite-record-card"><h2>业务产物</h2>{hasResult?<pre className="suite-source-json">{typeof task.result==='string'?task.result:JSON.stringify(task.result,null,2)}</pre>:<><p>暂无产物</p><p className="suite-empty-content">业务系统尚未提供处理步骤或结果。</p></>}</section></>}
-  composer={<Composer inlineCommands={isTargetLui()} active={active} shortcuts={shortcuts} onCommandSelect={(command,draft)=>openCommandDraft(command.id,draft)} onSubmit={submit}/>}/>;
+  composer={<Composer inlineCommands={isTargetLui()} active={active} shortcuts={shortcuts} onCommandSelect={isTargetLui()?undefined:(command,draft)=>openCommandDraft(command.id,draft)} onSubmit={submit}/>}/>;
 }
 
 // Keep unsent command editors and visited receipts mounted, independently of the homepage and events.

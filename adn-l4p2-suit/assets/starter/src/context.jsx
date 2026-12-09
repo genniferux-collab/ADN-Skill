@@ -77,6 +77,7 @@ const BusinessProvider = memo(function BusinessProvider({
   }, []);
   const [isDark, setIsDark] = useState(config.appearance?.theme === 'dark'),
     [luiOpen, setLuiOpen] = useState(false),
+    [luiInstantOpen, setLuiInstantOpen] = useState(false),
     [selectedTaskId, setSelectedTaskId] = useState(null),
     [submission, setSubmission] = useState(null),
     [submitting, setSubmitting] = useState(false),
@@ -123,6 +124,7 @@ const BusinessProvider = memo(function BusinessProvider({
     }));
     setSubmission(null);
     setSubmitError('');
+    setLuiInstantOpen(false);
     setLuiOpen(true);
   }, []);
   const revealAgent = useCallback(() => {
@@ -140,12 +142,21 @@ const BusinessProvider = memo(function BusinessProvider({
     setSubmission(null);
     setSubmitError('');
     const route = routeRef.current;
-    if (route.view !== 'home') {
-      setInlineGuideRoute(route);
-      setLuiOpenRequest(value => value + 1);
-      return;
+    const fromDetail = route.view !== 'home';
+    if (fromDetail) {
+      if (config.experience?.mode === 'detail') {
+        setInlineGuideRoute(route);
+        setLuiOpenRequest(value => value + 1);
+        return;
+      }
+      setExperienceRoute(current => ({
+        ...current,
+        view: 'home'
+      }));
+      setSelectedTaskId(null);
     }
     setInlineGuideRoute(null);
+    setLuiInstantOpen(fromDetail);
     setLuiOpen(true);
     requestAnimationFrame(() => document.getElementById('prompt')?.focus({
       preventScroll: true
@@ -158,6 +169,7 @@ const BusinessProvider = memo(function BusinessProvider({
       ...current,
       view: 'home'
     }));
+    setLuiInstantOpen(false);
     setLuiOpen(false);
     setSelectedTaskId(null);
     setSubmission(null);
@@ -426,6 +438,7 @@ const BusinessProvider = memo(function BusinessProvider({
     isDark,
     toggleDark: () => setIsDark(v => !v),
     luiOpen,
+    luiInstantOpen,
     setLuiOpen,
     openAgentHome,
     revealAgent,

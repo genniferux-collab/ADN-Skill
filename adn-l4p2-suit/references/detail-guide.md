@@ -27,6 +27,6 @@
 | 故障过程画板 | [阶段结论与可见性](detail/integration.md#过程画板与阶段结论) · [Pixso 原稿](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A91855) | [过程组件](../assets/starter/src/event-framework/intent-process.jsx) · [样式](../assets/starter/src/event-framework/intent-process.css) |
 | 欢迎页、指令与输入 | [Aico 引导页](detail/components.md#6-aico引导页) · [共用输入](shared-spec.md#首页紧凑入口与统一完整输入) | [Composer](../assets/starter/src/event-framework/composer.jsx) · [请求回执](../assets/starter/src/request-detail.jsx) |
 | 表格、只读字段与配置检查报告 | [标准组件](detail/standard-components.md) · [配置检查](config-check-implementation.md) | [业务正文渲染](../assets/starter/src/event-detail.jsx) |
-| 主题、图标与动效 | [Token](detail/tokens.md) · [原始图标](detail/icons.md) · [动效](detail/components.md#9-公共动效与交互视觉) | [主题](../assets/starter/src/event-framework/theme.css) · [动效](../assets/starter/src/event-framework/motion.jsx) · [占位](../assets/starter/src/event-framework/preparing.jsx) |
+| 主题、图标与动效 | [Token](detail/tokens.md) · [原始图标](detail/icons.md) · [动效](detail/components.md#9-公共动效与交互视觉) · [自定义动效参考](detail/motion-library-references.md) | [主题](../assets/starter/src/event-framework/theme.css) · [动效](../assets/starter/src/event-framework/motion.jsx) · [占位](../assets/starter/src/event-framework/preparing.jsx) |
 
 跨项目接入见[工程原则](detail/engineering.md)，组件命名见[术语表](detail/terminology.md)。从实际改动的入口运行[详情验收](acceptance.md#详情验收)。

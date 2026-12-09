@@ -358,7 +358,7 @@
   "attentionEvents": [
     {
       "id": "attention-demo-fault-running-0",
-      "title": "【故障治理】网络故障影响分析与处置任务",
+      "title": "网络故障影响分析与处置任务",
       "detail": "正在关联网络告警并分析故障影响与可能原因，当前阶段为“分析故障影响”，任务进度46%。后续将整理受影响范围与处置建议，结合处置结果进行验证并更新任务状态。",
       "objectId": "jiading",
       "location": "嘉定DC",
@@ -375,7 +375,7 @@
     },
     {
       "id": "attention-demo-fault-state-review",
-      "title": "【故障治理·演示】网络故障影响分析与处置任务",
+      "title": "网络故障影响分析与处置任务（演示）",
       "detail": "演示任务：等待人工审阅故障分析与处置结果。",
       "objectId": "xisanqi",
       "location": "西三旗DC",
@@ -392,7 +392,7 @@
     },
     {
       "id": "attention-demo-fault-state-running",
-      "title": "【故障治理·演示】网络故障影响分析与处置任务",
+      "title": "网络故障影响分析与处置任务（演示）",
       "detail": "演示任务：正在分析故障影响，任务进度36%。",
       "objectId": "waigaoqiao",
       "location": "外高桥DC",
@@ -410,7 +410,7 @@
     },
     {
       "id": "attention-demo-fault-state-queued",
-      "title": "【故障治理·演示】网络故障影响分析与处置任务",
+      "title": "网络故障影响分析与处置任务（演示）",
       "detail": "演示任务：请求已登记，等待业务系统接管，尚未开始处置。",
       "objectId": "jiading",
       "location": "嘉定DC",
@@ -428,7 +428,7 @@
     },
     {
       "id": "attention-demo-fault-state-paused",
-      "title": "【故障治理·演示】网络故障影响分析与处置任务",
+      "title": "网络故障影响分析与处置任务（演示）",
       "detail": "演示任务：故障处置已暂停，等待继续处理。",
       "objectId": "xisanqi",
       "location": "西三旗DC",
@@ -446,7 +446,7 @@
     },
     {
       "id": "dc-event-inspection",
-      "title": "【周期检查】核心区交换机配置检查任务",
+      "title": "核心区交换机配置检查任务",
       "detail": "已检查76台设备，核验24条适用规则，2台设备未通过检查。检查报告已生成，当前等待人工审阅，请查看不合规详情、影响说明与修复建议，确认后继续处置。",
       "objectId": "jiading",
       "location": "嘉定DC · 核心区",
@@ -482,7 +482,7 @@
     },
     {
       "id": "dc-event-baseline",
-      "title": "【基线挖掘】交换机配置共性与候选规则",
+      "title": "交换机配置共性与候选规则",
       "detail": "正在分析现网设备配置与角色共性，当前阶段为“黄金基线挖掘”，任务进度24%。后续将提取黄金基线候选规则并汇总偏离项，生成报告后请确认适用范围与采纳建议。",
       "objectId": "xisanqi",
       "location": "西三旗DC",
@@ -499,7 +499,7 @@
     },
     {
       "id": "dc-event-live-waigaoqiao-bgp",
-      "title": "【故障治理】外高桥DC 出口 BGP 邻居中断",
+      "title": "外高桥DC 出口 BGP 邻居中断",
       "detail": "主出口 BGP 邻居中断，正在定位受影响的互联链路。随后将核对接口记录和业务前缀，确定处置范围。",
       "objectId": "waigaoqiao",
       "location": "外高桥DC",

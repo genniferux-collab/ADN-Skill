@@ -42,3 +42,9 @@
 
 - **组件 Token 注册表**：`assets/style/adn-tokens.json`（构建时由 `scripts/ict-check.cjs` 自动同步进 `assets/style/theme.css`）
 - **ICT 五层基础样式**：`assets/style/base.css` → `light.css` → `theme.css` → `dark.css` → `ant.css`
+
+## 5. 双轨形态与常见样式避坑
+
+- **目标态 vs 落地版**：默认目标态，URL 传 `?lui=landed` 切落地版（由 `src/lib/preview-search.js` 控制）。目标态输入框及指令状态栏覆写统一写在 `src/event-framework/theme.css` 的 `[data-composer-style="target"]` 下，严禁直接改 `framework.css` 公共 padding 误伤落地版。
+- **`ant.css` 三层权重覆盖**：`assets/style/ant.css` 对 `.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item` 使用三层选择器；定制下拉菜单需用 `.<custom-cls>.ant-dropdown .ant-dropdown-menu ...` 提权，选中文字绑定 `var(--color-text-on)`、底色绑定 `var(--color-select)`。
+- **基础轨 `::before` 冲突**：`src/views/stage/index.css` 含 `.rail .active:before { width: 2px }`，调整 `src/views/left-rail/index.css` 选中块拉伸时必须保留 `width: auto; height: auto` 覆盖。

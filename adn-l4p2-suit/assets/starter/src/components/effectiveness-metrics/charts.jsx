@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { distributionData, trendGeometry } from './chart-model.js';
 const colors = ['var(--adn-home-completed)', 'var(--adn-home-running)', 'var(--color-chart-7)'];
 const handlingColors = ['var(--adn-home-effect-automatic)', 'var(--adn-home-effect-manual)'];
@@ -86,18 +86,20 @@ export function DistributionChart({
 export function CategoryChart({
   chart
 }) {
+  const [activeLabel, setActiveLabel] = useState(null);
   const segments = chart.segments || [],
     palette = ['var(--adn-home-effect-business)', 'var(--adn-home-effect-protocol)', 'var(--adn-home-effect-device)', 'var(--adn-home-effect-network)'];
   const description = chart.label + '：' + (segments.length ? segments.map(s => s.label + ' ' + s.value).join('，') : '暂无数据');
-  return <div className="effectiveness-category-chart" role="img" aria-label={description}>
+  const clear = label => setActiveLabel(current => current === label ? null : current);
+  return <div className={'effectiveness-category-chart' + (activeLabel ? ' has-active-segment' : '')} role="img" aria-label={description} onMouseLeave={() => setActiveLabel(null)}>
     <div className="effectiveness-category-track"><div className="effectiveness-category-bar">{segments.filter(s => s.value > 0).map(segment => {
           const index = segments.indexOf(segment);
-          return <span key={segment.label} title={`${segment.label} ${segment.value}`} style={{
+          return <span key={segment.label} className={activeLabel === segment.label ? 'is-active' : undefined} title={`${segment.label} ${segment.value}`} style={{
             flex: segment.value,
             background: palette[index]
-          }} />;
+          }} onMouseEnter={() => setActiveLabel(segment.label)} onMouseLeave={() => clear(segment.label)} />;
         })}</div></div>
-    <ul aria-hidden="true">{segments.map((segment, index) => <li key={segment.label}><i style={{
+    <ul aria-hidden="true">{segments.map((segment, index) => <li key={segment.label} className={activeLabel === segment.label ? 'is-active' : undefined} onMouseEnter={() => setActiveLabel(segment.label)} onMouseLeave={() => clear(segment.label)}><i style={{
           background: palette[index]
         }} />{segment.label}<b>{segment.value}</b></li>)}</ul>
     {!segments.length && <span className="effectiveness-category-empty">暂无数据</span>}

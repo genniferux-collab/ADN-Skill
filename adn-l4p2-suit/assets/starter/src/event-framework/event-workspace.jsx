@@ -211,6 +211,12 @@ export default function EventWorkspace({
     setFull(false);
   }, [luiOpenRequest]);
   const [luiFocus, setLuiFocus] = useState(false);
+  useEffect(() => {
+    if (!composerActive) {
+      setFull(false);
+      setLuiFocus(false);
+    }
+  }, [composerActive]);
   const focusScroll = useRef(null),
     splitScrollTop = useRef(0);
   const toggleLandedFocus = () => {
@@ -507,6 +513,15 @@ export default function EventWorkspace({
     phase,
     activeIndex
   }) : <p>通过 renderArtifact 接入此产物内容。</p>;
+  const closeWorkspace = () => {
+    setLuiFocus(false);
+    if (onBack) onBack();
+    else setFull(true);
+  };
+  const welcomeHeader = <WelcomeHeader onNewConversation={!targetLui && onNewConversation ? () => {
+    setDraft(null);
+    onNewConversation();
+  } : undefined} focused={luiFocus} showHistory={!targetLui} onHistory={onHeaderAction} onToggleFocus={() => setLuiFocus(value => !value)} onClose={closeWorkspace} onMenuAction={onHeaderAction} />;
   return <div ref={root} data-phase={phase} data-target-lui={targetLui ? 'true' : undefined} data-canvas-variant={canvasVariant} className={'ck-event' + (newConversation ? ' is-new-conversation' : '') + (luiFocus ? ' is-lui-focus' : '') + (full ? ' is-full' : '')} onWheelCapture={e => {
     if (e.deltaY < 0) pauseFollow(e.target.closest('.ck-lui') ? 'lui' : 'canvas');
   }} onPointerDownCapture={e => {
@@ -514,22 +529,13 @@ export default function EventWorkspace({
   }} onKeyDownCapture={e => {
     if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) && !e.target.closest('input,textarea')) pauseFollow(e.target.closest('.ck-lui') ? 'lui' : 'canvas');
   }}>
-  <LuiPanel areaRef={lui} targetStyle={targetLui} header={newConversation ? <WelcomeHeader onNewConversation={!hostNewConversation && onNewConversation ? () => {
-      setDraft(null);
-      onNewConversation();
-    } : undefined} focused={luiFocus} showHistory={!targetLui} onHistory={onHeaderAction} onToggleFocus={() => setLuiFocus(value => !value)} onClose={() => {
-      setLuiFocus(false);
-      setFull(true);
-    }} onMenuAction={onHeaderAction} /> : <LuiHeader title={event.title} onBack={onBack} showBack={targetLui}>
-     {targetLui ? <LuiHeaderMenu onAction={onHeaderAction} /> : <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
-         {!hostNewConversation && onNewConversation && <WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation} />}
+  <LuiPanel areaRef={lui} targetStyle={targetLui} guideHeader={welcomeHeader} header={newConversation ? welcomeHeader : <LuiHeader title={event.title} onBack={onBack} showBack={targetLui}>
+     {targetLui ? <LuiHeaderMenu focused={luiFocus} onToggleFocus={() => setLuiFocus(value => !value)} onAction={onHeaderAction} /> : <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
+         {!targetLui && onNewConversation && <WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation} />}
          <WelcomeTool name={luiFocus ? 'restore-lui' : 'expand-lui'} label={luiFocus ? '缩小LUI面板' : '全屏LUI面板'} pressed={luiFocus} src={luiFocus ? './assets/event-framework/welcome/restore-lui.svg' : undefined} onClick={toggleLandedFocus} />
          <HistoryTool onAction={onHeaderAction} />
          <LuiHeaderMenu onAction={onHeaderAction} />
-         <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={() => {
-          setLuiFocus(false);
-          setFull(true);
-        }} />
+         <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={closeWorkspace} />
        </div>}
    </LuiHeader>} composer={<Composer inlineCommands={targetLui} active={composerActive} key={event.id} draftRequest={draft?.eventId === event.id ? draft : null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer} />}>
    {newConversation && <WelcomeHome onChoose={text => setDraft({

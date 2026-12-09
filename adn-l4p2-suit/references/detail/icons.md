@@ -9,7 +9,7 @@
 | 会话与线索 | `remarks` 对应 `ic_public_remarks.svg`，取自 Pixso 3:93286 / 3:93356 的 14px 会话线框。信秒贷、IFIT、故障线索及核验建议复用这个标题图标。[过程画板](https://pixso.net/app/design/EK7Fip1D5gCfj8ZkWp3wzQ?page-id=3%3A1&item-id=3%3A91855) |
 | 标题、输入工具 | `regenerate`、`copy`、`like`、`dislike`、`attachment`、`microphone` 按主题取原文件及对应 `-light.svg`。 |
 | 思考节点 | 正在思考／已思考使用静态图标。浅色使用 `ic_bpit_data_service.svg`，深色使用 `thought.svg`。节点 14×14px，历史记录标题 16×16px，沿用各自图标色。 |
-| 执行步骤 | 16×16px 原生 SVG。浅色按执行与选中态选 `step-running-light`、`step-running-selected-light`、`step-done-light`、`step-selected-light`；深色取相应原资产。保留多色与透明填充。 |
+| 执行步骤 | 16×16px 原生 SVG。浅色按执行与选中态选 `step-running-light`、`step-running-selected-light`、`step-done-light`、`step-selected-light`；深色取相应原资产。保留多色与透明填充。**无论是否注入详情回放数据，步骤区标题一律用 `processing`/`completed`（目标态为固定「任务规划与执行」+ 状态标签），步骤节点一律用 `step-done`/`step-running`，严禁借用 `thought`、`remarks` 或 `nav-history` 替代。** |
 | 参数模板 | [template-expand.svg](../../assets/starter/assets/event-framework/welcome/template-expand.svg) 向外展开、`template-collapse.svg` 向内收起，`parameter-chevron.svg` 用于 10px 参数选择箭头。分别以 mask 绑定 `color-link`。 |
 
 总过程进行中用原始深色动画 [result_dark_180.webp](../../assets/starter/assets/event-framework/icons/result_dark_180.webp)，180×180、240 帧、透明循环。动图绘制 18×18px，静态回退 14×14px，在同一个 14×14px 占位中居中。减少动态偏好或暂停时用 `processing.svg`。`motion.processing` 可独立控制这颗图标，省略时沿用 `motion.enabled`，完成切换 `completed`。播放层仅跳过此文件末尾完全透明的 ANMF 帧；保留原字节及其他帧时序，卸载时取消请求并释放 Blob URL。柔光[原始资源](../../assets/starter/assets/event-framework/effects/generating-glow.svg)及可选 [Border Beam 许可](../../assets/starter/assets/library/border-beam/LICENSE)随包提供。

@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from "react";
 import {useApp,usePrompt} from "../../context.jsx";
 import Composer from "../../event-framework/composer.jsx";
 import {businessShortcuts} from "../../command-experience.js";
+import {isTargetLui} from "../../lib/preview-search.js";
 import "./index.css";
 
 const assetRoot="./assets/uploads/pixso-home/";
@@ -67,10 +68,12 @@ function InlineHomeComposer({shortcuts}) {
     return sent;
   }
 
+  const targetLui=isTargetLui();
+
   return (
-    <div ref={region} className="fabric-home-composer-region ck-root" data-composer-style="target" data-expanded={active} onKeyDown={closeWithKeyboard}>
+    <div ref={region} className="fabric-home-composer-region ck-root" data-composer-style={targetLui?"target":"landed"} data-expanded={active} onKeyDown={closeWithKeyboard}>
       <div inert={active?undefined:""}>
-        <Composer inlineCommands compact={!active} active={active} inputId="home-intent"
+        <Composer inlineCommands={targetLui} compact={!active} active={active} inputId="home-intent"
           draftText={promptText} onDraftTextChange={setPromptText}
           shortcuts={shortcuts} onController={value=>{controller.current=value;}}
           getMenuContainer={()=>region.current} onSubmit={submit}/>

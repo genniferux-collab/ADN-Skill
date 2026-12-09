@@ -3,6 +3,9 @@
   z-index: 20;
   transition: width 360ms cubic-bezier(.2,.7,.25,1), transform 180ms ease;
 }
+.stage-root.pc-layout #lui.suite-agent-welcome.is-instant-open {
+  transition-property: width;
+}
 .stage-root.pc-layout #lui.suite-agent-welcome.is-welcome-focused {
   width: calc(100% - 48px);
 }

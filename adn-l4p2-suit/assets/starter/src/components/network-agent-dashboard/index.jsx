@@ -317,11 +317,13 @@ function SummaryCopy({
 function ProjectFaultMetric({
   metric
 }) {
+  const [activeStatus, setActiveStatus] = useState(null);
   const description = metric.segments.map(status => `${status.label}${status.value}`).join("，");
-  return <div className="fabric-home-fault-detail"><div className="fabric-home-fault-total"><strong>{metric.value}</strong><span>{metric.label}</span></div><div className="fabric-home-fault-distribution"><div className="fabric-home-fault-track"><div className="fabric-home-fault-bar" role="img" aria-label={`故障处置状态分布：${description}`}>{metric.segments.filter(status => status.value > 0).map(status => <span key={status.id} className={status.id} title={`${status.label} ${status.value}`} style={{
+  const clear = id => setActiveStatus(current => current === id ? null : current);
+  return <div className="fabric-home-fault-detail"><div className="fabric-home-fault-total"><strong>{metric.value}</strong><span>{metric.label}</span></div><div className={"fabric-home-fault-distribution" + (activeStatus ? " has-active-status" : "")} onMouseLeave={() => setActiveStatus(null)}><div className="fabric-home-fault-track"><div className="fabric-home-fault-bar" role="img" aria-label={`故障处置状态分布：${description}`}>{metric.segments.filter(status => status.value > 0).map(status => <span key={status.id} data-fault-status={status.id} className={status.id + (activeStatus === status.id ? " is-active" : "")} title={`${status.label} ${status.value}`} style={{
             flex: status.value,
             backgroundColor: `var(--home-status-${status.id})`
-          }} />)}</div></div><ul aria-label="故障处置状态统计">{metric.segments.map(status => <li key={status.id}><i style={{
+          }} onMouseEnter={() => setActiveStatus(status.id)} onMouseLeave={() => clear(status.id)} />)}</div></div><ul aria-label="故障处置状态统计">{metric.segments.map(status => <li key={status.id} data-fault-status={status.id} className={activeStatus === status.id ? "is-active" : undefined} onMouseEnter={() => setActiveStatus(status.id)} onMouseLeave={() => clear(status.id)}><i style={{
             background: `var(--home-status-${status.id})`
           }} aria-hidden="true" /><span>{status.label}</span><b>{status.value}</b></li>)}</ul></div></div>;
 }

@@ -3,7 +3,7 @@ import { Table } from 'antd';
 import { useApp } from './context.jsx';
 import { adapters } from './adapters.js';
 import { isTargetLui, previewSearch } from './lib/preview-search.js';
-import { HistoryTool, LuiHeaderMenu } from './event-framework/welcome.jsx';
+import { HistoryTool, LuiHeaderMenu, WelcomeHeader, WelcomeTool } from './event-framework/welcome.jsx';
 import { eventRecord, normalizeEventDetail, sourceEventPrompt, workspaceId } from './event-experience.js';
 import { businessShortcuts } from './command-experience.js';
 import { authorDemoPrompt, detailPreviewMode, allowsExamplePlayback, resolveDemoCase } from './author-demo.js';
@@ -24,11 +24,6 @@ const updatedAt = (value, config) => Number.isFinite(value) ? new Date(value).to
   timeZone: config.runtime.timezone || 'Asia/Shanghai'
 }) : '未提供更新时间';
 const isNetworkFault = record => record?.event.capabilityIds?.includes('fault') === true;
-const attentionStatusIcons = {
-  manual: 'thought',
-  queued: 'nav-history',
-  paused: 'nav-history'
-};
 const impactChecks = {
   title: '影响核验建议',
   items: ['按异常时段对齐业务失败记录、网络告警和相关接口计数。', '若丢弃与业务失败同时上升，再核对对应路径与接口。若时间不一致，分别排查。']
@@ -174,10 +169,15 @@ export function RecordWorkspace({
   loadError,
   loadPending,
   composer,
+  active = true,
   luiOpenRequest = 0
 }) {
+  const {
+    startNewConversation
+  } = useApp();
   const targetLui = isTargetLui();
   const [full, setFull] = useState(false),
+    [luiFocus, setLuiFocus] = useState(false),
     left = useRef(null),
     right = useRef(null),
     relatedTasks = useRef(null);
@@ -185,7 +185,23 @@ export function RecordWorkspace({
     [closedSteps, setClosedSteps] = useState({});
   useEffect(() => {
     setFull(false);
+    setLuiFocus(false);
   }, [luiOpenRequest]);
+  useEffect(() => {
+    if (!active) {
+      setFull(false);
+      setLuiFocus(false);
+    }
+  }, [active]);
+  const toggleFocus = () => {
+    setFull(false);
+    setLuiFocus(value => !value);
+  };
+  const closeLui = () => {
+    setLuiFocus(false);
+    onBack?.();
+  };
+  const guideHeader = <WelcomeHeader onNewConversation={!targetLui ? startNewConversation : undefined} showHistory={!targetLui} focused={luiFocus} onToggleFocus={toggleFocus} onClose={closeLui} />;
   if (!record) return <section className="suite-event-empty" aria-label="事件详情空态"><h1>暂无可查看的事件</h1><p>当前数据来源未提供事件记录。</p><button type="button" onClick={onBack}>返回首页</button></section>;
   const {
     event,
@@ -206,18 +222,24 @@ export function RecordWorkspace({
     });
     scrollToTarget(right.current, target);
   };
-  return <div className={'ck-event suite-record-workspace' + (full ? ' is-full' : '')} data-event-id={event.id} data-detail-state="record" data-phase="record">
-    <LuiPanel areaRef={left} composer={composer} targetStyle={targetLui} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页">
-      {!targetLui && <HistoryTool />}
-      <LuiHeaderMenu />
+  return <div className={'ck-event suite-record-workspace' + (luiFocus ? ' is-lui-focus' : '') + (full ? ' is-full' : '')} data-event-id={event.id} data-detail-state="record" data-phase="record">
+    <LuiPanel areaRef={left} composer={composer} targetStyle={targetLui} guideHeader={guideHeader} header={<LuiHeader title={event.title} onBack={onBack} backLabel="返回首页" showBack={targetLui}>
+      {targetLui ? <LuiHeaderMenu focused={luiFocus} onToggleFocus={toggleFocus} /> : <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
+          <WelcomeTool name="new-conversation" label="新建对话" onClick={startNewConversation} />
+          <WelcomeTool name={luiFocus ? 'restore-lui' : 'expand-lui'} label={luiFocus ? '缩小LUI面板' : '全屏LUI面板'} pressed={luiFocus} src={luiFocus ? './assets/event-framework/welcome/restore-lui.svg' : undefined} onClick={toggleFocus} />
+          <HistoryTool />
+          <LuiHeaderMenu />
+          <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={closeLui} />
+        </div>}
     </LuiHeader>}>
-      <ConversationResponse prompt={sourceEventPrompt(record)} title={statusLabel} processStatus={targetLui ? statusLabel : undefined} complete={event.status === 'closed'} icon={attentionStatusIcons[event.status] || 'thought'} expanded={expanded} onToggle={toggleProcess} process={hasProcess && <>
+      <ConversationResponse prompt={sourceEventPrompt(record)} title={statusLabel} processStatus={targetLui ? statusLabel : undefined} complete={event.status === 'closed'} icon={event.status === 'closed' ? 'completed' : 'processing'} expanded={expanded} onToggle={toggleProcess} process={hasProcess && <>
           {event.detail && <p>{event.detail}</p>}
           <div className="ck-steps">{tasks.map(task => {
             const stage = task.phase || task.title;
             const status = config.statusLabels[task.status] || task.status;
+            const done = task.status === 'completed' || task.progress >= 100;
             const facts = [task.scope, Number.isFinite(task.progress) ? '任务进度 ' + task.progress + '%' : null].filter(Boolean);
-            return <ConversationStep key={task.id} id={task.id} title={stage} recorded nodeIcon={task.status === 'queued' || task.status === 'paused' ? 'nav-history' : 'remarks'} stateLabel={status} expanded={!closedSteps[task.id]} onToggle={() => setClosedSteps(current => ({
+            return <ConversationStep key={task.id} id={task.id} title={stage} running={!done} nodeIcon={done ? 'step-done' : 'step-running'} stateLabel={status} expanded={!closedSteps[task.id]} onToggle={() => setClosedSteps(current => ({
               ...current,
               [task.id]: !current[task.id]
             }))} onLocate={() => locateTask(task.id)}>
@@ -236,7 +258,7 @@ export function RecordWorkspace({
         {loadError && <p className="suite-detail-error" role="alert">详情加载失败，已保留事件记录。{loadError}</p>}
       </ConversationResponse>
     </LuiPanel>
-    <section className="ck-canvas" aria-label="事件记录画布"><header className="ck-canvas-head"><h2 className="ck-tab ck-panorama is-active"><Icon name="panorama" size={14} />全景画布</h2><CanvasExpandButton full={full} onToggle={() => setFull(value => !value)} /></header>
+    <section className="ck-canvas" aria-label="事件记录画布" inert={luiFocus ? '' : undefined}><header className="ck-canvas-head"><h2 className="ck-tab ck-panorama is-active"><Icon name="panorama" size={14} />全景画布</h2><CanvasExpandButton full={full} onToggle={() => setFull(value => !value)} /></header>
       <ScrollArea areaRef={right} label="事件详情画布滚动条">
         {fault ? <FaultRecordCards record={record} config={config} /> : <RecordSummaryCard title="事件摘要">
           <p className="suite-source-text">{event.detail || '未提供事件描述。'}</p>
@@ -390,11 +412,11 @@ function EventDetailSession({
         {source?.pending && <span role="status">正在读取详情</span>}
         {source?.error && <span role="alert">详情更新失败，保留上次记录。</span>}
       </div>}
-      <Workspace attentionEntry={fromAttention} composerActive={active} key={detailWorkspaceId} {...detail} hostNewConversation luiOpenRequest={luiOpenRequest} executionState={execution?.state} sourceSnapshot responseIcon={fromAttention && detail.phase === 'complete' ? attentionStatusIcons[record.event.status] : undefined} sourceNotice={sourceNotice} artifactTagAppearance={fromAttention ? 'attention' : undefined} event={{
+      <Workspace attentionEntry={fromAttention} composerActive={active} key={detailWorkspaceId} {...detail} hostNewConversation luiOpenRequest={luiOpenRequest} executionState={execution?.state} sourceSnapshot responseIcon={detail.phase === 'complete' ? 'completed' : undefined} sourceNotice={sourceNotice} artifactTagAppearance={fromAttention ? 'attention' : undefined} event={{
         ...detail.event,
         id: detailWorkspaceId
       }} actionEventId={record.event.id} artifactActions={adapters.artifactActions} completedAt={detail.completedAt || ''} duration={detail.duration || ''} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onHeaderAction={label => toast(label + '入口尚未接入业务系统。')} onSubmit={submit} renderArtifact={artifact => <ArtifactContent artifact={artifact} />} />
-    </> : <RecordWorkspace luiOpenRequest={luiOpenRequest} key={record?.event.id || 'empty'} record={record} config={config} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error} loadPending={source?.pending} composer={authorDemo && (fromAttention || fault) && <Composer inlineCommands={isTargetLui()} active={active} shortcuts={businessShortcuts(config)} onSubmit={submit} />} />}
+    </> : <RecordWorkspace active={active} luiOpenRequest={luiOpenRequest} key={record?.event.id || 'empty'} record={record} config={config} onBack={goCockpit} onOpenTask={openNetworkTask} loadError={source?.error} loadPending={source?.pending} composer={authorDemo && (fromAttention || fault) && <Composer inlineCommands={isTargetLui()} active={active} shortcuts={businessShortcuts(config)} onSubmit={submit} />} />}
   </div>;
 }
 
