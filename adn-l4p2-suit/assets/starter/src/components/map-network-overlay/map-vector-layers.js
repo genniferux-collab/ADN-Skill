@@ -1,6 +1,6 @@
 import config from '../../business-config.js';
-import {sourceBranches,sourceConnections} from '../../source-map-layers.js';
-import lightTopologyArtwork from './light-topology-artwork.cjs';
+import {sourceBranches,sourceConnections} from '../../../assets/map-data/source-map-layers.js';
+import lightTopologyArtwork from '../../../assets/map-data/light-topology-artwork.cjs';
 export const referenceCenters=config.objects.map(({id,name,x,y})=>({id,name,x,y}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const positions=Object.fromEntries(referenceCenters.map(c=>[c.id,c]));

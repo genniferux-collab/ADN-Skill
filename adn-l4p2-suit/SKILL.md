@@ -2,48 +2,69 @@
 name: adn-l4p2-suit
 description: "生成、修改或评审智慧运维智能驾驶舱首页、事件详情及其联动。用于数据中心、园区等运维场景的任务卡、关注事件、LUI 对话栏与产物画布。"
 metadata:
-  version: "2.0.36"
+  version: "2.1.0"
 ---
 
 # ADN L4P2 suit
 
-## 选择入口
+零外部依赖（仅需 Node.js 18+，无需 `npm install`），交付可离线打开的单文件 `index.page.html`（Node 预编译 JSX + ICT Design Token + Ant Design 5.29.3）与完整源码。常规生成、配置修改、加 Case 与构建验证只读本页即可闭环，无需预先跳转其他文档。
 
-已有项目沿用其模式、配置与构建入口。新项目默认 `linked`，首页点击事件进入详情，返回恢复筛选、位置和焦点。数据中心默认浅色、一张故障任务卡、初始未选中。独立首页用 `home`，独立详情用 `detail`，可用 `--event <event-id>` 指定首屏事件。
-
-## 框架与实例
-
-详情框架按来源提供的步骤顺序、可选历史记录和产物引用渲染。步数、标题、证据归属、阶段结论和最终产物由业务配置定义。当前数据中心示例见[示例字段与快照](references/data-center-fields.md#事件详情)，切换业务时按[详情数据契约](references/page-linking.md#真实详情配置)接入。
-
-## 从事件新增 Case
-
-用户只给事件名称、现象或事件记录，并要求生成或接入详情时，按新增业务实例处理。使用本地配置、详情数据契约和已有组件即可完成，不需要通过 MCP 读取设计稿。
-
-1. **确定写入位置。** 已有项目沿用自己的数据来源。配置驱动项目修改项目的 `business.config.json`，真实详情写入 `eventDetails[eventId]` 或由现有业务适配器提供。演示写入项目的 `exampleEventDetails[eventId]`，使用项目演示模式。新建项目时，将随包配置复制到项目工作区，按需补数据，再通过 `--config` 生成。
-2. **按模块填数据。** 在 `attentionEvents[]` 登记或复用事件入口，详情键和 `event.id` 使用同一个事件 ID。事件摘要与意图填入 `event`，执行过程填入 `steps[]` 和可选的 `step.history`，画布证据填入 `artifacts[]` 并由对应步骤引用。按来源填阶段结论 `event.processConclusion` 和最终产物 `finalArtifactId`。首页任务、对象及指令只在用户需要相应入口或联动时配置；具体字段见[业务配置](references/business-config.md)和[详情数据契约](references/page-linking.md#真实详情配置)。
-3. **保持公共框架。** 新 Case 的文案、步骤、产物和素材放进项目配置、业务适配器或项目资产。复用现有导航、LUI、生成卡片、画布、交互和主题；禁止为单个 Case 改公共组件、样式、Token、路由或构建逻辑，也不要把事件 ID、业务文案或执行分支硬编码进公共渲染器。现有产物类型无法表达的内容先说明缺口，公共扩展须另行确认。
-4. **核对来源并验收。** 演示补充的数据明确标为演示。真实事件缺少步骤、证据或结论时，按[记录态规则](references/detail-guide.md#先选择来源)展示已有信息。构建后从实际入口打开新增事件，核对步骤标签与画布产物、最终卡与产物引用，再检查本次改动是否仅涉及项目业务数据及所需素材。
-
-## 按模块修改
-
-| 要改什么 | 从哪里读 |
-| --- | --- |
-| 首页侧栏、任务卡、成效、关注事件、地图 | [首页模块索引](references/home-guide.md#首页模块索引)。按本次改动选对应模块。 |
-| 事件分析、加载过程、辅助胶囊、最终结果卡 | [详情模块索引](references/detail-guide.md#按改动读取)。先确定当前展示的是业务记录、事件示例还是作者演示。 |
-| 任务、事件与成效的数据口径，点击、提交与返回 | [页面联动](references/page-linking.md)。新增业务字段查[配置契约](references/business-config.md)，复用数据中心案例查[示例字段](references/data-center-fields.md)。 |
-| 导航、欢迎页、输入框、字体与主题 | [默认导航套件](references/shared-spec.md#默认导航套件)与[公共规范](references/shared-spec.md)。改组件色值或字重时查[设计 Token](references/design-tokens.md)。 |
-| 多人合并、离线依赖与分发 | [协作与分发](references/runtime-and-distribution.md)。规则写在所属模块，其他入口引用。 |
-
-## 生成、预览与验收
-
-使用 Node.js 18+，输出到 Skill 外的新目录或空目录。园区、算力等配置见[首页指南](references/home-guide.md)。
+## 一、常用命令速查（单文件闭环）
 
 ```bash
+# 1. 生成项目（必须输出到 Skill 目录外的新目录或空目录）
 node "<skill-dir>/scripts/create-project.cjs" --out ./cockpit-demo
+# 可选：--mode home|detail|linked（默认 linked）  --event <event-id>
+#       --config "<skill-dir>/assets/examples/data-center-four-cards.config.json"（四卡/园区/算力）
+#       --detail-preview source|demo  --detail-case original  --assets <custom-assets-dir>
+
+# 2. 低 Token 查询配置（严禁全文读取 business.config.json 或 data/*.json）
+node ./cockpit-demo/scripts/inspect-config.cjs                         # 紧凑摘要（~600 tok）
+node ./cockpit-demo/scripts/inspect-config.cjs --event <event-id>      # 只看单个事件与详情
+node ./cockpit-demo/scripts/inspect-config.cjs --section <key>         # 只看单个顶层字段
+
+# 3. 常规字段修改与增量新增/更新 Case（自动合并静态分片并运行校验）
+node ./cockpit-demo/scripts/patch-config.cjs --set appearance.theme=dark --set 'homeCardIds=["fault","inspection"]'
+node ./cockpit-demo/scripts/upsert-case.cjs --case ./new-case.json [--target source|demo]
+
+# 4. 构建 + ICT 规范校验 + 无头渲染验真（一步输出 RESULT: OK）
+node ./cockpit-demo/scripts/build.cjs
+
+# 5. 本地预览与环境体检
+node ./cockpit-demo/scripts/preview.cjs
+node "<skill-dir>/scripts/doctor.cjs"
 ```
 
-默认示例可从「待您关注 → 处置中」点开[外高桥 DC 出口 BGP 邻居中断](references/detail-guide.md#故障治理事件)，观察首次点击到恢复报告的全过程。
+## 二、低 Token 与修改红线（MANDATORY）
 
-按需传入 `--config` 和 `--assets`。真实业务详情用 `--detail-preview source`，原作者示例用 `--detail-preview demo --detail-case original`。
+1. **禁止全文通读配置或静态分片**：查看/修改配置一律优先使用 `inspect-config.cjs`、`patch-config.cjs`、`upsert-case.cjs`；`business.config.json` 支持静态分片字段 `tasksFile`、`homeScopeProfilesFile`、`exampleEventDetailsFile`（内联同名字段按 ID 覆盖合并，100% 兼容老单文件配置）。
+2. **禁止搜索或读取静态大数据目录**：检索源码时跳过 `assets/map-data/`、`assets/library/`、`data/`、`src/business-config.js` 和 `index.page.html`。
+3. **改源码先查定位表**：修改组件或 CSS 前先读[源码与样式精准定位表](references/quick-map.md)一跳直达目标文件，不盲扫 `src/`。
+4. **单跳按需读文档**：每次任务最多只读下表对应的 **1–2 篇直接目标文档**（重型文档按顶部行段速查跳读），禁止顺链接递归预读。`asset-sources.md`、`ops-experience.md`、`network-ops-basics.md`、`examples.md`、`config-check-implementation.md` 仅在明确涉及对应专题时读取。
+5. **保持公共框架纯净**：新增业务 Case 只改项目配置（`attentionEvents[]`、`eventDetails[id]`/`exampleEventDetails[id]`、可选 `tasks[]`）与项目素材，严禁为单个 Case 改动公共组件、Token、路由或把事件 ID 硬编码进渲染器。
+6. **ICT 底层约束**：中文单语言、默认浅色、仅靠 `<html>` `.dark` 单轨切换主题；禁止 `antd` 布局/表单组件（`Layout`/`Row`/`Col`/`Flex`/`Space`/`Card`/`Form` 等）、禁止 `@ant-design/icons`、禁止 `addonAfter`/`prefix`/`optionType`/`Radio.Button`；组件 CSS 禁止裸写 `:root`/`.dark`。
 
-交付项目源码、配置及唯一预览 `index.page.html`。更新生成项目后运行 `node ./cockpit-demo/scripts/build.cjs`。按[验收清单](references/acceptance.md)选受影响的操作；视觉改动从实际入口进入，在 1920×1080 对照确认稿并保存截图。
+## 三、常见场景入口
+
+- **新建项目**：默认 `linked`、浅色、单故障卡、初始未选中（对应 `data-center-ops.config.json`）。四卡选 `data-center-four-cards.config.json`；园区选 `campus-ops.config.json`；算力选 `compute-ops.config.json`；旧网络面板选 `network-operations.config.json`。
+- **从事件新增 Case**：用 `inspect-config.cjs` 查现有 `capabilities`/`objects`/事件结构 → 准备只含 `{ "event", "detail", "tasks" }` 的增量 JSON → 执行 `upsert-case.cjs` → 运行 `build.cjs`。真实详情写 `eventDetails`（`--target source`），演示写 `exampleEventDetails`（`--target demo`）并标明演示。
+- **局部修改已有项目**：绝不重跑 `create-project.cjs` 或手改 `index.page.html`，只改配置或 `src/` 源码后重新执行 `node ./cockpit-demo/scripts/build.cjs`。
+
+## 四、按模块单跳文档索引
+
+| 要改什么 | 只读这 1 篇（按需跳读） |
+| --- | --- |
+| 找组件/样式文件路径与脚本命令 | [源码与样式精准定位表](references/quick-map.md) |
+| 首页侧栏、中台、任务卡、待关注、沙盘 | [首页指南](references/home-guide.md#首页模块索引)（再直达对应 1 篇子模块） |
+| 事件详情、步骤加载、产物胶囊、结果卡 | [详情指南](references/detail-guide.md#按改动读取) |
+| 数据口径、点击/提交/返回联动、真实来源 | [页面联动](references/page-linking.md) · [业务配置](references/business-config.md) |
+| 导航、欢迎页、输入框、字体、Token 与主题 | [公共规范](references/shared-spec.md) · [设计 Token](references/design-tokens.md) |
+| 视觉与交互回归检查 | [验收清单](references/acceptance.md) |
+| 协作合并、精简构建与分发 | [运行与分发](references/runtime-and-distribution.md) |
+
+## 五、交付前自检清单（Quality Checklist）
+
+1. `node scripts/build.cjs` 输出 `RESULT: OK | index.page.html verified (<App/>, antd 5.29.3)`（自动涵盖配置校验、ICT Lint 与无头渲染验真）。
+2. `node scripts/validate-config.cjs` 通过，未将业务文案或事件 ID 硬编码进公共渲染器。
+3. 视觉或交互改动已在 1920×1080 浏览器实测浅/深色切换与首页 ↔ 详情联动（默认示例可点开「外高桥 DC 出口 BGP 邻居中断」验证完整流程），控制台 0 报错。
+4. 仅交付项目源码、配置及唯一预览 `index.page.html`（保留同目录 `assets/` 与 `data/`）。

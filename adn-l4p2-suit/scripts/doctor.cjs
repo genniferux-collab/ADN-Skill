@@ -8,7 +8,8 @@ const check = (name, ok, detail) => checks.push({ name, ok, detail });
 
 check('Node.js', Number(process.versions.node.split('.')[0]) >= 18, process.version + ' (requires 18+)');
 const required = [
-  'app.jsx', 'business.config.json', 'scripts/build.cjs', 'scripts/preview.cjs',
+  'app.jsx', 'business.config.json', 'scripts/build.cjs', 'scripts/verify-build.cjs', 'scripts/load-config.cjs',
+  'scripts/inspect-config.cjs', 'scripts/patch-config.cjs', 'scripts/upsert-case.cjs', 'scripts/preview.cjs',
   'scripts/preview-page.cjs',
   'scripts/ict-check.cjs', 'assets/style/adn-tokens.json',
   'assets/uploads/pixso-home-light/fault.svg', 'assets/uploads/pixso-home-light/event-review.svg', 'assets/uploads/pixso-home-light/event-processing.svg',
@@ -31,7 +32,8 @@ const required = [
 const missing = required.filter(file => !fs.statSync(path.join(starter, file), { throwIfNoEntry: false })?.isFile());
 check('Bundled files', !missing.length, missing.length ? missing.join(', ') : `${required.length} essential files present`);
 try {
-  const config = JSON.parse(fs.readFileSync(path.join(starter, 'business.config.json'), 'utf8'));
+  const { loadConfig } = require(path.join(starter, 'scripts', 'load-config.cjs'));
+  const config = loadConfig(path.join(starter, 'business.config.json'));
   const errors = require(path.join(starter, 'scripts', 'validate-config.cjs')).validate(config);
   check('Default configuration', !errors.length, errors.length ? errors.join('; ') : 'valid');
   const modes = require(path.join(starter, 'src', 'event-experience.js'));

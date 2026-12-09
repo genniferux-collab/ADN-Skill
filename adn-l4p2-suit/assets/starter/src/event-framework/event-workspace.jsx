@@ -1,288 +1,629 @@
-import WelcomeHome,{HistoryTool,LuiHeaderMenu,WelcomeHeader,WelcomeTool,welcomeShortcuts} from './welcome.jsx';
+import WelcomeHome, { HistoryTool, LuiHeaderMenu, WelcomeHeader, WelcomeTool, welcomeShortcuts } from './welcome.jsx';
 import ArtifactTags from './artifact-tags.jsx';
-import {Checkbox,Dropdown} from 'antd';
+import { Checkbox, Dropdown } from 'antd';
 import FinalArtifact from './result-card.jsx';
-export {FinalArtifact};
+export { FinalArtifact };
 import PreparingCanvas from './preparing.jsx';
-import React,{useCallback,useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import Icon,{Chevron,ArtifactIcon} from './icon.jsx';
-import LuiPanel,{LuiHeader} from './lui-panel.jsx';
-import {ConversationResponse,ConversationStep} from './conversation.jsx';
+import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Icon, { Chevron, ArtifactIcon } from './icon.jsx';
+import LuiPanel, { LuiHeader } from './lui-panel.jsx';
+import { ConversationResponse, ConversationStep } from './conversation.jsx';
 import ScrollArea from './scroll-area.jsx';
 import Composer from './composer.jsx';
 import IntelligenceBeam from './beam.jsx';
-import {stepState,nextFeedback,disclosureState,artifactState,stepArtifactIds,owningStep,loadingStage,orderedGroups,visibleConclusion} from './model.js';
-import {scrollToTarget,cancelScroll} from './scroll-to.js';
-import {StreamText,MotionTitle,streamDuration,useRevealAfter} from './motion.jsx';
-import {navigateHorizontalTabs} from '../lib/horizontal-tabs.js';
-import {isTargetLui} from '../lib/preview-search.js';
+import { stepState, nextFeedback, disclosureState, artifactState, stepArtifactIds, owningStep, loadingStage, orderedGroups, visibleConclusion } from './model.js';
+import { scrollToTarget, cancelScroll } from './scroll-to.js';
+import { StreamText, MotionTitle, streamDuration, useRevealAfter } from './motion.jsx';
+import { navigateHorizontalTabs } from '../lib/horizontal-tabs.js';
+import { isTargetLui } from '../lib/preview-search.js';
 import './motion.css';
-import {ProcessHistory,ProcessConclusion} from './intent-process.jsx';
-
-function highlightStyle(sequence){return {'--ck-highlight-animation':sequence%2?'ck-highlight':'ck-highlight-repeat'};}
-export function CanvasExpandButton({full,onToggle}){
- return <button type="button" className="ck-expand" aria-label={full?'还原画布':'放大画布'} onClick={onToggle}><Icon name={full?'restore':'expand'} size={20}/></button>;
+import { ProcessHistory, ProcessConclusion } from './intent-process.jsx';
+function highlightStyle(sequence) {
+  return {
+    '--ck-highlight-animation': sequence % 2 ? 'ck-highlight' : 'ck-highlight-repeat'
+  };
 }
-export function ArtifactTag({artifact,onLocate,highlight}){
- return <button data-lui-artifact={artifact.id} style={highlightStyle(highlight)} className={'ck-artifact-tag'+(highlight?' is-highlight':'')} title={artifact.title} onClick={()=>onLocate(artifact.id)}><ArtifactIcon artifact={artifact} size={12}/><span>{artifact.title}</span></button>;
+export function CanvasExpandButton({
+  full,
+  onToggle
+}) {
+  return <button type="button" className="ck-expand" aria-label={full ? '还原画布' : '放大画布'} onClick={onToggle}><Icon name={full ? 'restore' : 'expand'} size={20} /></button>;
 }
-export function GeneratingArtifact(props){return <PreparingCanvas {...props}/>;}
-export function ArtifactSkeleton({kind}){return <div className={'ck-skeleton ck-skeleton-'+kind} role="status" aria-label={kind==='table'?'表格加载中':'报告加载中'} aria-busy="true"><div className="ck-skeleton-line ck-skeleton-title"/>{kind==='report'?<><div className="ck-skeleton-metrics">{[1,2,3].map(i=><div key={i}/>)}</div>{[1,2,3,4].map(i=><div className="ck-skeleton-line" key={i}/>)}</>:<div className="ck-skeleton-table">{Array.from({length:6},(_,i)=><div key={i}>{[1,2,3,4].map(j=><span key={j}/>)}</div>)}</div>}</div>;}
-export function ArtifactTitle({artifact,final=false}){
- const size=artifact.titleIconSize||(artifact.surface==='plain'?16:14);
- return <h2><ArtifactIcon artifact={artifact} final={final} size={size}/><span>{artifact.title}</span></h2>;
+export function ArtifactTag({
+  artifact,
+  onLocate,
+  highlight
+}) {
+  return <button data-lui-artifact={artifact.id} style={highlightStyle(highlight)} className={'ck-artifact-tag' + (highlight ? ' is-highlight' : '')} title={artifact.title} onClick={() => onLocate(artifact.id)}><ArtifactIcon artifact={artifact} size={12} /><span>{artifact.title}</span></button>;
+}
+export function GeneratingArtifact(props) {
+  return <PreparingCanvas {...props} />;
+}
+export function ArtifactSkeleton({
+  kind
+}) {
+  return <div className={'ck-skeleton ck-skeleton-' + kind} role="status" aria-label={kind === 'table' ? '表格加载中' : '报告加载中'} aria-busy="true"><div className="ck-skeleton-line ck-skeleton-title" />{kind === 'report' ? <><div className="ck-skeleton-metrics">{[1, 2, 3].map(i => <div key={i} />)}</div>{[1, 2, 3, 4].map(i => <div className="ck-skeleton-line" key={i} />)}</> : <div className="ck-skeleton-table">{Array.from({
+        length: 6
+      }, (_, i) => <div key={i}>{[1, 2, 3, 4].map(j => <span key={j} />)}</div>)}</div>}</div>;
+}
+export function ArtifactTitle({
+  artifact,
+  final = false
+}) {
+  const size = artifact.titleIconSize || (artifact.surface === 'plain' ? 16 : 14);
+  return <h2><ArtifactIcon artifact={artifact} final={final} size={size} /><span>{artifact.title}</span></h2>;
 }
 const standaloneKinds = new Set(['table', 'report', 'editor']);
 const standaloneContent = new Set(['table', 'chart', 'topology', 'path', 'path-diagram', 'report']);
-export function CanvasArtifact({artifact,children,onLocate,onOpen,highlight,standalone=false,preparing=false,final=false,interactive=true}){
- const supportsTab = artifact.openInTab ?? (standaloneKinds.has(artifact.kind) || standaloneContent.has(artifact.content?.type) || artifact.artifactType==='report');
- return <section data-canvas-artifact={artifact.id} tabIndex={interactive?0:undefined} aria-busy={interactive?undefined:true} style={highlightStyle(highlight)} className={(standalone&&artifact.kind==='editor'?'ck-editor-surface ':'ck-artifact-card ')+(artifact.surface==='dots'?'has-dots':'is-plain')+(highlight?' is-highlight':'')+(preparing?' is-preparing':'')} onClick={e=>{if(interactive&&!e.target.closest('button,a,input,select,textarea,summary,label[for],[role="button"],[role="tab"],[role="checkbox"],[data-canvas-interactive]'))onLocate(artifact.id);}} onKeyDown={e=>{if(interactive&&e.target===e.currentTarget&&['Enter',' '].includes(e.key)){e.preventDefault();onLocate(artifact.id);}}}>
-  {artifact.beam&&<IntelligenceBeam active radius={16}/>}
-  <header className="ck-artifact-heading" hidden={preparing||(standalone&&artifact.kind==='editor')}><ArtifactTitle artifact={artifact} final={final}/>{interactive&&supportsTab&&!standalone&&<button className="ck-open-artifact" aria-label={'新开页签：'+artifact.title} title="新开页签" onClick={()=>onOpen(artifact.id)}><Icon name="open-tab" size={14}/></button>}</header>
-  <div className="ck-artifact-body" style={{paddingTop:standalone&&artifact.kind==='editor'?0:(artifact.contentGap??16)}}>{children}</div>
+export function CanvasArtifact({
+  artifact,
+  children,
+  onLocate,
+  onOpen,
+  highlight,
+  standalone = false,
+  preparing = false,
+  final = false,
+  interactive = true
+}) {
+  const supportsTab = artifact.openInTab ?? (standaloneKinds.has(artifact.kind) || standaloneContent.has(artifact.content?.type) || artifact.artifactType === 'report');
+  return <section data-canvas-artifact={artifact.id} tabIndex={interactive ? 0 : undefined} aria-busy={interactive ? undefined : true} style={highlightStyle(highlight)} className={(standalone && artifact.kind === 'editor' ? 'ck-editor-surface ' : 'ck-artifact-card ') + (artifact.surface === 'dots' ? 'has-dots' : 'is-plain') + (highlight ? ' is-highlight' : '') + (preparing ? ' is-preparing' : '')} onClick={e => {
+    if (interactive && !e.target.closest('button,a,input,select,textarea,summary,label[for],[role="button"],[role="tab"],[role="checkbox"],[data-canvas-interactive]')) onLocate(artifact.id);
+  }} onKeyDown={e => {
+    if (interactive && e.target === e.currentTarget && ['Enter', ' '].includes(e.key)) {
+      e.preventDefault();
+      onLocate(artifact.id);
+    }
+  }}>
+  {artifact.beam && <IntelligenceBeam active radius={16} />}
+  <header className="ck-artifact-heading" hidden={preparing || standalone && artifact.kind === 'editor'}><ArtifactTitle artifact={artifact} final={final} />{interactive && supportsTab && !standalone && <button className="ck-open-artifact" aria-label={'新开页签：' + artifact.title} title="新开页签" onClick={() => onOpen(artifact.id)}><Icon name="open-tab" size={14} /></button>}</header>
+  <div className="ck-artifact-body" style={{
+      paddingTop: standalone && artifact.kind === 'editor' ? 0 : artifact.contentGap ?? 16
+    }}>{children}</div>
  </section>;
 }
-function Completion({blocks,artifact,artifacts,actionEventId,artifactActions,timestamp,speed,animate,onLocate,highlight,onPresented,forceReveal}){
- const lines=useMemo(()=>{let delay=0;return blocks.map(block=>{const line={...block,delay};delay+=streamDuration(block.text,speed)+80;return line;});},[blocks,speed]);
- const delay=lines.length?lines.at(-1).delay+streamDuration(lines.at(-1).text,speed)+180:0;
- const ready=useRevealAfter(delay,animate)||forceReveal;
- useEffect(()=>{if(ready)onPresented();},[ready,onPresented]);
- return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line,i)=><StreamText key={i} {...line} speed={speed} animate={animate}/>)}{ready&&artifact&&<FinalArtifact key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight}/>}</section>;
+function Completion({
+  blocks,
+  artifact,
+  artifacts,
+  actionEventId,
+  artifactActions,
+  timestamp,
+  speed,
+  animate,
+  onLocate,
+  highlight,
+  onPresented,
+  forceReveal
+}) {
+  const lines = useMemo(() => {
+    let delay = 0;
+    return blocks.map(block => {
+      const line = {
+        ...block,
+        delay
+      };
+      delay += streamDuration(block.text, speed) + 80;
+      return line;
+    });
+  }, [blocks, speed]);
+  const delay = lines.length ? lines.at(-1).delay + streamDuration(lines.at(-1).text, speed) + 180 : 0;
+  const ready = useRevealAfter(delay, animate) || forceReveal;
+  useEffect(() => {
+    if (ready) onPresented();
+  }, [ready, onPresented]);
+  return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line, i) => <StreamText key={i} {...line} speed={speed} animate={animate} />)}{ready && artifact && <FinalArtifact key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight} />}</section>;
 }
-
-const responseMoreItems=[{key:'favorite',label:'收藏'},{key:'share',label:'分享'},{key:'fork',label:'派生对话'}];
-const formatTime=(d=new Date())=>{const p=n=>String(n).padStart(2,'0');return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;};
-
-export default function EventWorkspace({attentionEntry=false,event,actionEventId=event.id,artifactActions,steps=[],artifacts=[],finalArtifactId,phase='thinking',activeIndex=0,completedAt='',duration='',shortcuts=welcomeShortcuts,onSubmit,onRegenerate,onFeedback,onVoice,onBack,renderArtifact,disclaimer,completeBehavior='collapsed',motion={},paused=false,activeArtifactIndex=0,generationMode='sequential',newConversation=false,luiOpenRequest=0,onNewConversation,hostNewConversation=false,onHeaderAction,composerActive=true,sourceSnapshot=false,replayingSnapshot=false,sourceNotice,artifactTagAppearance,responseIcon,canvasVariant,canvasHeadingStepId,showConclusionFilter=false}){
- const runStartRef=useRef(phase==='complete'?null:Date.now());
- const [fallbackAt,setFallbackAt]=useState(()=>phase==='complete'&&!completedAt?formatTime():'');
- const [fallbackDuration,setFallbackDuration]=useState('');
- useEffect(()=>{runStartRef.current=phase==='complete'?null:Date.now();},[event.id]);
- useEffect(()=>{
-  if(phase==='thinking'||phase==='running'){
-   if(runStartRef.current===null)runStartRef.current=Date.now();
-   setFallbackAt('');setFallbackDuration('');return;
-  }
-  if(phase==='complete'){
-   if(!completedAt)setFallbackAt(prev=>prev||formatTime());
-   if(!duration&&runStartRef.current!==null){
-    const elapsed=Math.max(0.1,(Date.now()-runStartRef.current)/1000).toFixed(1);
-    setFallbackDuration(prev=>prev||elapsed);
-   }
-   runStartRef.current=null;
-  }
- },[event.id,phase,completedAt,duration]);
- const generatedAt=completedAt||fallbackAt;
- const elapsedDuration=duration||fallbackDuration;
- const lui=useRef(null),canvas=useRef(null),root=useRef(null),timer=useRef(null),pending=useRef(null),sequence=useRef(0),followed=useRef(false),scrollPositions=useRef(new Map()),followLui=useRef(true),followCanvas=useRef(true);
- const pauseFollow=side=>{(side==='lui'?followLui:followCanvas).current=false;cancelScroll(side==='lui'?lui.current:canvas.current);};
- const [expanded,setExpanded]=useState(()=>phase!=='complete'||completeBehavior==='expanded');
- useEffect(()=>{setFull(false);},[luiOpenRequest]);
- const [luiFocus,setLuiFocus]=useState(false);
- const focusScroll=useRef(null),splitScrollTop=useRef(0);
- const toggleLandedFocus=()=>{
-  const area=lui.current;
-  if(area){
-   cancelScroll(area);
-   if(!luiFocus)splitScrollTop.current=area.scrollTop;
-   const firstStep=area.querySelector('.ck-step');
-   const nearStart=firstStep&&firstStep.getBoundingClientRect().top>=area.getBoundingClientRect().top;
-   focusScroll.current=luiFocus?splitScrollTop.current:nearStart?0:area.scrollTop;
-  }
-  setLuiFocus(value=>!value);
- };
- useLayoutEffect(()=>{
-  const top=focusScroll.current,area=lui.current;
-  if(top===null||!area)return;
-  focusScroll.current=null;
-  const holdScroll=()=>{
-   const next=Math.min(top,Math.max(0,area.scrollHeight-area.clientHeight));
-   const message=area.querySelector('.ck-user-message');
-   const messageBottom=message?message.getBoundingClientRect().bottom-area.getBoundingClientRect().top+area.scrollTop:0;
-   area.scrollTo({top:luiFocus&&next<messageBottom&&next>0?0:next,behavior:'instant'});
+const responseMoreItems = [{
+  key: 'favorite',
+  label: '收藏'
+}, {
+  key: 'share',
+  label: '分享'
+}, {
+  key: 'fork',
+  label: '派生对话'
+}];
+const formatTime = (d = new Date()) => {
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+};
+export default function EventWorkspace({
+  attentionEntry = false,
+  event,
+  actionEventId = event.id,
+  artifactActions,
+  steps = [],
+  artifacts = [],
+  finalArtifactId,
+  phase = 'thinking',
+  activeIndex = 0,
+  completedAt = '',
+  duration = '',
+  shortcuts = welcomeShortcuts,
+  onSubmit,
+  onRegenerate,
+  onFeedback,
+  onVoice,
+  onBack,
+  renderArtifact,
+  disclaimer,
+  completeBehavior = 'collapsed',
+  motion = {},
+  paused = false,
+  activeArtifactIndex = 0,
+  generationMode = 'sequential',
+  newConversation = false,
+  luiOpenRequest = 0,
+  onNewConversation,
+  hostNewConversation = false,
+  onHeaderAction,
+  composerActive = true,
+  sourceSnapshot = false,
+  replayingSnapshot = false,
+  sourceNotice,
+  artifactTagAppearance,
+  responseIcon,
+  canvasVariant,
+  canvasHeadingStepId,
+  showConclusionFilter = false
+}) {
+  const runStartRef = useRef(phase === 'complete' ? null : Date.now());
+  const [fallbackAt, setFallbackAt] = useState(() => phase === 'complete' && !completedAt ? formatTime() : '');
+  const [fallbackDuration, setFallbackDuration] = useState('');
+  useEffect(() => {
+    runStartRef.current = phase === 'complete' ? null : Date.now();
+  }, [event.id]);
+  useEffect(() => {
+    if (phase === 'thinking' || phase === 'running') {
+      if (runStartRef.current === null) runStartRef.current = Date.now();
+      setFallbackAt('');
+      setFallbackDuration('');
+      return;
+    }
+    if (phase === 'complete') {
+      if (!completedAt) setFallbackAt(prev => prev || formatTime());
+      if (!duration && runStartRef.current !== null) {
+        const elapsed = Math.max(0.1, (Date.now() - runStartRef.current) / 1000).toFixed(1);
+        setFallbackDuration(prev => prev || elapsed);
+      }
+      runStartRef.current = null;
+    }
+  }, [event.id, phase, completedAt, duration]);
+  const generatedAt = completedAt || fallbackAt;
+  const elapsedDuration = duration || fallbackDuration;
+  const lui = useRef(null),
+    canvas = useRef(null),
+    root = useRef(null),
+    timer = useRef(null),
+    pending = useRef(null),
+    sequence = useRef(0),
+    followed = useRef(false),
+    scrollPositions = useRef(new Map()),
+    followLui = useRef(true),
+    followCanvas = useRef(true);
+  const pauseFollow = side => {
+    (side === 'lui' ? followLui : followCanvas).current = false;
+    cancelScroll(side === 'lui' ? lui.current : canvas.current);
   };
-  holdScroll();
-  const observer=new ResizeObserver(holdScroll);
-  observer.observe(area);
-  const timeout=setTimeout(()=>{holdScroll();observer.disconnect();},550);
-  return ()=>{clearTimeout(timeout);observer.disconnect();};
- },[luiFocus]);
- const [draft,setDraft]=useState(null);
- const [open,setOpen]=useState(()=>disclosureState(steps,phase,activeIndex,completeBehavior).open),[selected,setSelected]=useState(null),[highlight,setHighlight]=useState(null),[tabs,setTabs]=useState([]),[activeTab,setActiveTab]=useState(null),[full,setFull]=useState(false),[feedback,setFeedback]=useState(null),[notice,setNotice]=useState(''),[thinkingOpen,setThinkingOpen]=useState(phase==='thinking'),[presented,setPresented]=useState(false),[forceReveal,setForceReveal]=useState(false);
- const [conclusionsOnly,setConclusionsOnly]=useState(false);
- const intentProcess=canvasVariant==='intent-process';
- const canvasPanelId=useId();
- const openedArtifacts=tabs.map(id=>artifacts.find(artifact=>artifact.id===id)).filter(Boolean);
- const tabId=index=>`${canvasPanelId}-tab-${index}`;
- const enabled=motion.enabled!==false,speed=motion.speed||48,thinking=phase==='thinking',running=phase!=='complete',groups=orderedGroups(steps,artifacts);
- const final=finalArtifactId?artifacts.find(a=>a.id===finalArtifactId):groups.flatMap(g=>g.artifacts).at(-1);
- const sharedHeading=intentProcess&&steps.find(step=>step.id===canvasHeadingStepId);
- const canvasGroups=intentProcess?[{step:sharedHeading||steps[activeIndex],artifacts:groups.flatMap(group=>group.artifacts)}]:groups;
- const hasProcess=!sourceSnapshot||steps.length>0||!!event.thought||!!event.intent;
- const targetLui=isTargetLui();
- const responseTitle=(sourceSnapshot&&event.responseTitle)||(running?'正在执行处置步骤':'已完成思考');
- useEffect(()=>{const next=disclosureState(steps,phase,activeIndex,completeBehavior);setOpen(next.open);setExpanded(next.expanded);setSelected(phase==='running'?steps[activeIndex]?.id:null);setThinkingOpen(phase==='thinking');if(phase!=='complete'){setPresented(false);setForceReveal(false);}},[phase,activeIndex,event.id,completeBehavior]);
- useEffect(()=>{setLuiFocus(false);setFull(false);setTabs([]);setActiveTab(null);setConclusionsOnly(false);setFeedback(null);setHighlight(null);setNotice('');scrollPositions.current.clear();followLui.current=true;followCanvas.current=true;},[event.id]);
- useEffect(()=>()=>{clearTimeout(timer.current);cancelScroll(lui.current);cancelScroll(canvas.current);},[]);
- const onPresented=useCallback(()=>setPresented(true),[]);
- const find=(side,id,kind='artifact')=>{
-  if(intentProcess&&side==='canvas'&&kind==='step'&&id!==sharedHeading?.id){
-   const owned=Array.from(root.current?.querySelectorAll('[data-canvas-owner]:not([hidden])')||[]).find(item=>item.dataset.canvasOwner===id);
-   if(owned)return owned;
-  }
-  return kind==='step'?Array.from(root.current?.querySelectorAll(`[data-${side}-step]`)||[]).find(el=>el.getAttribute(`data-${side}-step`)===id):Array.from(root.current?.querySelectorAll(side==='canvas'?'[data-canvas-artifact]':'[data-lui-artifact]')||[]).find(el=>el.getAttribute(side==='canvas'?'data-canvas-artifact':'data-lui-artifact')===id);
- };
- useLayoutEffect(()=>{const first=!followed.current;followed.current=true;if(first&&phase==='complete')return;let stopLui,stopCanvas;const frame=requestAnimationFrame(()=>{if(thinking){if(followLui.current)lui.current?.scrollTo({top:0});if(followCanvas.current)canvas.current?.scrollTo({top:0});return;}const currentStep=steps[activeIndex];const activeId=stepArtifactIds(currentStep||{})[activeArtifactIndex];const id=phase==='complete'?final?.id:activeId||currentStep?.id;if(!id)return;if(!activeTab&&followCanvas.current&&!(first&&intentProcess&&sourceSnapshot))stopCanvas=scrollToTarget(canvas.current,find('canvas',id,phase==='complete'||activeId?'artifact':'step'));const target=phase==='complete'?root.current?.querySelector('.ck-completion'):find('lui',currentStep?.id,'step');if(followLui.current)stopLui=scrollToTarget(lui.current,target);});return()=>{cancelAnimationFrame(frame);stopLui?.();stopCanvas?.();};},[phase,activeIndex,event.id,activeArtifactIndex,steps[activeIndex]?.completed]);
- const [locateSequence,setLocateSequence]=useState(0);
- const flash=(side,id,kind='artifact')=>{clearTimeout(timer.current);setHighlight({side,id,kind,seq:++sequence.current});timer.current=setTimeout(()=>setHighlight(null),2400);};
- const switchTab=id=>{if(canvas.current)scrollPositions.current.set(activeTab||'panorama',canvas.current.scrollTop);setActiveTab(id);};
- useLayoutEffect(()=>{const frame=requestAnimationFrame(()=>{if(!pending.current&&canvas.current)canvas.current.scrollTop=scrollPositions.current.get(activeTab||'panorama')||0;});return()=>cancelAnimationFrame(frame);},[activeTab]);
- const locateCanvas=id=>{setConclusionsOnly(false);pauseFollow('canvas');pending.current={side:'canvas',id};switchTab(null);setSelected(owningStep(steps,id)?.id||null);flash('canvas',id);};
- const locateStep=(side,id)=>{pauseFollow(side);pending.current={side,id,kind:'step'};setSelected(id);if(side==='canvas'){setConclusionsOnly(false);switchTab(null);}else{setFull(false);setExpanded(true);setOpen(o=>({...o,[id]:true}));}clearTimeout(timer.current);setHighlight(null);setLocateSequence(n=>n+1);};
- const locateLui=id=>{pauseFollow('lui');pending.current={side:'lui',id};setFull(false);const isConclusion=phase==='complete'&&id===final?.id;const step=isConclusion?null:owningStep(steps,id);if(step){setExpanded(true);setOpen(o=>({...o,[step.id]:true}));setSelected(step.id);}if(isConclusion)setForceReveal(true);flash('lui',id);};
- useLayoutEffect(()=>{if(!pending.current)return;const {side,id,kind}=pending.current;const frame=requestAnimationFrame(()=>{const target=find(side,id,kind)||(side==='lui'?find('lui',owningStep(steps,id)?.id,'step'):null);if(target){scrollToTarget(side==='canvas'?canvas.current:lui.current,target);pending.current=null;}});return()=>cancelAnimationFrame(frame);},[locateSequence,highlight,activeTab,full,expanded,open,forceReveal,presented,conclusionsOnly]);
- const openTab=id=>{setTabs(t=>t.includes(id)?t:[...t,id]);switchTab(id);};
- const closeTab=(event,id)=>{
-  const tabList=event.currentTarget.closest('[role="tablist"]');
-  const closingActive=id===activeTab;
-  const focusTarget=tabList.querySelector(closingActive?'.ck-panorama [role="tab"]':'[role="tab"][aria-selected="true"]');
-  setTabs(current=>current.filter(tab=>tab!==id));
-  if(closingActive)switchTab(null);
-  focusTarget?.focus();
- };
- const onCanvasTabKey=(event,id)=>{
-  if(id&&event.key==='Delete'){
-   event.preventDefault();
-   closeTab(event,id);
-   return;
-  }
-  navigateHorizontalTabs(event,index=>switchTab(openedArtifacts[index-1]?.id??null));
- };
- const toggleProcess=()=>{pauseFollow('lui');if(!expanded)setOpen({});setExpanded(!expanded);};
- const toggle=id=>{pauseFollow('lui');setSelected(id);setOpen(o=>({...o,[id]:!o[id]}));};
- const highlighted=(side,id,kind='artifact')=>kind==='artifact'&&highlight?.side===side&&highlight.id===id&&highlight.kind===kind?highlight.seq:0;
- const conclusionBlocks=useMemo(()=>event.conclusionBlocks??[{as:'p',text:event.summary||''}],[event.conclusionBlocks,event.summary]);
- const copyText=conclusionBlocks.map(block=>block.text).filter(text=>text.trim()).join('\n');
- const copy=async()=>{try{await navigator.clipboard.writeText(copyText);setNotice('已复制回答');}catch{setNotice('复制暂不可用，请选择回答文字复制。');}};
- const stateFor=a=>{
-  const state=artifactState(a,steps,phase,activeIndex,{activeArtifactIndex,generationMode});
-  // The completed example's final payload is published only after its verification interval.
-  return replayingSnapshot&&a.id===final?.id&&state.visible?{...state,generating:true}:state;
- };
- const preparingWithoutEvidence=replayingSnapshot&&phase==='running'&&!artifacts.some(a=>stateFor(a).visible);
- const processCanvas=intentProcess&&!thinking;
- const canFilterConclusions=processCanvas&&showConclusionFilter;
- const filterActive=canFilterConclusions&&conclusionsOnly&&!activeTab;
- const conclusion=intentProcess?visibleConclusion(event,phase,final,artifacts,stateFor):null;
- const artifactContent=a=>renderArtifact?renderArtifact(a,{...stateFor(a),loadingStage:loadingStage(a,stateFor(a)),phase,activeIndex}):<p>通过 renderArtifact 接入此产物内容。</p>;
- return <div ref={root} data-phase={phase} data-target-lui={targetLui?'true':undefined} data-canvas-variant={canvasVariant} className={'ck-event'+(newConversation?' is-new-conversation':'')+(luiFocus?' is-lui-focus':'')+(full?' is-full':'')} onWheelCapture={e=>{if(e.deltaY<0)pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onPointerDownCapture={e=>{if(e.target.closest('.ck-scroll-track'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}} onKeyDownCapture={e=>{if(['ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('input,textarea'))pauseFollow(e.target.closest('.ck-lui')?'lui':'canvas');}}>
-  <LuiPanel areaRef={lui} targetStyle={targetLui} header={newConversation?<WelcomeHeader
-    onNewConversation={!hostNewConversation&&onNewConversation?()=>{setDraft(null);onNewConversation();}:undefined}
-    focused={luiFocus}
-    showHistory={!targetLui}
-    onHistory={onHeaderAction}
-    onToggleFocus={()=>setLuiFocus(value=>!value)}
-    onClose={()=>{setLuiFocus(false);setFull(true);}}
-    onMenuAction={onHeaderAction}
-   />:<LuiHeader title={event.title} onBack={onBack} showBack={targetLui}>
-     {targetLui ? <LuiHeaderMenu onAction={onHeaderAction}/> : (
-       <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
-         {!hostNewConversation&&onNewConversation&&<WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation}/>}
-         <WelcomeTool name={luiFocus?'restore-lui':'expand-lui'} label={luiFocus?'缩小LUI面板':'全屏LUI面板'} pressed={luiFocus}
-           src={luiFocus?'./assets/event-framework/welcome/restore-lui.svg':undefined}
-           onClick={toggleLandedFocus}/>
-         <HistoryTool onAction={onHeaderAction}/>
-         <LuiHeaderMenu onAction={onHeaderAction}/>
-         <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={()=>{setLuiFocus(false);setFull(true);}}/>
-       </div>
-     )}
-   </LuiHeader>}
-   composer={<Composer inlineCommands={targetLui} active={composerActive} key={event.id} draftRequest={draft?.eventId===event.id?draft:null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer}/>}
-  >
-   {newConversation&&<WelcomeHome onChoose={text=>setDraft({text,eventId:event.id})}/>}{!newConversation&&<ConversationResponse
-    processStatus={targetLui?(running?'进行中':'已完成'):undefined} complete={!running}
-    prompt={event.prompt} title={responseTitle} icon={responseIcon||(!hasProcess?'thought':running?'processing':'completed')}
-    expanded={expanded} onToggle={toggleProcess} paused={paused||!(motion.processing??enabled)} animate={running&&enabled}
-    process={hasProcess&&<>{(!sourceSnapshot||event.thought)&&<details className={'ck-thought'+(!thinking&&steps.some((step,i)=>stepState(i,phase,activeIndex,selected,step.id,step.completed).visible)?' has-connector':'')} open={thinkingOpen} onToggle={e=>{if(e.currentTarget.open!==thinkingOpen)setThinkingOpen(e.currentTarget.open);}}><summary onClick={()=>pauseFollow('lui')}><Icon name="thought" size={14}/><MotionTitle text={thinking?'正在思考':'已思考'} active={thinking&&enabled}/><Chevron open={thinkingOpen}/></summary><StreamText as="div" className="ck-thinking-copy" text={event.thought||'正在整理任务上下文。'} animate={thinking&&enabled} speed={speed}/></details>}
-     {!thinking&&(!sourceSnapshot||event.intent)&&<p>{event.intent||'已理解您的意图，开始处理当前事件。'}</p>}
-     <div className="ck-steps">{steps.map((step,i)=>{
-       const state=stepState(i,phase,activeIndex,selected,step.id,step.completed);
-       if(!state.visible)return null;
-       const stepArtifacts=stepArtifactIds(step).map(id=>artifacts.find(a=>a.id===id)).filter(Boolean);
-       const tags=stepArtifacts.filter(a=>(a.id!==final?.id||phase!=='complete'&&intentProcess)&&stateFor(a).visible&&!stateFor(a).generating);
-       const description=state.running?(step.runningText||(sourceSnapshot?'':'正在处理…')):step.description;
-       const hasHistory=step.history?.length>0;
-       const highlight=highlighted('lui',step.id,'step');
-       const row=<ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!open[step.id]}
-         running={state.running} selected={state.selected} animate={state.running&&enabled}
-         nodeIcon={state.running?'step-running':state.selected?'step-selected':'step-done'} stateLabel={state.running?'进行中':'已完成'}
-         highlight={highlight} style={highlightStyle(highlight)}
-         onToggle={(!sourceSnapshot||running||description||tags.length>0||hasHistory)?()=>toggle(step.id):undefined}
-         onLocate={stepArtifacts.some(a=>stateFor(a).visible)||sharedHeading?.id===step.id?()=>locateStep('canvas',step.id):undefined}>
-         {description&&<StreamText text={description} animate={state.running&&enabled} speed={speed}/>}
-         <ArtifactTags artifacts={tags} onLocate={locateCanvas} highlighted={id=>highlighted('lui',id)} highlightStyle={highlightStyle} appearance={artifactTagAppearance}/>
+  const [expanded, setExpanded] = useState(() => phase !== 'complete' || completeBehavior === 'expanded');
+  useEffect(() => {
+    setFull(false);
+  }, [luiOpenRequest]);
+  const [luiFocus, setLuiFocus] = useState(false);
+  const focusScroll = useRef(null),
+    splitScrollTop = useRef(0);
+  const toggleLandedFocus = () => {
+    const area = lui.current;
+    if (area) {
+      cancelScroll(area);
+      if (!luiFocus) splitScrollTop.current = area.scrollTop;
+      const firstStep = area.querySelector('.ck-step');
+      const nearStart = firstStep && firstStep.getBoundingClientRect().top >= area.getBoundingClientRect().top;
+      focusScroll.current = luiFocus ? splitScrollTop.current : nearStart ? 0 : area.scrollTop;
+    }
+    setLuiFocus(value => !value);
+  };
+  useLayoutEffect(() => {
+    const top = focusScroll.current,
+      area = lui.current;
+    if (top === null || !area) return;
+    focusScroll.current = null;
+    const holdScroll = () => {
+      const next = Math.min(top, Math.max(0, area.scrollHeight - area.clientHeight));
+      const message = area.querySelector('.ck-user-message');
+      const messageBottom = message ? message.getBoundingClientRect().bottom - area.getBoundingClientRect().top + area.scrollTop : 0;
+      area.scrollTo({
+        top: luiFocus && next < messageBottom && next > 0 ? 0 : next,
+        behavior: 'instant'
+      });
+    };
+    holdScroll();
+    const observer = new ResizeObserver(holdScroll);
+    observer.observe(area);
+    const timeout = setTimeout(() => {
+      holdScroll();
+      observer.disconnect();
+    }, 550);
+    return () => {
+      clearTimeout(timeout);
+      observer.disconnect();
+    };
+  }, [luiFocus]);
+  const [draft, setDraft] = useState(null);
+  const [open, setOpen] = useState(() => disclosureState(steps, phase, activeIndex, completeBehavior).open),
+    [selected, setSelected] = useState(null),
+    [highlight, setHighlight] = useState(null),
+    [tabs, setTabs] = useState([]),
+    [activeTab, setActiveTab] = useState(null),
+    [full, setFull] = useState(false),
+    [feedback, setFeedback] = useState(null),
+    [notice, setNotice] = useState(''),
+    [thinkingOpen, setThinkingOpen] = useState(phase === 'thinking'),
+    [presented, setPresented] = useState(false),
+    [forceReveal, setForceReveal] = useState(false);
+  const [conclusionsOnly, setConclusionsOnly] = useState(false);
+  const intentProcess = canvasVariant === 'intent-process';
+  const canvasPanelId = useId();
+  const openedArtifacts = tabs.map(id => artifacts.find(artifact => artifact.id === id)).filter(Boolean);
+  const tabId = index => `${canvasPanelId}-tab-${index}`;
+  const enabled = motion.enabled !== false,
+    speed = motion.speed || 48,
+    thinking = phase === 'thinking',
+    running = phase !== 'complete',
+    groups = orderedGroups(steps, artifacts);
+  const final = finalArtifactId ? artifacts.find(a => a.id === finalArtifactId) : groups.flatMap(g => g.artifacts).at(-1);
+  const sharedHeading = intentProcess && steps.find(step => step.id === canvasHeadingStepId);
+  const canvasGroups = intentProcess ? [{
+    step: sharedHeading || steps[activeIndex],
+    artifacts: groups.flatMap(group => group.artifacts)
+  }] : groups;
+  const hasProcess = !sourceSnapshot || steps.length > 0 || !!event.thought || !!event.intent;
+  const targetLui = isTargetLui();
+  const responseTitle = sourceSnapshot && event.responseTitle || (running ? '正在执行处置步骤' : '已完成思考');
+  useEffect(() => {
+    const next = disclosureState(steps, phase, activeIndex, completeBehavior);
+    setOpen(next.open);
+    setExpanded(next.expanded);
+    setSelected(phase === 'running' ? steps[activeIndex]?.id : null);
+    setThinkingOpen(phase === 'thinking');
+    if (phase !== 'complete') {
+      setPresented(false);
+      setForceReveal(false);
+    }
+  }, [phase, activeIndex, event.id, completeBehavior]);
+  useEffect(() => {
+    setLuiFocus(false);
+    setFull(false);
+    setTabs([]);
+    setActiveTab(null);
+    setConclusionsOnly(false);
+    setFeedback(null);
+    setHighlight(null);
+    setNotice('');
+    scrollPositions.current.clear();
+    followLui.current = true;
+    followCanvas.current = true;
+  }, [event.id]);
+  useEffect(() => () => {
+    clearTimeout(timer.current);
+    cancelScroll(lui.current);
+    cancelScroll(canvas.current);
+  }, []);
+  const onPresented = useCallback(() => setPresented(true), []);
+  const find = (side, id, kind = 'artifact') => {
+    if (intentProcess && side === 'canvas' && kind === 'step' && id !== sharedHeading?.id) {
+      const owned = Array.from(root.current?.querySelectorAll('[data-canvas-owner]:not([hidden])') || []).find(item => item.dataset.canvasOwner === id);
+      if (owned) return owned;
+    }
+    return kind === 'step' ? Array.from(root.current?.querySelectorAll(`[data-${side}-step]`) || []).find(el => el.getAttribute(`data-${side}-step`) === id) : Array.from(root.current?.querySelectorAll(side === 'canvas' ? '[data-canvas-artifact]' : '[data-lui-artifact]') || []).find(el => el.getAttribute(side === 'canvas' ? 'data-canvas-artifact' : 'data-lui-artifact') === id);
+  };
+  useLayoutEffect(() => {
+    const first = !followed.current;
+    followed.current = true;
+    if (first && phase === 'complete') return;
+    let stopLui, stopCanvas;
+    const frame = requestAnimationFrame(() => {
+      if (thinking) {
+        if (followLui.current) lui.current?.scrollTo({
+          top: 0
+        });
+        if (followCanvas.current) canvas.current?.scrollTo({
+          top: 0
+        });
+        return;
+      }
+      const currentStep = steps[activeIndex];
+      const activeId = stepArtifactIds(currentStep || {})[activeArtifactIndex];
+      const id = phase === 'complete' ? final?.id : activeId || currentStep?.id;
+      if (!id) return;
+      if (!activeTab && followCanvas.current && !(first && intentProcess && sourceSnapshot)) stopCanvas = scrollToTarget(canvas.current, find('canvas', id, phase === 'complete' || activeId ? 'artifact' : 'step'));
+      const target = phase === 'complete' ? root.current?.querySelector('.ck-completion') : find('lui', currentStep?.id, 'step');
+      if (followLui.current) stopLui = scrollToTarget(lui.current, target);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      stopLui?.();
+      stopCanvas?.();
+    };
+  }, [phase, activeIndex, event.id, activeArtifactIndex, steps[activeIndex]?.completed]);
+  const [locateSequence, setLocateSequence] = useState(0);
+  const flash = (side, id, kind = 'artifact') => {
+    clearTimeout(timer.current);
+    setHighlight({
+      side,
+      id,
+      kind,
+      seq: ++sequence.current
+    });
+    timer.current = setTimeout(() => setHighlight(null), 2400);
+  };
+  const switchTab = id => {
+    if (canvas.current) scrollPositions.current.set(activeTab || 'panorama', canvas.current.scrollTop);
+    setActiveTab(id);
+  };
+  useLayoutEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (!pending.current && canvas.current) canvas.current.scrollTop = scrollPositions.current.get(activeTab || 'panorama') || 0;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeTab]);
+  const locateCanvas = id => {
+    setConclusionsOnly(false);
+    pauseFollow('canvas');
+    pending.current = {
+      side: 'canvas',
+      id
+    };
+    switchTab(null);
+    setSelected(owningStep(steps, id)?.id || null);
+    flash('canvas', id);
+  };
+  const locateStep = (side, id) => {
+    pauseFollow(side);
+    pending.current = {
+      side,
+      id,
+      kind: 'step'
+    };
+    setSelected(id);
+    if (side === 'canvas') {
+      setConclusionsOnly(false);
+      switchTab(null);
+    } else {
+      setFull(false);
+      setExpanded(true);
+      setOpen(o => ({
+        ...o,
+        [id]: true
+      }));
+    }
+    clearTimeout(timer.current);
+    setHighlight(null);
+    setLocateSequence(n => n + 1);
+  };
+  const locateLui = id => {
+    pauseFollow('lui');
+    pending.current = {
+      side: 'lui',
+      id
+    };
+    setFull(false);
+    const isConclusion = phase === 'complete' && id === final?.id;
+    const step = isConclusion ? null : owningStep(steps, id);
+    if (step) {
+      setExpanded(true);
+      setOpen(o => ({
+        ...o,
+        [step.id]: true
+      }));
+      setSelected(step.id);
+    }
+    if (isConclusion) setForceReveal(true);
+    flash('lui', id);
+  };
+  useLayoutEffect(() => {
+    if (!pending.current) return;
+    const {
+      side,
+      id,
+      kind
+    } = pending.current;
+    const frame = requestAnimationFrame(() => {
+      const target = find(side, id, kind) || (side === 'lui' ? find('lui', owningStep(steps, id)?.id, 'step') : null);
+      if (target) {
+        scrollToTarget(side === 'canvas' ? canvas.current : lui.current, target);
+        pending.current = null;
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [locateSequence, highlight, activeTab, full, expanded, open, forceReveal, presented, conclusionsOnly]);
+  const openTab = id => {
+    setTabs(t => t.includes(id) ? t : [...t, id]);
+    switchTab(id);
+  };
+  const closeTab = (event, id) => {
+    const tabList = event.currentTarget.closest('[role="tablist"]');
+    const closingActive = id === activeTab;
+    const focusTarget = tabList.querySelector(closingActive ? '.ck-panorama [role="tab"]' : '[role="tab"][aria-selected="true"]');
+    setTabs(current => current.filter(tab => tab !== id));
+    if (closingActive) switchTab(null);
+    focusTarget?.focus();
+  };
+  const onCanvasTabKey = (event, id) => {
+    if (id && event.key === 'Delete') {
+      event.preventDefault();
+      closeTab(event, id);
+      return;
+    }
+    navigateHorizontalTabs(event, index => switchTab(openedArtifacts[index - 1]?.id ?? null));
+  };
+  const toggleProcess = () => {
+    pauseFollow('lui');
+    if (!expanded) setOpen({});
+    setExpanded(!expanded);
+  };
+  const toggle = id => {
+    pauseFollow('lui');
+    setSelected(id);
+    setOpen(o => ({
+      ...o,
+      [id]: !o[id]
+    }));
+  };
+  const highlighted = (side, id, kind = 'artifact') => kind === 'artifact' && highlight?.side === side && highlight.id === id && highlight.kind === kind ? highlight.seq : 0;
+  const conclusionBlocks = useMemo(() => event.conclusionBlocks ?? [{
+    as: 'p',
+    text: event.summary || ''
+  }], [event.conclusionBlocks, event.summary]);
+  const copyText = conclusionBlocks.map(block => block.text).filter(text => text.trim()).join('\n');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(copyText);
+      setNotice('已复制回答');
+    } catch {
+      setNotice('复制暂不可用，请选择回答文字复制。');
+    }
+  };
+  const stateFor = a => {
+    const state = artifactState(a, steps, phase, activeIndex, {
+      activeArtifactIndex,
+      generationMode
+    });
+    // The completed example's final payload is published only after its verification interval.
+    return replayingSnapshot && a.id === final?.id && state.visible ? {
+      ...state,
+      generating: true
+    } : state;
+  };
+  const preparingWithoutEvidence = replayingSnapshot && phase === 'running' && !artifacts.some(a => stateFor(a).visible);
+  const processCanvas = intentProcess && !thinking;
+  const canFilterConclusions = processCanvas && showConclusionFilter;
+  const filterActive = canFilterConclusions && conclusionsOnly && !activeTab;
+  const conclusion = intentProcess ? visibleConclusion(event, phase, final, artifacts, stateFor) : null;
+  const artifactContent = a => renderArtifact ? renderArtifact(a, {
+    ...stateFor(a),
+    loadingStage: loadingStage(a, stateFor(a)),
+    phase,
+    activeIndex
+  }) : <p>通过 renderArtifact 接入此产物内容。</p>;
+  return <div ref={root} data-phase={phase} data-target-lui={targetLui ? 'true' : undefined} data-canvas-variant={canvasVariant} className={'ck-event' + (newConversation ? ' is-new-conversation' : '') + (luiFocus ? ' is-lui-focus' : '') + (full ? ' is-full' : '')} onWheelCapture={e => {
+    if (e.deltaY < 0) pauseFollow(e.target.closest('.ck-lui') ? 'lui' : 'canvas');
+  }} onPointerDownCapture={e => {
+    if (e.target.closest('.ck-scroll-track')) pauseFollow(e.target.closest('.ck-lui') ? 'lui' : 'canvas');
+  }} onKeyDownCapture={e => {
+    if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) && !e.target.closest('input,textarea')) pauseFollow(e.target.closest('.ck-lui') ? 'lui' : 'canvas');
+  }}>
+  <LuiPanel areaRef={lui} targetStyle={targetLui} header={newConversation ? <WelcomeHeader onNewConversation={!hostNewConversation && onNewConversation ? () => {
+      setDraft(null);
+      onNewConversation();
+    } : undefined} focused={luiFocus} showHistory={!targetLui} onHistory={onHeaderAction} onToggleFocus={() => setLuiFocus(value => !value)} onClose={() => {
+      setLuiFocus(false);
+      setFull(true);
+    }} onMenuAction={onHeaderAction} /> : <LuiHeader title={event.title} onBack={onBack} showBack={targetLui}>
+     {targetLui ? <LuiHeaderMenu onAction={onHeaderAction} /> : <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
+         {!hostNewConversation && onNewConversation && <WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation} />}
+         <WelcomeTool name={luiFocus ? 'restore-lui' : 'expand-lui'} label={luiFocus ? '缩小LUI面板' : '全屏LUI面板'} pressed={luiFocus} src={luiFocus ? './assets/event-framework/welcome/restore-lui.svg' : undefined} onClick={toggleLandedFocus} />
+         <HistoryTool onAction={onHeaderAction} />
+         <LuiHeaderMenu onAction={onHeaderAction} />
+         <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={() => {
+          setLuiFocus(false);
+          setFull(true);
+        }} />
+       </div>}
+   </LuiHeader>} composer={<Composer inlineCommands={targetLui} active={composerActive} key={event.id} draftRequest={draft?.eventId === event.id ? draft : null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer} />}>
+   {newConversation && <WelcomeHome onChoose={text => setDraft({
+        text,
+        eventId: event.id
+      })} />}{!newConversation && <ConversationResponse processStatus={targetLui ? running ? '进行中' : '已完成' : undefined} complete={!running} prompt={event.prompt} title={responseTitle} icon={responseIcon || (!hasProcess ? 'thought' : running ? 'processing' : 'completed')} expanded={expanded} onToggle={toggleProcess} paused={paused || !(motion.processing ?? enabled)} animate={running && enabled} process={hasProcess && <>{(!sourceSnapshot || event.thought) && <details className={'ck-thought' + (!thinking && steps.some((step, i) => stepState(i, phase, activeIndex, selected, step.id, step.completed).visible) ? ' has-connector' : '')} open={thinkingOpen} onToggle={e => {
+          if (e.currentTarget.open !== thinkingOpen) setThinkingOpen(e.currentTarget.open);
+        }}><summary onClick={() => pauseFollow('lui')}><Icon name="thought" size={14} /><MotionTitle text={thinking ? '正在思考' : '已思考'} active={thinking && enabled} /><Chevron open={thinkingOpen} /></summary><StreamText as="div" className="ck-thinking-copy" text={event.thought || '正在整理任务上下文。'} animate={thinking && enabled} speed={speed} /></details>}
+     {!thinking && (!sourceSnapshot || event.intent) && <p>{event.intent || '已理解您的意图，开始处理当前事件。'}</p>}
+     <div className="ck-steps">{steps.map((step, i) => {
+            const state = stepState(i, phase, activeIndex, selected, step.id, step.completed);
+            if (!state.visible) return null;
+            const stepArtifacts = stepArtifactIds(step).map(id => artifacts.find(a => a.id === id)).filter(Boolean);
+            const tags = stepArtifacts.filter(a => (a.id !== final?.id || phase !== 'complete' && intentProcess) && stateFor(a).visible && !stateFor(a).generating);
+            const description = state.running ? step.runningText || (sourceSnapshot ? '' : '正在处理…') : step.description;
+            const hasHistory = step.history?.length > 0;
+            const highlight = highlighted('lui', step.id, 'step');
+            const row = <ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!open[step.id]} running={state.running} selected={state.selected} animate={state.running && enabled} nodeIcon={state.running ? 'step-running' : state.selected ? 'step-selected' : 'step-done'} stateLabel={state.running ? '进行中' : '已完成'} highlight={highlight} style={highlightStyle(highlight)} onToggle={!sourceSnapshot || running || description || tags.length > 0 || hasHistory ? () => toggle(step.id) : undefined} onLocate={stepArtifacts.some(a => stateFor(a).visible) || sharedHeading?.id === step.id ? () => locateStep('canvas', step.id) : undefined}>
+         {description && <StreamText text={description} animate={state.running && enabled} speed={speed} />}
+         <ArtifactTags artifacts={tags} onLocate={locateCanvas} highlighted={id => highlighted('lui', id)} highlightStyle={highlightStyle} appearance={artifactTagAppearance} />
        </ConversationStep>;
-       if(!hasHistory)return row;
-       return <React.Fragment key={step.id}>
+            if (!hasHistory) return row;
+            return <React.Fragment key={step.id}>
         {row}
-        <ProcessHistory entries={step.history} visible={!!open[step.id]} artifacts={artifacts} stateFor={stateFor} onLocate={locateCanvas}/>
+        <ProcessHistory entries={step.history} visible={!!open[step.id]} artifacts={artifacts} stateFor={stateFor} onLocate={locateCanvas} />
        </React.Fragment>;
-     })}</div>
+          })}</div>
     </>}>
-    {phase==='complete'&&<><Completion key={event.id} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={generatedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui',final?.id)} onPresented={onPresented} forceReveal={forceReveal}/>{presented&&<footer className="ck-response-footer">{(generatedAt||elapsedDuration)&&<span>{generatedAt}{generatedAt&&elapsedDuration?' | ':''}{elapsedDuration?'用时'+elapsedDuration+'秒':''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20}/></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20}/></button>{['like','dislike'].map(value=><button key={value} aria-label={value==='like'?'点赞':'点踩'} aria-pressed={feedback===value} onClick={()=>{const next=nextFeedback(feedback,value);setFeedback(next);onFeedback?.(next);}}><Icon name={value} size={20}/></button>)}<Dropdown trigger={['click']} placement="topRight" overlayClassName="ck-landed-header-menu" getPopupContainer={trigger=>trigger.closest('.ck-root')||document.body} menu={{items:responseMoreItems,onClick:({key})=>{const messages={favorite:'已收藏该回答',share:'已复制分享链接',fork:'已从当前上下文派生新对话'};setNotice(messages[key]||'');}}}><button type="button" aria-label="回答更多操作" aria-haspopup="menu"><Icon name="tools-more" size={20}/></button></Dropdown></div></footer>}</>}
+    {phase === 'complete' && <><Completion key={event.id} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={generatedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui', final?.id)} onPresented={onPresented} forceReveal={forceReveal} />{presented && <footer className="ck-response-footer">{(generatedAt || elapsedDuration) && <span>{generatedAt}{generatedAt && elapsedDuration ? ' | ' : ''}{elapsedDuration ? '用时' + elapsedDuration + '秒' : ''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20} /></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20} /></button>{['like', 'dislike'].map(value => <button key={value} aria-label={value === 'like' ? '点赞' : '点踩'} aria-pressed={feedback === value} onClick={() => {
+                const next = nextFeedback(feedback, value);
+                setFeedback(next);
+                onFeedback?.(next);
+              }}><Icon name={value} size={20} /></button>)}<Dropdown trigger={['click']} placement="topRight" overlayClassName="ck-landed-header-menu" getPopupContainer={trigger => trigger.closest('.ck-root') || document.body} menu={{
+                items: responseMoreItems,
+                onClick: ({
+                  key
+                }) => {
+                  const messages = {
+                    favorite: '已收藏该回答',
+                    share: '已复制分享链接',
+                    fork: '已从当前上下文派生新对话'
+                  };
+                  setNotice(messages[key] || '');
+                }
+              }}><button type="button" aria-label="回答更多操作" aria-haspopup="menu"><Icon name="tools-more" size={20} /></button></Dropdown></div></footer>}</>}
     {sourceNotice}
-    {notice&&<p className="ck-notice" role="status">{notice}</p>}
+    {notice && <p className="ck-notice" role="status">{notice}</p>}
    </ConversationResponse>}
   </LuiPanel>
-  <section className="ck-canvas" aria-label="全景画布" inert={luiFocus?'':undefined}>
+  <section className="ck-canvas" aria-label="全景画布" inert={luiFocus ? '' : undefined}>
    <header className="ck-canvas-head">
     <div className="ck-tabs" role="tablist" aria-label="画布页签">
-     <div className={'ck-tab ck-panorama'+(!activeTab?' is-active':'')}>
-      <button type="button" role="tab" id={tabId(0)} aria-controls={canvasPanelId} aria-selected={!activeTab} tabIndex={activeTab?-1:0}
-       onClick={()=>switchTab(null)} onKeyDown={onCanvasTabKey}><Icon name="panorama" size={14}/>全景画布</button>
+     <div className={'ck-tab ck-panorama' + (!activeTab ? ' is-active' : '')}>
+      <button type="button" role="tab" id={tabId(0)} aria-controls={canvasPanelId} aria-selected={!activeTab} tabIndex={activeTab ? -1 : 0} onClick={() => switchTab(null)} onKeyDown={onCanvasTabKey}><Icon name="panorama" size={14} />全景画布</button>
      </div>
-     {openedArtifacts.length>0&&<span className="ck-tab-divider" aria-hidden="true"/>}
-     {openedArtifacts.map((artifact,index)=><div className={'ck-tab'+(activeTab===artifact.id?' is-active':'')} key={artifact.id}>
-      <button type="button" role="tab" id={tabId(index+1)} aria-controls={canvasPanelId} aria-selected={activeTab===artifact.id} tabIndex={activeTab===artifact.id?0:-1}
-       onClick={()=>switchTab(artifact.id)} onKeyDown={event=>onCanvasTabKey(event,artifact.id)}>
-       <ArtifactIcon artifact={artifact} final={artifact.id===final?.id} size={14}/>{artifact.title}
+     {openedArtifacts.length > 0 && <span className="ck-tab-divider" aria-hidden="true" />}
+     {openedArtifacts.map((artifact, index) => <div className={'ck-tab' + (activeTab === artifact.id ? ' is-active' : '')} key={artifact.id}>
+      <button type="button" role="tab" id={tabId(index + 1)} aria-controls={canvasPanelId} aria-selected={activeTab === artifact.id} tabIndex={activeTab === artifact.id ? 0 : -1} onClick={() => switchTab(artifact.id)} onKeyDown={event => onCanvasTabKey(event, artifact.id)}>
+       <ArtifactIcon artifact={artifact} final={artifact.id === final?.id} size={14} />{artifact.title}
       </button>
-      <button type="button" className="ck-close-tab" aria-label={'关闭页签：'+artifact.title} onClick={event=>closeTab(event,artifact.id)}><Icon name="close" size={14}/></button>
+      <button type="button" className="ck-close-tab" aria-label={'关闭页签：' + artifact.title} onClick={event => closeTab(event, artifact.id)}><Icon name="close" size={14} /></button>
      </div>)}
     </div>
-    <CanvasExpandButton full={full} onToggle={()=>setFull(value=>!value)}/>
+    <CanvasExpandButton full={full} onToggle={() => setFull(value => !value)} />
    </header>
-   <ScrollArea areaRef={canvas} label="画布内容滚动条" panelId={canvasPanelId} labelledBy={tabId(openedArtifacts.findIndex(artifact=>artifact.id===activeTab)+1)}>
-    {(thinking||preparingWithoutEvidence)&&!filterActive&&<div className="ck-preparing-card"><GeneratingArtifact paused={paused}/></div>}
-    {canvasGroups.map((group,index)=>{
-     const visible=group.artifacts.some(artifact=>stateFor(artifact).visible&&(!activeTab||artifact.id===activeTab));
-     return <section key={intentProcess?'intent-process':group.step?.id||index} data-canvas-step={group.step?.id}
-       className="ck-canvas-step" hidden={!visible&&!(processCanvas&&!activeTab)}>
-      {!thinking&&!activeTab&&(group.step||intentProcess)&&<header className="ck-canvas-step-heading">
-       {group.step&&<><h2>{group.step.title}</h2><button aria-label={'定位左侧步骤：'+group.step.title} onClick={()=>locateStep('lui',group.step.id)}><Icon name="locate" size={12}/></button></>}
-       {canFilterConclusions&&<Checkbox className="ck-conclusion-filter" checked={conclusionsOnly} onChange={e=>{pauseFollow('canvas');setConclusionsOnly(e.target.checked);}}>仅看结论</Checkbox>}
+   <ScrollArea areaRef={canvas} label="画布内容滚动条" panelId={canvasPanelId} labelledBy={tabId(openedArtifacts.findIndex(artifact => artifact.id === activeTab) + 1)}>
+    {(thinking || preparingWithoutEvidence) && !filterActive && <div className="ck-preparing-card"><GeneratingArtifact paused={paused} /></div>}
+    {canvasGroups.map((group, index) => {
+          const visible = group.artifacts.some(artifact => stateFor(artifact).visible && (!activeTab || artifact.id === activeTab));
+          return <section key={intentProcess ? 'intent-process' : group.step?.id || index} data-canvas-step={group.step?.id} className="ck-canvas-step" hidden={!visible && !(processCanvas && !activeTab)}>
+      {!thinking && !activeTab && (group.step || intentProcess) && <header className="ck-canvas-step-heading">
+       {group.step && <><h2>{group.step.title}</h2><button aria-label={'定位左侧步骤：' + group.step.title} onClick={() => locateStep('lui', group.step.id)}><Icon name="locate" size={12} /></button></>}
+       {canFilterConclusions && <Checkbox className="ck-conclusion-filter" checked={conclusionsOnly} onChange={e => {
+                pauseFollow('canvas');
+                setConclusionsOnly(e.target.checked);
+              }}>仅看结论</Checkbox>}
       </header>}
-      {filterActive&&<ProcessConclusion conclusion={conclusion} artifacts={artifacts} showEvidence={phase==='running'} onLocate={locateCanvas}/>}
-      {group.artifacts.map(artifact=>{
-       const state=stateFor(artifact),stage=loadingStage(artifact,state);
-       const ready=state.visible&&!state.generating;
-       const showContent=state.visible&&(stage==='ready'||stage==='content'||artifact.showWhileGenerating);
-       const compact=(!artifact.kind||artifact.kind==='ordinary')&&ready;
-       const filtered=filterActive&&!(phase==='complete'&&artifact.id===final?.id);
-       return <div key={artifact.id} className="ck-artifact-slot" data-compact={compact||undefined}
-         data-canvas-owner={intentProcess?owningStep(steps,artifact.id)?.id:undefined}
-         hidden={!state.visible||filtered||!!activeTab&&artifact.id!==activeTab}>
-        <CanvasArtifact artifact={artifact} final={artifact.id===final?.id&&!replayingSnapshot&&(phase==='complete'||!intentProcess)}
-         onLocate={locateLui} onOpen={openTab} highlight={highlighted('canvas',artifact.id)}
-         standalone={activeTab===artifact.id} interactive={ready} preparing={stage==='preparing'&&!artifact.showWhileGenerating||replayingSnapshot&&artifact.id===final?.id}>
-         {showContent&&<div className="ck-content-reveal">{artifactContent(artifact)}</div>}
-         {state.generating&&stage!=='content'&&!artifact.showWhileGenerating&&
-           (stage==='skeleton'?<ArtifactSkeleton kind={artifact.kind}/>:<GeneratingArtifact label={artifact.generatingLabel} paused={paused}/>)}
+      {filterActive && <ProcessConclusion conclusion={conclusion} artifacts={artifacts} showEvidence={phase === 'running'} onLocate={locateCanvas} />}
+      {group.artifacts.map(artifact => {
+              const state = stateFor(artifact),
+                stage = loadingStage(artifact, state);
+              const ready = state.visible && !state.generating;
+              const showContent = state.visible && (stage === 'ready' || stage === 'content' || artifact.showWhileGenerating);
+              const compact = (!artifact.kind || artifact.kind === 'ordinary') && ready;
+              const filtered = filterActive && !(phase === 'complete' && artifact.id === final?.id);
+              return <div key={artifact.id} className="ck-artifact-slot" data-compact={compact || undefined} data-canvas-owner={intentProcess ? owningStep(steps, artifact.id)?.id : undefined} hidden={!state.visible || filtered || !!activeTab && artifact.id !== activeTab}>
+        <CanvasArtifact artifact={artifact} final={artifact.id === final?.id && !replayingSnapshot && (phase === 'complete' || !intentProcess)} onLocate={locateLui} onOpen={openTab} highlight={highlighted('canvas', artifact.id)} standalone={activeTab === artifact.id} interactive={ready} preparing={stage === 'preparing' && !artifact.showWhileGenerating || replayingSnapshot && artifact.id === final?.id}>
+         {showContent && <div className="ck-content-reveal">{artifactContent(artifact)}</div>}
+         {state.generating && stage !== 'content' && !artifact.showWhileGenerating && (stage === 'skeleton' ? <ArtifactSkeleton kind={artifact.kind} /> : <GeneratingArtifact label={artifact.generatingLabel} paused={paused} />)}
         </CanvasArtifact>
        </div>;
-      })}
+            })}
      </section>;
-    })}
+        })}
    </ScrollArea>
   </section>
  </div>;

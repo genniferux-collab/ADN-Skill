@@ -4,7 +4,7 @@
 
 模板基于用户本机 FabricAIProject 的 `preview` 首页工作副本，提取日期为 2026-11-02，源仓库 HEAD 为 `3bb1c06`。源工作副本还有未提交修改，因此 HEAD 不是本次全部素材的版本标识。
 
-保留的资源包括 HarmonyOS Sans SC 字体、原稿深色背景、地图、建筑与任务素材、AI 欢迎页插画及原首页相关组件样式。`source-map-layers.js` 保留原网络示例矢量层；`business-building.svg` 是从原建筑图形抽出的无旧对象文字版本。
+保留的资源包括 HarmonyOS Sans SC 字体、原稿深色背景、地图、建筑与任务素材、AI 欢迎页插画及原首页相关组件样式。`assets/map-data/source-map-layers.js` 保留原网络示例矢量层；`business-building.svg` 是从原建筑图形抽出的无旧对象文字版本。
 
 首页侧栏的智能体动画来自 `FabricAI-Implementation` 的提交 `20f4ccf`（2026-11-09）。`assets/starter/assets/uploads/agent-motion/awaken-dark-180.webp` 是该版本裁剪后的 180×180 动画。随附 `provenance.json` 记录源帧范围、时长和校验值。系统启用减少动态时，侧栏显示底图中的静态标记。
 

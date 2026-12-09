@@ -138,6 +138,7 @@ function main(args) {
   fs.mkdirSync(outputParent, { recursive: true });
   const staging = fs.mkdtempSync(path.join(outputParent, `.${path.basename(output)}-`));
   try {
+    const { SPLIT_SPECS, resolveSplitFilePath } = require(path.join(starter, 'scripts', 'load-config.cjs'));
     const project = path.join(staging, 'project');
     const generated = new Set(['index.page.html', 'build-report.json', '__pycache__']);
     const compiledConfig = path.join(starter, 'src', 'business-config.js');
@@ -145,9 +146,18 @@ function main(args) {
       recursive: true,
       filter: source => source !== compiledConfig && !generated.has(path.basename(source)),
     });
+    fs.rmSync(path.join(project, 'data'), { recursive: true, force: true });
     fs.copyFileSync(config, path.join(project, 'business.config.json'));
     const businessFile = path.join(project, 'business.config.json');
     const business = JSON.parse(fs.readFileSync(businessFile, 'utf8'));
+    for (const spec of SPLIT_SPECS) {
+      if (business[spec.fileField] !== undefined) {
+        const sourceSplitFile = resolveSplitFilePath(config, business[spec.fileField], spec.fileField);
+        fs.mkdirSync(path.join(project, 'data'), { recursive: true });
+        fs.copyFileSync(sourceSplitFile, path.join(project, 'data', spec.destName));
+        business[spec.fileField] = `./data/${spec.destName}`;
+      }
+    }
     business.experience = {
       ...business.experience,
       mode: options['--mode'] || business.experience?.mode || 'linked',
