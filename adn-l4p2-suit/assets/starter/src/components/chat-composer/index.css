@@ -104,16 +104,16 @@
   --home-intent-duration:240ms;
   --home-intent-easing:cubic-bezier(.22,.75,.25,1);
 }
-.fabric-home-composer-region[data-composer-style="target"] .ck-composer-wrap {
+.fabric-home-composer-region .ck-composer-wrap {
   padding:0
 }
-.fabric-home-composer-region[data-composer-style="target"] .ck-composer {
+.fabric-home-composer-region .ck-composer {
   position:relative;
   padding:.5rem .5rem 3.25rem 1rem;
   transition:padding var(--home-intent-duration) var(--home-intent-easing),
     border-radius var(--home-intent-duration) var(--home-intent-easing);
 }
-.fabric-home-composer-region[data-composer-style="target"][data-expanded="false"] .ck-composer {
+.fabric-home-composer-region[data-expanded="false"] .ck-composer {
   min-height:3rem;
   padding:.625rem 3rem .625rem 1rem;
   border-radius:1.5rem;
