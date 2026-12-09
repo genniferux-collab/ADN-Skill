@@ -125,6 +125,9 @@ html:not(.dark) .stage-root.pc-layout .floating-navigation .shell-rail-item.acti
 .stage-root.pc-layout .floating-navigation .shell-rail-item:not(.active):hover::before,.stage-root.pc-layout .floating-navigation .shell-assistant-button:hover::before {
   background:var(--adn-home-nav-hover)
 }
+.stage-root.pc-layout .floating-navigation .shell-rail-item[data-navigation="history"] {
+  transition:height 180ms cubic-bezier(.2,.7,.25,1),min-height 180ms cubic-bezier(.2,.7,.25,1),margin-top 180ms cubic-bezier(.2,.7,.25,1),color 140ms ease
+}
 .stage-root.pc-layout .floating-navigation.is-expanded .shell-rail-item[data-navigation="history"],
 html:not(.dark) .stage-root.pc-layout .floating-navigation.is-expanded .shell-rail-item[data-navigation="history"].active {
   height:2rem;
@@ -153,6 +156,17 @@ html:not(.dark) .stage-root.pc-layout .floating-navigation.is-expanded .shell-ra
   overscroll-behavior:contain;
   scrollbar-width:thin;
   padding:0 var(--spacing-1-5) var(--spacing-2);
+  animation:floating-nav-history-in 180ms ease;
+}
+@keyframes floating-nav-history-in {
+  from {
+    opacity:0;
+    transform:translateY(-4px);
+  }
+  to {
+    opacity:1;
+    transform:none;
+  }
 }
 .floating-navigation .floating-nav-history-item {
   display:block;
@@ -201,7 +215,10 @@ html:not(.dark) .floating-navigation .floating-nav-history-item.is-current {
   outline-offset:-3px
 }
 @media(prefers-reduced-motion:reduce) {
-  .stage-root.pc-layout .rail.shell-rail.floating-navigation,.floating-navigation .floating-nav-label {
+  .stage-root.pc-layout .rail.shell-rail.floating-navigation,.floating-navigation .floating-nav-label,.stage-root.pc-layout .floating-navigation .shell-rail-item[data-navigation="history"] {
     transition:none
+  }
+  .floating-navigation .floating-nav-history {
+    animation:none
   }
 }
