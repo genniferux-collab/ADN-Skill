@@ -20,7 +20,7 @@ export function ConversationResponse({prompt,title,icon,expanded,onToggle,proces
           {process&&<Chevron open={expanded}/>}
           </button>
         )}
-        {process&&<div className="ck-process" hidden={!expanded}>{process}</div>}
+        {process&&<div className={'ck-thinking-reveal ck-process-reveal'+(expanded?' is-open':'')} inert={expanded?undefined:''}><div><div className="ck-process">{process}</div></div></div>}
         {children}
       </SoftHeight>
     </article>
@@ -32,7 +32,9 @@ export function ConversationStep({id,title,nodeIcon,stateLabel,recorded=false,se
   const label=<MotionTitle text={title} active={animate}/>;
   return <section data-lui-step={id} style={style} className={'ck-step'+(running?' is-running':'')+(highlight?' is-highlight':'')}>
     <span className={'ck-step-node'+(running?' is-running':'')} data-node-state={recorded?'record':undefined} data-selected={selected?'true':'false'} aria-label={stateLabel}>
-      <Icon name={nodeIcon}/>
+      {nodeIcon==='mini'
+        ?<svg className="ck-mini-node-svg" viewBox="0 0 12 12" width={12} height={12} fill="none" aria-hidden="true"><circle cx="6" cy="6" r="3.5" stroke="currentColor" strokeWidth="1" fill={running||selected?'currentColor':'none'}/></svg>
+        :nodeIcon&&<Icon name={nodeIcon}/>}
     </span>
     <div className="ck-step-heading">
       {onToggle?<button type="button" aria-expanded={expanded} onClick={onToggle}>{label}</button>:label}
@@ -42,6 +44,6 @@ export function ConversationStep({id,title,nodeIcon,stateLabel,recorded=false,se
         {onToggle&&<button type="button" aria-label={(expanded?'收起':'展开')+'步骤：'+title} aria-expanded={expanded} onClick={onToggle}><Chevron open={expanded}/></button>}
       </div>}
     </div>
-    {onToggle&&<div className="ck-step-content" hidden={!expanded}>{children}</div>}
+    {onToggle&&<div className={'ck-thinking-reveal ck-step-reveal'+(expanded?' is-open':'')} inert={expanded?undefined:''}><div><div className="ck-step-content">{children}</div></div></div>}
   </section>;
 }

@@ -1,0 +1,73 @@
+{
+  "event": {
+    "id": "substep-demo",
+    "title": "子步骤演示",
+    "detail": "查看通用的思考与执行子步骤。",
+    "taskIds": [],
+    "capabilityIds": [
+      "fault"
+    ],
+    "status": "processing",
+    "rawStatus": "running",
+    "updatedAt": 1794814534555
+  },
+  "detail": {
+    "event": {
+      "id": "substep-demo",
+      "title": "子步骤演示",
+      "prompt": "请核对示例记录"
+    },
+    "phase": "running",
+    "activeIndex": 0,
+    "steps": [
+      {
+        "id": "review",
+        "title": "核对记录",
+        "artifactIds": [
+          "record"
+        ],
+        "replaySubsteps": true,
+        "substeps": [
+          {
+            "id": "review-thought",
+            "kind": "thought",
+            "title": "已思考",
+            "status": "pending",
+            "description": "先核对记录范围，再检查各项结果。每项按来源表逐条比对，最后整理核对记录。"
+          },
+          {
+            "id": "review-execution",
+            "kind": "execution",
+            "title": "检查记录",
+            "status": "pending",
+            "description": "记录 1 已核对。\n记录 2 已核对。\n记录 3 已核对。\n记录 4 已核对。\n记录 5 已核对。\n记录 6 已核对。\n记录 7 已核对。\n记录 8 已核对。\n记录 9 已核对。\n记录 10 已核对。\n记录 11 已核对。\n记录 12 已核对。\n记录 13 已核对。\n记录 14 已核对。\n记录 15 已核对。\n记录 16 已核对。\n记录 17 已核对。\n记录 18 已核对。",
+            "artifactIds": [
+              "record"
+            ]
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "record",
+        "title": "核对记录",
+        "kind": "ordinary",
+        "surface": "plain",
+        "content": {
+          "type": "facts",
+          "fields": [
+            {
+              "label": "已核对",
+              "value": "18 条"
+            },
+            {
+              "label": "状态",
+              "value": "已完成"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

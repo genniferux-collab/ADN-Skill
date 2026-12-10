@@ -1,0 +1,13 @@
+.ck-substeps{margin-top:.75rem}
+.ck-substep{position:relative}
+.ck-substep:not(:last-child){padding-bottom:.75rem}
+.ck-substep[data-substep-status="complete"]:not(:last-child)::before{
+  content:"";position:absolute;left:.46875rem;top:1.375rem;bottom:0;width:1px;
+  background:var(--ck-step-connector);pointer-events:none
+}
+.ck-substep .ck-step-node{color:var(--color-success)}
+.ck-substep .ck-step-node.is-running{color:var(--ck-link)}
+.ck-substep-thought{padding-left:1.5rem;color:var(--ck-muted)}
+.ck-substep-thought>button{display:flex;align-items:center;gap:.5rem;min-height:1.375rem}
+.ck-substep-thought .ck-substep-text{padding-top:.75rem}
+.ck-substep-text{white-space:pre-wrap;overflow-wrap:anywhere}

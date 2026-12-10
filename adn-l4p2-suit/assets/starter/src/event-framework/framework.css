@@ -334,7 +334,9 @@
   padding:var(--spacing-4)
 }
 .ck-scroll-body::-webkit-scrollbar {
-  display:none
+  display:none!important;
+  width:0!important;
+  height:0!important
 }
 .ck-scroll-content {
   display:flow-root;
@@ -398,9 +400,10 @@
   display:flex;
   align-items:center;
   gap:var(--spacing-2);
-  width:fit-content
+  width:fit-content;
+  min-height:var(--ck-line-height-22)
 }
-.ck-thought[open] summary .ck-chevron {
+.ck-thought[open]:not(:has(.ck-thinking-reveal:not(.is-open))) summary .ck-chevron {
   transform:rotate(180deg)
 }
 .ck-thought p {
@@ -1030,6 +1033,9 @@ html.dark .ck-artifact-tag > .ck-mask-icon[data-icon="remarks"] {
   text-overflow:ellipsis;
   white-space:nowrap
 }
+.ck-step-heading .ck-motion-title,.ck-thought>summary .ck-motion-title {
+  top:0.0625rem
+}
 .ck-step-actions {
   display:flex;
   gap:var(--spacing-2);
@@ -1054,6 +1060,12 @@ html.dark .ck-artifact-tag > .ck-mask-icon[data-icon="remarks"] {
 .ck-step-node>.ck-icon {
   width:1rem;
   height:1rem
+}
+.ck-step-node>.ck-mini-node-svg {
+  display:block;
+  width:12px;
+  height:12px;
+  flex:none
 }
 .ck-response-title .ck-chevron,.ck-step-actions .ck-chevron {
   flex-shrink:0
@@ -1171,9 +1183,10 @@ html.dark .ck-artifact-tag > .ck-mask-icon[data-icon="remarks"] {
 /* Overlay bars never reserve layout width. All containers share the LUI rules. */
 .ck-root *,.ck-tags-popover,.ck-tags-popover * {
   scrollbar-width:none!important;
-  scrollbar-gutter:auto!important
+  scrollbar-gutter:auto!important;
+  scrollbar-color:auto!important
 }
-:is(.ck-root *,.ck-tags-popover,.ck-tags-popover *)::-webkit-scrollbar {
+.ck-root *::-webkit-scrollbar,.ck-tags-popover::-webkit-scrollbar,.ck-tags-popover *::-webkit-scrollbar {
   display:none!important;
   width:0!important;
   height:0!important
@@ -1294,6 +1307,10 @@ html.dark .ck-artifact-tag > .ck-mask-icon[data-icon="remarks"] {
   white-space:nowrap;
   transform:translateY(1.5px)
 }
+.ck-tab-label {
+  display:inline-block;
+  transform:translateY(1.5px)
+}
 /* ICT dark text hover: color-link-hover -> brand-20. */
 
 .ck-root .ck-step-heading>button:is(:hover,:focus-visible),.ck-root .ck-step-heading>button:is(:hover,:focus-visible) .ck-motion-title {
@@ -1381,6 +1398,10 @@ html.dark .ck-artifact-tag > .ck-mask-icon[data-icon="remarks"] {
   color:var(--color-icon-primary)
 }
 .ck-root .ck-thought [data-icon="thought"] {
+  width:.875rem!important;
+  height:.875rem!important;
+  margin-inline:.0625rem;
+  flex:none;
   color:var(--color-icon-secondary)
 }
 html:not(.dark) .ck-root .ck-thought > summary > .ck-mask-icon[data-icon="thought"],
@@ -1464,9 +1485,9 @@ html:not(.dark) .ck-root .ck-history-summary > .ck-mask-icon[data-icon="thought"
   margin-inline-start: auto;
   color: var(--color-icon-secondary);
 }
-.ck-planning-header + .ck-process:not([hidden]),
+.ck-planning-header + .ck-process-reveal > div > .ck-process,
 .ck-root .ck-generated.is-process-collapsed:has(.ck-planning-header) .ck-completion,
-.ck-planning-header + .ck-process[hidden] + :not([hidden]) {
+.ck-planning-header + .ck-process-reveal:not(.is-open) + :not([hidden]) {
   border-top: 1px solid var(--color-border-separator);
   padding-top: 1rem;
   margin-top: 1rem;

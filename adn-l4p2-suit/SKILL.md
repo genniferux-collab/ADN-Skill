@@ -37,6 +37,8 @@ node "<skill-dir>/scripts/doctor.cjs"
 #       "<skill-dir>/scripts/<脚本>.cjs" 并传入目标项目或配置文件路径；若 node 不在 PATH，使用本机 node 绝对路径。
 ```
 
+独立 HTML 预览通过本地 HTTP 服务打开，避免 `file://` 下相对路径的 SVG 遮罩图标无法加载。
+
 ## 二、低 Token 与修改红线（MANDATORY）
 
 1. **禁止全文通读配置或静态分片**：查看/修改配置一律优先使用 `inspect-config.cjs`、`patch-config.cjs`、`upsert-case.cjs`；`business.config.json` 支持静态分片字段 `tasksFile`、`homeScopeProfilesFile`、`exampleEventDetailsFile`（内联同名字段按 ID 覆盖合并，100% 兼容老单文件配置）。

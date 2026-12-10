@@ -17,6 +17,12 @@
 
 外高桥 DC 出口 BGP 邻居中断是可执行的本地示例。`exampleEventDetails[eventId].demoExecution: true`、初始 `phase: "running"`。首次点击才启动同一实例，依次定位告警、诊断、处置、核验；离开详情后继续。验证结束后用 `finalArtifactId` 展示报告，取 `executionResult.summary` 更新本事件及 `executionResult.taskId` 引用的任务。完成后重进直接查看报告。普通快照、作者演示和业务适配器各用自己的状态来源。
 
+## 子步骤最小示例
+
+[示例配置](../assets/examples/substep.case.json)包含一个主步骤、一段思考、一个执行子步骤和一个画布产物。先用 `create-project.cjs --out ./substep-demo --detail-preview demo` 生成项目，再在项目中使用 `node scripts/upsert-case.cjs --case <skill-dir>/assets/examples/substep.case.json --target demo --prepend` 写入示例并重新构建。从首页「子步骤演示」进入。
+
+`steps[].substeps` 按业务顺序填写，行内提供 `id`、`kind`（`thought` 或 `execution`）、`title`、`description` 和来源 `status`（`pending`、`running`、`complete`）。各步骤和子步骤的 ID 在详情内保持唯一。执行子步骤用 `artifactIds` 引用所属主步骤的产物。示例配置中的 `replaySubsteps: true` 让演示从思考播到执行，真实详情按来源状态展示。
+
 ## 按改动读取
 
 | 改动 | 首读规则 | 源码入口 |

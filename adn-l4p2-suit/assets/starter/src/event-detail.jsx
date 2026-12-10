@@ -258,7 +258,7 @@ export function RecordWorkspace({
         {loadError && <p className="suite-detail-error" role="alert">详情加载失败，已保留事件记录。{loadError}</p>}
       </ConversationResponse>
     </LuiPanel>
-    <section className="ck-canvas" aria-label="事件记录画布" inert={luiFocus ? '' : undefined}><header className="ck-canvas-head"><h2 className="ck-tab ck-panorama is-active"><Icon name="panorama" size={14} />全景画布</h2><CanvasExpandButton full={full} onToggle={() => setFull(value => !value)} /></header>
+    <section className="ck-canvas" aria-label="事件记录画布" inert={luiFocus ? '' : undefined}><header className="ck-canvas-head"><h2 className="ck-tab ck-panorama is-active"><Icon name="panorama" size={14} /><span className="ck-tab-label">全景画布</span></h2><CanvasExpandButton full={full} onToggle={() => setFull(value => !value)} /></header>
       <ScrollArea areaRef={right} label="事件详情画布滚动条">
         {fault ? <FaultRecordCards record={record} config={config} /> : <RecordSummaryCard title="事件摘要">
           <p className="suite-source-text">{event.detail || '未提供事件描述。'}</p>
@@ -412,7 +412,7 @@ function EventDetailSession({
         {source?.pending && <span role="status">正在读取详情</span>}
         {source?.error && <span role="alert">详情更新失败，保留上次记录。</span>}
       </div>}
-      <Workspace attentionEntry={fromAttention} composerActive={active} key={detailWorkspaceId} {...detail} hostNewConversation luiOpenRequest={luiOpenRequest} executionState={execution?.state} sourceSnapshot responseIcon={detail.phase === 'complete' ? 'completed' : undefined} sourceNotice={sourceNotice} artifactTagAppearance={fromAttention ? 'attention' : undefined} event={{
+      <Workspace allowSubstepReplay={!!exampleDetail && detail === exampleDetail} attentionEntry={fromAttention} composerActive={active} key={detailWorkspaceId} {...detail} hostNewConversation luiOpenRequest={luiOpenRequest} executionState={execution?.state} sourceSnapshot responseIcon={detail.phase === 'complete' ? 'completed' : undefined} sourceNotice={sourceNotice} artifactTagAppearance={fromAttention ? 'attention' : undefined} event={{
         ...detail.event,
         id: detailWorkspaceId
       }} actionEventId={record.event.id} artifactActions={adapters.artifactActions} completedAt={detail.completedAt || ''} duration={detail.duration || ''} shortcuts={businessShortcuts(config)} onBack={goCockpit} onNewConversation={startNewConversation} onHeaderAction={label => toast(label + '入口尚未接入业务系统。')} onSubmit={submit} renderArtifact={artifact => <ArtifactContent artifact={artifact} />} />

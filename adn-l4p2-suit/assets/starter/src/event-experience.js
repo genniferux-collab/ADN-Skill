@@ -59,6 +59,20 @@ function validateEventDetail(detail, eventId) {
         }
       }
     }
+    if(step.replaySubsteps!==undefined)need(typeof step.replaySubsteps==='boolean'&&Array.isArray(step.substeps),'replaySubsteps 需要布尔值和子步骤数组');
+    if(step.substeps!==undefined){
+      need(Array.isArray(step.substeps),'substeps 必须为数组');
+      if(Array.isArray(step.substeps)){
+        unique(step.substeps,'子步骤');
+        const owned=new Set();
+        for(const child of step.substeps){
+          if(!object(child))continue;
+          need(['thought','execution'].includes(child.kind)&&['pending','running','complete'].includes(child.status)&&text(child.description),'子步骤需要 kind、status 和 description');
+          if(child.artifactIds!==undefined)need(child.kind==='execution'&&validEvidence(child.artifactIds)&&child.artifactIds.every(id=>Array.isArray(refs)&&refs.includes(id)&&!owned.has(id)),'子步骤须唯一引用本主步骤的产物');
+          if(Array.isArray(child.artifactIds))for(const id of child.artifactIds)owned.add(id);
+        }
+      }
+    }
     for (const field of ['description', 'runningText']) if (step[field] !== undefined) need(typeof step[field] === 'string', '步骤 ' + field + ' 必须为文本');
   }
   if (detail.phase === 'running') need(Number.isInteger(detail.activeIndex) && detail.activeIndex >= 0 && detail.activeIndex < steps.length, 'running 详情需要有效的 activeIndex');else if (detail.activeIndex !== undefined) need(Number.isInteger(detail.activeIndex) && detail.activeIndex >= 0 && detail.activeIndex < Math.max(1, steps.length), 'activeIndex 超出步骤范围');

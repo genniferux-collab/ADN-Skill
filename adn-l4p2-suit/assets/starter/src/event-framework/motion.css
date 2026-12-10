@@ -156,3 +156,21 @@
   background:var(--ck-step-connector);
   pointer-events:none
 }
+.ck-thinking-reveal {
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1)
+}
+.ck-thinking-reveal.is-open {
+  grid-template-rows:1fr
+}
+.ck-thinking-reveal>div {
+  display:flow-root;
+  min-height:0;
+  overflow:hidden
+}
+@media(prefers-reduced-motion:reduce) {
+  .ck-thinking-reveal {
+    transition:none
+  }
+}

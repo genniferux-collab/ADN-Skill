@@ -10,19 +10,24 @@ export function StreamText({
   animate = true,
   speed = 48,
   delay = 0,
-  className = ''
+  className = '',
+  onProgress
 }) {
   const units = useMemo(() => textUnits(text), [text]);
   const [shown, setShown] = useState(() => animate && !prefersReducedMotion() ? -1 : units.length);
+  const progressRef = useRef(onProgress);
+  progressRef.current = onProgress;
   useEffect(() => {
     if (!animate || prefersReducedMotion()) {
       setShown(units.length);
+      progressRef.current?.(1);
       return;
     }
     setShown(-1);
     let frame = 0,
       started = null,
       last = -1;
+    const total = Math.max(1, units.length);
     const tick = now => {
       started ??= now;
       const elapsed = now - started - delay;
@@ -31,6 +36,7 @@ export function StreamText({
         if (count !== last) {
           setShown(count);
           last = count;
+          progressRef.current?.(count / total);
         }
         if (count >= units.length) return;
       }
@@ -41,7 +47,10 @@ export function StreamText({
   }, [text, units, animate, speed, delay]);
   if (shown < 0) return null;
   const typing = shown < units.length;
-  return <Tag className={'ck-stream-text ' + className} aria-busy={typing}><span>{units.slice(0, shown).map((word, i) => <span key={i} className={animate ? 'ck-stream-unit' : undefined}>{word}</span>)}{typing && <span className="ck-stream-caret" aria-hidden="true" />}</span></Tag>;
+  const headEnd = animate && typing ? Math.max(0, shown - 10) : shown;
+  const head = headEnd > 0 ? units.slice(0, headEnd).join('') : '';
+  const tail = animate && typing ? units.slice(headEnd, shown) : [];
+  return <Tag className={'ck-stream-text ' + className} aria-busy={typing}><span>{head}{tail.map((word, i) => <span key={headEnd + i} className="ck-stream-unit">{word}</span>)}{typing && <span className="ck-stream-caret" aria-hidden="true" />}</span></Tag>;
 }
 export function MotionTitle({
   text,

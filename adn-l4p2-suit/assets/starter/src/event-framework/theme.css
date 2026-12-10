@@ -305,6 +305,9 @@ html:not(.dark) .ck-canvas .ck-artifact-card:not(.is-preparing) {
   box-shadow:-0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-violet) 17%,transparent),
     0.125rem 0 0.75rem color-mix(in srgb,var(--ck-process-orange) 17%,transparent);
 }
+html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer {
+  background:#2A2A2A;
+}
 :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer .ck-command-header {
   height:auto;
   margin:.25rem .5rem -.25rem 0;
