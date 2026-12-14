@@ -1,0 +1,42 @@
+<svg viewBox="0 0 402.672 254" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402.671875" height="254.000000" fill="none" customFrame="#000000">
+	<defs>
+		<g id="pixso_custom_effect_0">
+			<effect visibility="visible" effectType="gaussianBlur" stdDeviation="48" />
+		</g>
+		<filter id="filter_0" width="354.671875" height="206.000000" x="24.000000" y="24.000000" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_0)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feBlend result="shape" in="SourceGraphic" in2="BackgroundImageFix" mode="normal" />
+			<feGaussianBlur stdDeviation="16" result="effect_layerBlur_1" />
+		</filter>
+		<linearGradient id="paint_linear_0" x1="330.671875" x2="71.9999695" y1="72" y2="72" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(173,102,255)" offset="0" stop-opacity="0.400000006" />
+			<stop stop-color="rgb(102,143,255)" offset="0.270693183" stop-opacity="0.480000019" />
+			<stop stop-color="rgb(255,102,107)" offset="0.55978471" stop-opacity="0.400000006" />
+			<stop stop-color="rgb(255,148,102)" offset="0.753964365" stop-opacity="0.400000006" />
+			<stop stop-color="rgb(255,173,102)" offset="1" stop-opacity="0.319999993" />
+		</linearGradient>
+		<g id="pixso_custom_effect_1">
+			<effect visibility="visible" effectType="gaussianBlur" stdDeviation="72" />
+		</g>
+		<filter id="filter_1" width="402.671875" height="254.000000" x="0.000000" y="0.000000" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_1)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feBlend result="shape" in="SourceGraphic" in2="BackgroundImageFix" mode="normal" />
+			<feGaussianBlur stdDeviation="24" result="effect_layerBlur_1" />
+		</filter>
+		<linearGradient id="paint_linear_1" x1="330.671875" x2="71.9999695" y1="72" y2="72" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(173,102,255)" offset="0" stop-opacity="0.400000006" />
+			<stop stop-color="rgb(102,143,255)" offset="0.270693183" stop-opacity="0.480000019" />
+			<stop stop-color="rgb(255,102,107)" offset="0.55978471" stop-opacity="0.400000006" />
+			<stop stop-color="rgb(255,148,102)" offset="0.753964365" stop-opacity="0.400000006" />
+			<stop stop-color="rgb(255,173,102)" offset="1" stop-opacity="0.319999993" />
+		</linearGradient>
+	</defs>
+	<g id="光晕">
+		<g filter="url(#filter_0)">
+			<path id="合并" d="M122.126 78.2705C136.522 74.372 156.713 72 181.893 72C236.044 72 330.672 80.9091 330.672 96.5C330.672 112.091 236.044 121 181.893 121C174.97 121 168.424 120.821 162.272 120.48C162.529 122.592 162.663 124.747 162.663 126.936C162.663 129.169 162.524 131.367 162.256 133.521C168.413 133.18 174.964 133 181.893 133C236.044 133 330.672 137.9 330.672 157.5C330.672 177.1 236.044 182 181.893 182C156.517 182 136.208 179.591 121.791 175.638C120.324 175.793 118.836 175.872 117.331 175.872C92.2955 175.872 72 153.963 72 126.936C72 99.9094 92.2955 78 117.331 78C118.951 78 120.551 78.0917 122.126 78.2705Z" fill="url(#paint_linear_0)" fill-opacity="0.239999995" fill-rule="evenodd" />
+		</g>
+		<g filter="url(#filter_1)">
+			<path id="合并" d="M122.126 78.2705C136.522 74.372 156.713 72 181.893 72C236.044 72 330.672 80.9091 330.672 96.5C330.672 112.091 236.044 121 181.893 121C174.97 121 168.424 120.821 162.272 120.48C162.529 122.592 162.663 124.747 162.663 126.936C162.663 129.169 162.524 131.367 162.256 133.521C168.413 133.18 174.964 133 181.893 133C236.044 133 330.672 137.9 330.672 157.5C330.672 177.1 236.044 182 181.893 182C156.517 182 136.208 179.591 121.791 175.638C120.324 175.793 118.836 175.872 117.331 175.872C92.2955 175.872 72 153.963 72 126.936C72 99.9094 92.2955 78 117.331 78C118.951 78 120.551 78.0917 122.126 78.2705Z" fill="url(#paint_linear_1)" fill-opacity="0.400000006" fill-rule="evenodd" />
+		</g>
+	</g>
+</svg>

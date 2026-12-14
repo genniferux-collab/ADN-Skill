@@ -6,7 +6,7 @@ import './result-card.css';
 
 const alarmLabels={pending:'待决策',processing:'处置中',closed:'已处置'};
 
-export default function FinalArtifact({artifact,timestamp,onLocate,highlight=0,artifacts=[],eventId,artifactActions={}}){
+export default function FinalArtifact({artifact,timestamp,onPreview,onLocate,highlight=0,artifacts=[],eventId,artifactActions={}}){
  const type=finalResultType(artifact);
  const alarm=type==='alarm',report=type==='report';
  const status=alarm?alarmLabels[artifact.dispositionStatus]:type==='document'?artifact.statusLabel:null;
@@ -36,7 +36,7 @@ export default function FinalArtifact({artifact,timestamp,onLocate,highlight=0,a
    <div className="ck-result-heading">
     {report?<strong title={artifact.title}>{artifact.title}</strong>:<button type="button" className="ck-result-locate" aria-label={'定位'+artifact.title} onClick={locate}><strong title={artifact.title}>{artifact.title}</strong></button>}
     {status&&<span className="ck-result-status">{status}</span>}
-    {report&&<button type="button" className="ck-result-locate ck-preview" aria-label={'预览'+artifact.title} onClick={locate}>预览</button>}
+    {report&&artifact.openInTab!==false&&onPreview&&<button type="button" className="ck-result-locate ck-preview" aria-label={'预览'+artifact.title} onClick={()=>onPreview(artifact.id)}>预览</button>}
     {evidence.length>0&&<button type="button" className="ck-result-toggle" aria-label={expanded?'收起证据':'展开证据'} aria-expanded={expanded}
       aria-controls={evidenceId} onClick={()=>setExpanded(!expanded)}><Chevron open={expanded}/></button>}
    </div>

@@ -3,7 +3,7 @@ import ArtifactTags from './artifact-tags.jsx';
 import { Checkbox, Dropdown } from 'antd';
 import FinalArtifact from './result-card.jsx';
 export { FinalArtifact };
-import PreparingCanvas from './preparing.jsx';
+import PreparingCanvas, {PlanningCanvas} from './preparing.jsx';
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Icon, { Chevron, ArtifactIcon } from './icon.jsx';
 import LuiPanel, { LuiHeader } from './lui-panel.jsx';
@@ -61,6 +61,7 @@ export function CanvasArtifact({
   artifact,
   children,
   onLocate,
+  onDownload,
   onOpen,
   highlight,
   standalone = false,
@@ -68,8 +69,10 @@ export function CanvasArtifact({
   final = false,
   interactive = true
 }) {
+  const download = interactive && artifact.downloadable && typeof onDownload==='function' &&
+    <button type="button" className="ck-download-artifact" aria-label={'下载：'+artifact.title} onClick={()=>onDownload(artifact)}><Icon name="download" size={14}/>{artifact.downloadLabel || '下载'}</button>;
   const supportsTab = artifact.openInTab ?? (standaloneKinds.has(artifact.kind) || standaloneContent.has(artifact.content?.type) || artifact.artifactType === 'report');
-  return <section data-canvas-artifact={artifact.id} tabIndex={interactive ? 0 : undefined} aria-busy={interactive ? undefined : true} style={highlightStyle(highlight)} className={(standalone && artifact.kind === 'editor' ? 'ck-editor-surface ' : 'ck-artifact-card ') + (artifact.surface === 'dots' ? 'has-dots' : 'is-plain') + (highlight ? ' is-highlight' : '') + (preparing ? ' is-preparing' : '')} onClick={e => {
+  return <section data-canvas-artifact={artifact.id} tabIndex={interactive ? 0 : undefined} aria-busy={interactive ? undefined : true} style={highlightStyle(highlight)} className={(standalone ? 'ck-editor-surface ' : 'ck-artifact-card ') + (artifact.surface === 'dots' ? 'has-dots' : 'is-plain') + (highlight ? ' is-highlight' : '') + (preparing ? ' is-preparing' : '')} onClick={e => {
     if (interactive && !e.target.closest('button,a,input,select,textarea,summary,label[for],[role="button"],[role="tab"],[role="checkbox"],[data-canvas-interactive]')) onLocate(artifact.id);
   }} onKeyDown={e => {
     if (interactive && e.target === e.currentTarget && ['Enter', ' '].includes(e.key)) {
@@ -78,9 +81,10 @@ export function CanvasArtifact({
     }
   }}>
   {artifact.beam && <IntelligenceBeam active radius={16} />}
-  <header className="ck-artifact-heading" hidden={preparing || standalone && artifact.kind === 'editor'}><ArtifactTitle artifact={artifact} final={final} />{interactive && supportsTab && !standalone && <button className="ck-open-artifact" aria-label={'新开页签：' + artifact.title} title="新开页签" onClick={() => onOpen(artifact.id)}><Icon name="open-tab" size={14} /></button>}</header>
+  <header className="ck-artifact-heading" hidden={preparing || standalone}><ArtifactTitle artifact={artifact} final={final} /><div className="ck-artifact-actions">{!standalone && download}{download && supportsTab && !standalone && <span className="ck-artifact-action-divider" aria-hidden="true"/>}{interactive && supportsTab && !standalone && <button className="ck-open-artifact" aria-label={'新开页签：' + artifact.title} title="新开页签" onClick={() => onOpen(artifact.id)}><Icon name="open-tab" size={14} /></button>}</div></header>
+  {standalone && download && <div className="ck-standalone-actions">{download}</div>}
   <div className="ck-artifact-body" style={{
-      paddingTop: standalone && artifact.kind === 'editor' ? 0 : artifact.contentGap ?? 16
+      paddingTop: standalone ? 0 : artifact.contentGap ?? 16
     }}>{children}</div>
  </section>;
 }
@@ -95,6 +99,7 @@ function Completion({
   animate,
   onLocate,
   highlight,
+  onPreview,
   onPresented,
   forceReveal
 }) {
@@ -114,7 +119,7 @@ function Completion({
   useEffect(() => {
     if (ready) onPresented();
   }, [ready, onPresented]);
-  return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line, i) => <StreamText key={i} {...line} speed={speed} animate={animate} />)}{ready && artifact && <FinalArtifact key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight} />}</section>;
+  return <section className="ck-completion" aria-label="事件处理结论">{lines.map((line, i) => <StreamText key={i} {...line} speed={speed} animate={animate} />)}{ready && artifact && <FinalArtifact onPreview={onPreview} key={artifact.id} artifact={artifact} artifacts={artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={timestamp} onLocate={onLocate} highlight={highlight} />}</section>;
 }
 const responseMoreItems = [{
   key: 'favorite',
@@ -133,6 +138,8 @@ const formatTime = (d = new Date()) => {
 export default function EventWorkspace({
   attentionEntry = false,
   event,
+  previousRounds = [],
+  onDownload,
   actionEventId = event.id,
   artifactActions,
   steps = [],
@@ -263,12 +270,12 @@ export default function EventWorkspace({
   const [readyChildren,setReadyChildren]=useState([]);
   const publishChild=useCallback(id=>setReadyChildren(previous=>previous.includes(id)?previous:[...previous,id]),[]);
   const finishChild=useCallback(id=>setDoneChildren(previous=>previous.includes(id)?previous:[...previous,id]),[]);
-  useEffect(()=>{setDoneChildren([]);setReadyChildren([]);},[event.id]);
-  const followChildren=phase==='running'&&!!steps[activeIndex]?.substeps?.length;
+  useEffect(()=>{setDoneChildren([]);setReadyChildren([]);},[event.id,previousRounds.length]);
+  const followOutput=phase!=='complete';
   useLayoutEffect(()=>{
     const area=lui.current;
     const content=area?.querySelector('.ck-scroll-content');
-    if(!followChildren||!composerActive||!expanded||!content)return;
+    if(!followOutput||!composerActive||!expanded||!content)return;
     let previous=content.offsetHeight;
     const observer=new ResizeObserver(()=>{
       const height=content.offsetHeight;
@@ -277,7 +284,7 @@ export default function EventWorkspace({
     });
     observer.observe(content);
     return ()=>observer.disconnect();
-  },[followChildren,composerActive,expanded,event.id]);
+  },[followOutput,composerActive,expanded,event.id]);
   const [draft, setDraft] = useState(null);
   const [open, setOpen] = useState(() => disclosureState(steps, phase, activeIndex, completeBehavior).open),
     [selected, setSelected] = useState(null),
@@ -293,7 +300,18 @@ export default function EventWorkspace({
   const [conclusionsOnly, setConclusionsOnly] = useState(false);
   const intentProcess = canvasVariant === 'intent-process';
   const canvasPanelId = useId();
-  const openedArtifacts = tabs.map(id => artifacts.find(artifact => artifact.id === id)).filter(Boolean);
+  const archive = previousRounds.flatMap(round=>round.artifacts);
+  const archivedIds = new Set(archive.map(a=>a.id));
+  const [childTarget,setChildTarget]=useState(null);
+  const [revealed,setRevealed]=useState({});
+  const revealHistory=(id,kind)=>{
+    const round=previousRounds.find(r=>kind==='step'?r.steps.some(s=>s.id===id):r.artifacts.some(a=>a.id===id));
+    if(!round)return false;
+    const step=kind==='step'?{id}:owningStep(round.steps,id);
+    if(kind==='step'||round.finalArtifactId!==id)setRevealed(old=>({...old,[round.id]:true,...(step?{[step.id]:true}:{})}));
+    return true;
+  };
+  const openedArtifacts = tabs.map(id => [...archive,...artifacts].find(artifact => artifact.id === id)).filter(Boolean);
   const tabId = index => `${canvasPanelId}-tab-${index}`;
   const enabled = motion.enabled !== false,
     speed = motion.speed || 48,
@@ -302,10 +320,22 @@ export default function EventWorkspace({
     groups = orderedGroups(steps, artifacts);
   const final = finalArtifactId ? artifacts.find(a => a.id === finalArtifactId) : groups.flatMap(g => g.artifacts).filter(a=>!steps.some(step=>step.substeps?.some(child=>child.artifactIds?.includes(a.id)))).at(-1);
   const sharedHeading = intentProcess && steps.find(step => step.id === canvasHeadingStepId);
-  const canvasGroups = intentProcess ? [{
+  const roundCount=useRef(previousRounds.length);
+  useLayoutEffect(()=>{
+    if(roundCount.current===previousRounds.length)return;
+    roundCount.current=previousRounds.length;
+    followLui.current=followCanvas.current=true;
+    setActiveTab(null);
+    setConclusionsOnly(false);
+    setFeedback(null);
+    setChildTarget(null);
+  },[previousRounds.length]);
+  const currentGroups = intentProcess ? [{
     step: sharedHeading || steps[activeIndex],
     artifacts: groups.flatMap(group => group.artifacts)
   }] : groups;
+  const canvasGroups = [...previousRounds.flatMap(r=>orderedGroups(r.steps,r.artifacts).map(g=>({...g,archived:true}))), ...currentGroups];
+  const isFinal=id=>id===final?.id || previousRounds.some(r=>r.finalArtifactId===id);
   const hasProcess = !sourceSnapshot || steps.length > 0 || !!event.thought || !!event.intent;
   const targetLui = isTargetLui();
   const responseTitle = sourceSnapshot && event.responseTitle || (running ? '正在执行处置步骤' : '已完成思考');
@@ -319,10 +349,11 @@ export default function EventWorkspace({
       setPresented(false);
       setForceReveal(false);
     }
-  }, [phase, activeIndex, event.id, completeBehavior]);
+  }, [phase, activeIndex, event.id, previousRounds.length, completeBehavior]);
   useEffect(() => {
     setLuiFocus(false);
     setFull(false);
+    setRevealed({});setChildTarget(null);
     setTabs([]);
     setActiveTab(null);
     setConclusionsOnly(false);
@@ -354,9 +385,9 @@ export default function EventWorkspace({
     const frame = requestAnimationFrame(() => {
       if (thinking) {
         if (followLui.current) lui.current?.scrollTo({
-          top: 0
+          top: previousRounds.length ? lui.current.scrollHeight : 0
         });
-        if (followCanvas.current) canvas.current?.scrollTo({
+        if (!archive.length && !activeTab && followCanvas.current) canvas.current?.scrollTo({
           top: 0
         });
         return;
@@ -374,7 +405,7 @@ export default function EventWorkspace({
       stopLui?.();
       stopCanvas?.();
     };
-  }, [phase, activeIndex, event.id, activeArtifactIndex, steps[activeIndex]?.completed]);
+  }, [phase, activeIndex, event.id, previousRounds.length, activeArtifactIndex, steps[activeIndex]?.completed]);
   const [locateSequence, setLocateSequence] = useState(0);
   const flash = (side, id, kind = 'artifact') => {
     clearTimeout(timer.current);
@@ -420,11 +451,13 @@ export default function EventWorkspace({
       switchTab(null);
     } else {
       setFull(false);
+      if(!revealHistory(id,"step")) {
       setExpanded(true);
       setOpen(o => ({
         ...o,
         [id]: true
       }));
+      }
     }
     clearTimeout(timer.current);
     setHighlight(null);
@@ -437,6 +470,8 @@ export default function EventWorkspace({
       id
     };
     setFull(false);
+    setChildTarget({id});
+    if(revealHistory(id,"artifact")){flash("lui",id);return;}
     const isConclusion = phase === 'complete' && id === final?.id;
     const step = isConclusion ? null : owningStep(steps, id);
     if (step) {
@@ -514,6 +549,7 @@ export default function EventWorkspace({
     }
   };
   const stateFor = a => {
+    if(archivedIds.has(a.id))return {visible:true,generating:false};
     const state = artifactState(a, steps, phase, activeIndex, {
       activeArtifactIndex,
       generationMode
@@ -530,7 +566,7 @@ export default function EventWorkspace({
       generating: true
     } : state;
   };
-  const preparingWithoutEvidence = replayingSnapshot && phase === 'running' && !artifacts.some(a => stateFor(a).visible);
+  const preparingWithoutEvidence = phase === 'running' && !artifacts.some(a => stateFor(a).visible);
   const processCanvas = intentProcess && !thinking;
   const canFilterConclusions = processCanvas && showConclusionFilter;
   const filterActive = canFilterConclusions && conclusionsOnly && !activeTab;
@@ -538,7 +574,8 @@ export default function EventWorkspace({
   const artifactContent = a => renderArtifact ? renderArtifact(a, {
     ...stateFor(a),
     loadingStage: loadingStage(a, stateFor(a)),
-    phase,
+    phase:archivedIds.has(a.id)?"complete":phase,
+    standalone:activeTab===a.id,
     activeIndex
   }) : <p>通过 renderArtifact 接入此产物内容。</p>;
   const closeWorkspace = () => {
@@ -566,6 +603,24 @@ export default function EventWorkspace({
          <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={closeWorkspace} />
        </div>}
    </LuiHeader>} composer={<Composer inlineCommands={targetLui} active={composerActive} key={event.id} draftRequest={draft?.eventId === event.id ? draft : null} shortcuts={shortcuts} onSubmit={onSubmit} onVoice={onVoice} disclaimer={disclaimer} />}>
+   {!newConversation && previousRounds.map(round=>{
+     const result=round.artifacts.find(a=>a.id===round.finalArtifactId);
+     const toggleHistory=id=>setRevealed(old=>({...old,[id]:!old[id]}));
+     return <ConversationResponse key={round.id} complete prompt={round.prompt} title="已完成思考" icon="completed"
+       processStatus={targetLui?'已完成':undefined} expanded={!!revealed[round.id]} onToggle={()=>toggleHistory(round.id)}
+       process={round.steps.length>0 && <div className="ck-steps">{round.steps.map(step=>{
+         const tags=round.artifacts.filter(a=>stepArtifactIds(step).includes(a.id)&&a!==result);
+         return <ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!revealed[step.id]}
+           nodeIcon="step-done" stateLabel="已完成" onToggle={()=>toggleHistory(step.id)} onLocate={tags.length?()=>locateStep('canvas',step.id):undefined}>
+           {step.description && <p>{step.description}</p>}
+           {!!step.substeps?.length && <Substeps target={childTarget} entries={step.substeps.map(c=>({...c,status:'complete'}))} completed={[]} artifacts={round.artifacts} stateFor={stateFor} onLocate={locateCanvas} highlighted={id=>highlighted('lui',id)} highlightStyle={highlightStyle} appearance={artifactTagAppearance} animate={false}/>}
+           <ArtifactTags artifacts={tags.filter(a=>!step.substeps?.some(c=>c.artifactIds?.includes(a.id)))} onLocate={locateCanvas} highlighted={id=>highlighted('lui',id)} highlightStyle={highlightStyle} appearance={artifactTagAppearance}/>
+         </ConversationStep>;
+       })}</div>}>
+       {round.summary && <p>{round.summary}</p>}
+       {result && <FinalArtifact artifact={result} artifacts={round.artifacts} eventId={actionEventId} artifactActions={artifactActions} timestamp={round.completedAt} onLocate={locateCanvas} onPreview={openTab} highlight={highlighted('lui',result.id)}/>}
+     </ConversationResponse>;
+   })}
    {newConversation && <WelcomeHome onChoose={text => setDraft({
         text,
         eventId: event.id
@@ -585,7 +640,7 @@ export default function EventWorkspace({
             const highlight = highlighted('lui', step.id, 'step');
             const row = <ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!open[step.id]} running={state.running} selected={state.selected} animate={state.running && enabled} nodeIcon={state.running ? 'step-running' : state.selected ? 'step-selected' : 'step-done'} stateLabel={state.running ? '进行中' : '已完成'} highlight={highlight} style={highlightStyle(highlight)} onToggle={!sourceSnapshot || running || description || tags.length > 0 || hasHistory || step.substeps?.length ? () => toggle(step.id) : undefined} onLocate={stepArtifacts.some(a => stateFor(a).visible) || sharedHeading?.id === step.id ? () => locateStep('canvas', step.id) : undefined}>
          {description && <StreamText text={description} animate={state.running && enabled} speed={speed} />}
-         {!!step.substeps?.length&&<Substeps entries={step.substeps} replay={allowSubstepReplay&&step.replaySubsteps===true&&state.running}
+         {!!step.substeps?.length&&<Substeps target={childTarget} entries={step.substeps} replay={allowSubstepReplay&&step.replaySubsteps===true&&state.running}
            completed={doneChildren} publish={publishChild} finish={finishChild} artifacts={artifacts} stateFor={stateFor}
            onLocate={locateCanvas} highlighted={id=>highlighted('lui',id)} highlightStyle={highlightStyle}
            appearance={artifactTagAppearance} speed={speed} animate={enabled&&!paused}/>}
@@ -598,7 +653,7 @@ export default function EventWorkspace({
        </React.Fragment>;
           })}</div>
     </>}>
-    {phase === 'complete' && <><Completion key={event.id} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={generatedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui', final?.id)} onPresented={onPresented} forceReveal={forceReveal} />{presented && <footer className="ck-response-footer">{(generatedAt || elapsedDuration) && <span>{generatedAt}{generatedAt && elapsedDuration ? ' | ' : ''}{elapsedDuration ? '用时' + elapsedDuration + '秒' : ''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20} /></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20} /></button>{['like', 'dislike'].map(value => <button key={value} aria-label={value === 'like' ? '点赞' : '点踩'} aria-pressed={feedback === value} onClick={() => {
+    {phase === 'complete' && <><Completion onPreview={openTab} key={event.id+":"+previousRounds.length} blocks={conclusionBlocks} artifact={final} artifacts={artifacts} actionEventId={actionEventId} artifactActions={artifactActions} timestamp={generatedAt} speed={speed} animate={enabled} onLocate={locateCanvas} highlight={highlighted('lui', final?.id)} onPresented={onPresented} forceReveal={forceReveal} />{presented && <footer className="ck-response-footer">{(generatedAt || elapsedDuration) && <span>{generatedAt}{generatedAt && elapsedDuration ? ' | ' : ''}{elapsedDuration ? '用时' + elapsedDuration + '秒' : ''}</span>}<div className="ck-response-tools"><button aria-label="重新生成" disabled={!onRegenerate} onClick={onRegenerate}><Icon name="regenerate" size={20} /></button><button aria-label="复制回答" disabled={!copyText} onClick={copy}><Icon name="copy" size={20} /></button>{['like', 'dislike'].map(value => <button key={value} aria-label={value === 'like' ? '点赞' : '点踩'} aria-pressed={feedback === value} onClick={() => {
                 const next = nextFeedback(feedback, value);
                 setFeedback(next);
                 onFeedback?.(next);
@@ -628,7 +683,7 @@ export default function EventWorkspace({
      {openedArtifacts.length > 0 && <span className="ck-tab-divider" aria-hidden="true" />}
      {openedArtifacts.map((artifact, index) => <div className={'ck-tab' + (activeTab === artifact.id ? ' is-active' : '')} key={artifact.id}>
       <button type="button" role="tab" id={tabId(index + 1)} aria-controls={canvasPanelId} aria-selected={activeTab === artifact.id} tabIndex={activeTab === artifact.id ? 0 : -1} onClick={() => switchTab(artifact.id)} onKeyDown={event => onCanvasTabKey(event, artifact.id)}>
-       <ArtifactIcon artifact={artifact} final={artifact.id === final?.id} size={14} /><span className="ck-tab-label">{artifact.title}</span>
+       <ArtifactIcon artifact={artifact} final={isFinal(artifact.id)} size={14} /><span className="ck-tab-label">{artifact.title}</span>
       </button>
       <button type="button" className="ck-close-tab" aria-label={'关闭页签：' + artifact.title} onClick={event => closeTab(event, artifact.id)}><Icon name="close" size={14} /></button>
      </div>)}
@@ -636,18 +691,18 @@ export default function EventWorkspace({
     <CanvasExpandButton full={full} onToggle={() => setFull(value => !value)} />
    </header>
    <ScrollArea areaRef={canvas} label="画布内容滚动条" panelId={canvasPanelId} labelledBy={tabId(openedArtifacts.findIndex(artifact => artifact.id === activeTab) + 1)}>
-    {(thinking || preparingWithoutEvidence) && !filterActive && <div className="ck-preparing-card"><GeneratingArtifact paused={paused} /></div>}
+    {!filterActive && !activeTab && !archive.length && <PlanningCanvas active={thinking || preparingWithoutEvidence} paused={paused}/>}
     {canvasGroups.map((group, index) => {
           const visible = group.artifacts.some(artifact => stateFor(artifact).visible && (!activeTab || artifact.id === activeTab));
-          return <section key={intentProcess ? 'intent-process' : group.step?.id || index} data-canvas-step={group.step?.id} className="ck-canvas-step" hidden={!visible && !(processCanvas && !activeTab)}>
-      {!thinking && !activeTab && (group.step || intentProcess) && <header className="ck-canvas-step-heading">
+          return <section key={group.archived ? 'history:'+ (group.step?.id || group.artifacts[0]?.id) : intentProcess ? 'intent-process' : group.step?.id || index} data-canvas-step={group.step?.id} className="ck-canvas-step" hidden={!visible && !(!group.archived && processCanvas && !activeTab && !preparingWithoutEvidence)}>
+      {(!thinking || group.archived) && !activeTab && (group.step || intentProcess) && <header className="ck-canvas-step-heading">
        {group.step && <><h2>{group.step.title}</h2><button aria-label={'定位左侧步骤：' + group.step.title} onClick={() => locateStep('lui', group.step.id)}><Icon name="locate" size={12} /></button></>}
-       {canFilterConclusions && <Checkbox className="ck-conclusion-filter" checked={conclusionsOnly} onChange={e => {
+       {!group.archived && canFilterConclusions && <Checkbox className="ck-conclusion-filter" checked={conclusionsOnly} onChange={e => {
                 pauseFollow('canvas');
                 setConclusionsOnly(e.target.checked);
               }}>仅看结论</Checkbox>}
       </header>}
-      {filterActive && <ProcessConclusion conclusion={conclusion} artifacts={artifacts} showEvidence={phase === 'running'} onLocate={locateCanvas} />}
+      {!group.archived && filterActive && <ProcessConclusion conclusion={conclusion} artifacts={artifacts} showEvidence={phase === 'running'} onLocate={locateCanvas} />}
       {group.artifacts.map(artifact => {
               const state = stateFor(artifact),
                 stage = loadingStage(artifact, state);
@@ -656,7 +711,7 @@ export default function EventWorkspace({
               const compact = (!artifact.kind || artifact.kind === 'ordinary') && ready;
               const filtered = filterActive && !(phase === 'complete' && artifact.id === final?.id);
               return <div key={artifact.id} className="ck-artifact-slot" data-compact={compact || undefined} data-canvas-owner={intentProcess ? owningStep(steps, artifact.id)?.id : undefined} hidden={!state.visible || filtered || !!activeTab && artifact.id !== activeTab}>
-        <CanvasArtifact artifact={artifact} final={artifact.id === final?.id && !replayingSnapshot && (phase === 'complete' || !intentProcess)} onLocate={locateLui} onOpen={openTab} highlight={highlighted('canvas', artifact.id)} standalone={activeTab === artifact.id} interactive={ready} preparing={stage === 'preparing' && !artifact.showWhileGenerating || replayingSnapshot && artifact.id === final?.id}>
+        <CanvasArtifact onDownload={onDownload} artifact={artifact} final={group.archived ? isFinal(artifact.id) : artifact.id === final?.id && !replayingSnapshot && (phase === 'complete' || !intentProcess)} onLocate={locateLui} onOpen={openTab} highlight={highlighted('canvas', artifact.id)} standalone={activeTab === artifact.id} interactive={ready} preparing={stage === 'preparing' && !artifact.showWhileGenerating || replayingSnapshot && artifact.id === final?.id}>
          {showContent && <div className="ck-content-reveal">{artifactContent(artifact)}</div>}
          {state.generating && stage !== 'content' && !artifact.showWhileGenerating && (stage === 'skeleton' ? <ArtifactSkeleton kind={artifact.kind} /> : <GeneratingArtifact label={artifact.generatingLabel} paused={paused} />)}
         </CanvasArtifact>

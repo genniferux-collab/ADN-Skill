@@ -60,6 +60,7 @@ export function RequestReceiptSession({taskId,active}){
   if(preset)return <div className="ck-root suite-event-content" data-detail-state="example-request">
    <EventWorkspace
     {...preset}
+    onDownload={adapters.downloadArtifact}
     hostNewConversation
     luiOpenRequest={luiOpenRequest}
     event={{...preset.event,id:'request:'+task.id,title:task.title,prompt:task.prompt,responseTitle:'设计稿预置 · '+preset.event.responseTitle}}

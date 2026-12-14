@@ -7,6 +7,8 @@ metadata:
 
 # ADN L4P2 suit
 
+新增业务场景时，优先通过配置和业务内容渲染接口接入。步骤结构、收展、滚动跟随、产物标签、画布联动及通用动效复用公共框架。设计稿主要用于补充业务内容和特征组件。接入多轮任务前读[详情接口](references/detail/integration.md#多轮执行)。
+
 零外部依赖（仅需 Node.js 18+，无需 `npm install`），交付可离线打开的单文件 `index.page.html`（Node 预编译 JSX + ICT Design Token + Ant Design 5.29.3）与完整源码。常规生成、配置修改、加 Case 与构建验证只读本页即可闭环，无需预先跳转其他文档。
 
 ## 一、常用命令速查（单文件闭环）

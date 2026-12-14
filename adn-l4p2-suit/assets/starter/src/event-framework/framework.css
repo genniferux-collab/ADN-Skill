@@ -1492,3 +1492,19 @@ html:not(.dark) .ck-root .ck-history-summary > .ck-mask-icon[data-icon="thought"
   padding-top: 1rem;
   margin-top: 1rem;
 }
+
+.ck-root .ck-artifact-heading:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3)}
+.ck-root .ck-artifact-heading[hidden]{display:none}
+.ck-root .ck-artifact-actions,.ck-root .ck-standalone-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-3);flex-shrink:0}
+.ck-root .ck-artifact-actions:empty{display:none}
+.ck-root .ck-artifact-actions .ck-open-artifact{position:static;transform:none;width:.875rem;height:1.25rem}
+.ck-root .ck-artifact-action-divider{width:1px;height:.75rem;background:var(--ck-line)}
+.ck-root .ck-download-artifact{display:inline-flex;align-items:center;gap:var(--spacing-1);height:1.25rem;min-height:0;padding:0;font-size:var(--font-size-base);color:var(--ck-icon-primary);white-space:nowrap}
+.ck-root :is(.ck-open-artifact,.ck-download-artifact):is(:hover,:focus-visible){color:var(--ck-icon-hover)}
+.ck-root .ck-tab:not(.is-active):is(:hover,:focus-within){background:var(--ck-hover-overlay-subtle);color:var(--ck-text)}
+.ck-root .ck-tab:not(.is-active) [role=tab] .ck-mask-icon,.ck-root .ck-tab.is-active [role=tab] .ck-mask-icon{color:inherit}
+.ck-root .ck-artifact-tag:is(:hover,:focus-visible) .ck-mask-icon{color:inherit}
+.ck-root .ck-inline-commands>button[aria-haspopup=menu].ant-dropdown-open{background:var(--ck-hover-overlay-subtle);color:var(--ck-link)}
+.ck-root .ck-inline-commands>button[aria-haspopup=menu]:focus:not(:focus-visible){outline:none;box-shadow:none}
+.ck-canvas .ck-scroll-content:has(>.ck-planning-field){position:relative}
+.ck-canvas .ck-planning-field[aria-busy=true]{min-height:100%}

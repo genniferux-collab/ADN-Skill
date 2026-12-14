@@ -4,6 +4,94 @@ import config from '../business-config.js';
 import { Dropdown, Input, Select, Tabs } from 'antd';
 import { templateCatalog, templateValues, templateText, templateComplete } from './command-templates.js';
 import './command-templates.css';
+function useIntentCaretGlow(region,input,enabled,draft) {
+  const measure=useRef(null);
+
+  useLayoutEffect(()=>{
+    const surface=region.current;
+    if(!enabled||!surface) return;
+    const doc=surface.ownerDocument;
+    const mirror=doc.createElement("div");
+    mirror.setAttribute("aria-hidden","true");
+    Object.assign(mirror.style,{position:"fixed",left:"-9999px",top:"0",visibility:"hidden",pointerEvents:"none"});
+    doc.body.append(mirror);
+
+    let frame=0;
+    let fadeTimer=0;
+    let lastValue=input.current?.value??"";
+    let typing=false;
+    function update() {
+      const field=input.current;
+      if(!field||doc.activeElement!==field) {
+        clearTimeout(fadeTimer);
+        typing=false;
+        lastValue=field?.value??"";
+        delete surface.dataset.caretGlow;
+        return;
+      }
+      if(field.value!==lastValue) {
+        lastValue=field.value;
+        typing=Boolean(lastValue);
+        clearTimeout(fadeTimer);
+        if(typing) fadeTimer=setTimeout(()=>{
+          typing=false;
+          schedule();
+        },260);
+      }
+      const selection=field.selectionDirection==="backward"?field.selectionStart:field.selectionEnd;
+      const style=getComputedStyle(field);
+      for(const property of ["font","lineHeight","letterSpacing","textIndent","whiteSpace","overflowWrap","wordBreak","tabSize","direction","textAlign"]) {
+        mirror.style[property]=style[property];
+      }
+      mirror.style.width=field.clientWidth+"px";
+      // The last zero-width character preserves an empty line after a newline.
+      mirror.textContent=field.value+"\u200b";
+      const caret=doc.createRange();
+      caret.setStart(mirror.firstChild,selection);
+      caret.collapse(true);
+      const rect=caret.getBoundingClientRect();
+      const origin=mirror.getBoundingClientRect();
+      const x=field.offsetLeft+rect.left-origin.left-field.scrollLeft;
+      const y=field.offsetTop+(rect.top+rect.bottom)/2-origin.top-field.scrollTop;
+      const visible=y>=field.offsetTop&&y<=field.offsetTop+field.clientHeight;
+      // Keep the fading focus beam at its origin as the typing halo moves.
+      if(!field.value){
+        surface.style.setProperty("--intent-focus-x",x+"px");
+        surface.style.setProperty("--intent-focus-y",y+"px");
+      }
+      surface.style.setProperty("--intent-caret-x",x+"px");
+      surface.style.setProperty("--intent-caret-y",y+"px");
+      surface.dataset.caretGlow=visible?(field.value?(typing?"typing":"idle"):"focus"):"hidden";
+    }
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(update);
+    }
+    measure.current=schedule;
+    const events=["focusin","focusout","input","scroll"];
+    events.forEach(name=>surface.addEventListener(name,schedule,true));
+    doc.addEventListener("selectionchange",schedule);
+    const observer=new ResizeObserver(schedule);
+    const box=surface.querySelector(".ck-composer-box");
+    if(box) observer.observe(box);
+    schedule();
+    return ()=>{
+      measure.current=null;
+      clearTimeout(fadeTimer);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      events.forEach(name=>surface.removeEventListener(name,schedule,true));
+      doc.removeEventListener("selectionchange",schedule);
+      mirror.remove();
+      delete surface.dataset.caretGlow;
+      surface.style.removeProperty("--intent-caret-x");
+      surface.style.removeProperty("--intent-caret-y");
+    };
+  },[enabled,region,input]);
+
+  useLayoutEffect(()=>{measure.current?.();},[draft]);
+}
+
 export default function Composer({
   inlineCommands = false,
   intentArea = config.intentArea ?? {},
@@ -59,6 +147,7 @@ export default function Composer({
   }];
   const order = ['查网络', '查用户', '查应用', '查资源'];
   const categories = ['全部', ...[...new Set(templates.map(t => t.category).filter(c => c && c !== '全部'))].sort((a, b) => (order.includes(a) ? order.indexOf(a) : 99) - (order.includes(b) ? order.indexOf(b) : 99))];
+  useIntentCaretGlow(root,input,inlineCommands && active && !compact && !template,text);
   const displayed = template ? templateText(template, values, true) : text;
   useEffect(() => {
     if (!templatesOpen || !active) return;
@@ -239,7 +328,7 @@ export default function Composer({
      </Dropdown>}
     </div>;
   const upperCapsules = placement === 'above' && showCommands && <div className="ck-capsules" aria-label="快捷指令">{shortcuts.map(s => <button type="button" key={s.id} onClick={() => choose(s)}><Icon name={s.icon || 'command-document'} src={s.iconSrc} size={14} /><span className="ck-capsule-label">{s.label}</span></button>)}</div>;
-  return <div className="ck-composer-wrap" ref={root}>{upperCapsules}{files.length > 0 && <div className="ck-attachments">{files.map((f, i) => <span key={i}>{f.name}<button aria-label={'移除附件 ' + f.name} onClick={() => setFiles(files.filter((_, j) => i !== j))}>×</button></span>)}</div>}<div className="ck-composer-box">{command && templatesOpen && <section className="ck-template-panel" role="dialog" aria-label="提示词模板"><header><h2>模板</h2><button type="button" aria-label="关闭模板面板" onClick={() => setTemplatesOpen(false)}><span className="ck-template-close" aria-hidden="true" /></button></header><Tabs className="ck-template-categories" size="middle" tabBarGutter={32} activeKey={category} onChange={setCategory} items={categories.map(c => ({
+  return <div className="ck-composer-wrap" data-intent-glow={inlineCommands && !compact || undefined} ref={root}>{upperCapsules}{files.length > 0 && <div className="ck-attachments">{files.map((f, i) => <span key={i}>{f.name}<button aria-label={'移除附件 ' + f.name} onClick={() => setFiles(files.filter((_, j) => i !== j))}>×</button></span>)}</div>}<div className="ck-composer-box">{command && templatesOpen && <section className="ck-template-panel" role="dialog" aria-label="提示词模板"><header><h2>模板</h2><button type="button" aria-label="关闭模板面板" onClick={() => setTemplatesOpen(false)}><span className="ck-template-close" aria-hidden="true" /></button></header><Tabs className="ck-template-categories" size="middle" tabBarGutter={32} activeKey={category} onChange={setCategory} items={categories.map(c => ({
           key: c,
           label: c,
           children: <div className="ck-template-list" aria-label="模板列表">{!templates.length && <p className="ck-empty-templates">暂无可用模板</p>}{templates.filter(t => c === '全部' || t.category === c).map(t => <button className="ck-template-item" type="button" key={t.id} onClick={() => chooseTemplate(t)} title={t.title}><Icon src={t.iconSrc || './assets/event-framework/welcome/template-item.svg'} size={16} /><span><strong>{t.title}</strong><small>{templateText(t, templateValues(t), true)}</small></span></button>)}</div>

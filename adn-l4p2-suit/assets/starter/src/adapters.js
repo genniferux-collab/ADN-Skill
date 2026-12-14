@@ -8,4 +8,4 @@
 // It never creates steps, artifacts or progress from a task percentage.
 // artifactActions maps declared result action IDs to handlers receiving {eventId,artifact,actionId}.
 // Register only implemented host operations. A rejected Promise keeps the action available to retry.
-export const adapters={onSubmit:null,onOpenTask:null,loadTasks:null,loadAttentionEvents:null,loadEventDetail:null,artifactActions:{}};
+export const adapters={onSubmit:null,onOpenTask:null,loadTasks:null,loadAttentionEvents:null,loadEventDetail:null,downloadArtifact:null,artifactActions:{}};

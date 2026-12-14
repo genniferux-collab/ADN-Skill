@@ -1,28 +1,31 @@
-/* Pixso: 侧边栏参考 13:362553, 首页组件样式规则 8:538159. */
-.fabric-home-sidebar {
-  position:relative;
-  width:100%;
-  height:100%;
-  min-height:0;
-  overflow:hidden;
-  background:var(--gray-90) url("./assets/uploads/pixso-home/sidebar-background.png") top center / 100% auto no-repeat;
-  color:var(--adn-home-text);
-  font-size:var(--adn-home-font-body);
-  line-height:var(--adn-home-line-body);
-  isolation:isolate;
-  --fabric-home-card:rgba(42,42,42,.75);
-  font-weight:var(--adn-home-weight-body)
+/* Pixso: 侧边栏参考 84:188153, 首页组件样式规则 8:538159. */
+.fabric-home-sidebar{container-type:inline-size;position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:url("./assets/uploads/pixso-home/sidebar-bg-84-188153.svg") center / cover no-repeat,var(--gray-90);color:var(--adn-home-text);font-size:var(--adn-home-font-body);line-height:var(--adn-home-line-body);isolation:isolate;--fabric-home-card:rgba(42,42,42,.75);font-weight:var(--adn-home-weight-body)}
+.fabric-home-sidebar *{box-sizing:border-box}
+/* Native Pixso background frame 84:188153: 592×1032, mask 592×274 at top -122px, card 560×920 at top 88px, orb 48×48 at top 65px (center 89px). */
+.fabric-home-dark-art{position:absolute;inset:0;z-index:-2;pointer-events:none}
+/* Keep the blue core and taper the horizontal spill above the card edge. */
+.fabric-home-dark-art::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -20.608108cqw;
+  width: 100%;
+  aspect-ratio: 592 / 274;
+  background: url("./assets/uploads/pixso-home/sidebar-mask-84-188154.png") center / 100% 100% no-repeat;
+  mask-image:
+    radial-gradient(ellipse 11% 22% at 50% 76.64%, #000 44%, transparent 88%),
+    linear-gradient(#000 63%, #0003 74%, #000 76.64%);
 }
-.fabric-home-sidebar * {
-  box-sizing:border-box
+.fabric-home-dark-card {
+  position: absolute;
+  inset: 14.864865cqw 2.702703cqw 1.5rem;
+  background: url("./assets/uploads/pixso-home/img-a1a01f69.png") center top / 100% 100% no-repeat;
 }
-/* Native Pixso background frame 23:347432: 592×1032, fixed top geometry. */
-.pc-layout .figma-dashboard {
-  border-right:0
-}
+.fabric-home-dark-art::after{content:"";position:absolute;top:15.033784cqw;left:50%;width:8.108108cqw;height:8.108108cqw;transform:translate(-50%,-50%);background:url("./assets/uploads/pixso-home/sidebar-orb-84-188571.svg") center / contain no-repeat}
+
 @media (prefers-reduced-motion: no-preference) {
-  .fabric-home-sidebar::before,
-  .fabric-home-sidebar::after {
+  .fabric-home-sidebar:has(.fabric-home-dark-art)::before,
+  .fabric-home-sidebar:has(.fabric-home-dark-art)::after {
     content: "";
     position: absolute;
     top: 15.033784cqw;
@@ -31,21 +34,23 @@
     transform: translate(-50%, -50%);
     pointer-events: none;
   }
-  /* Cover the baked mark while leaving the surrounding halo visible. */
-  .fabric-home-sidebar::before {
-    width: 5.405405cqw;
-    height: 5.405405cqw;
+
+  /* Preserve the original rim around the moving mark. */
+  .fabric-home-sidebar:has(.fabric-home-dark-art)::before {
+    width: 5.743243cqw;
+    height: 5.743243cqw;
     border-radius: 50%;
-    background: #233452;
-    box-shadow: 0 0 .337838cqw .168919cqw #233452;
+    background: linear-gradient(153deg, #1c3a65, #1b294c);
   }
+
   /* The visible animation occupies 80% of its transparent canvas. */
-  .fabric-home-sidebar::after {
+  .fabric-home-sidebar:has(.fabric-home-dark-art)::after {
     width: 6.756756cqw;
     height: 6.756756cqw;
     background: url("./assets/uploads/agent-motion/awaken-dark-180.webp") center / contain no-repeat;
   }
 }
+
 .fabric-home-header {
   position:absolute;
   top:2rem;

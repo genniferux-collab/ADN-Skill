@@ -155,6 +155,7 @@ export default function DataCenterNetworkAgent({
     metricsCollapsed
   });
   return <div className="fabric-home-sidebar">
+    {isDark && <div className="fabric-home-dark-art" aria-hidden="true"><div className="fabric-home-dark-card" /></div>}
     {!isDark && <><div className="fabric-home-panel-art" aria-hidden="true" /><span className="fabric-home-agent-icon" aria-hidden="true"><img className="home-agent-motion" src="./assets/uploads/agent-motion/awaken-dark-180.webp" alt="" draggable="false" /><img className="home-agent-static" src="./assets/uploads/navigation/nav-assistant.svg" alt="" /></span></>}
     <header className="fabric-home-header">
       <h1>{config.agent.title}</h1>

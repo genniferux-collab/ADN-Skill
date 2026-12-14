@@ -22,6 +22,28 @@ function validateEventDetail(detail, eventId) {
     need(items.every(item => object(item) && text(item.id) && text(item.title)), label + '需要非空 id/title');
     need(new Set(items.map(item => item?.id)).size === items.length, label + ' ID 不可重复');
   };
+  if(detail.previousRounds!==undefined){
+    need(Array.isArray(detail.previousRounds),'previousRounds 必须是数组');
+    const keys=new Set();
+    function register(group,history){
+      const records=[...(history?[group]:[]),...group.artifacts,...group.steps,
+        ...group.steps.flatMap(step=>Array.isArray(step?.substeps)?step.substeps:[])];
+      for(const item of records){
+        need(text(item?.id)&&!keys.has(item.id),'多轮会话的轮次、步骤及产物 ID 必须唯一');
+        keys.add(item?.id);
+      }
+    }
+    register({steps,artifacts},false);
+    if(Array.isArray(detail.previousRounds))for(const round of detail.previousRounds){
+      if(!object(round)||!Array.isArray(round.steps)||!Array.isArray(round.artifacts)){
+        errors.push('历史轮次缺少 steps 或 artifacts 数组');continue;
+      }
+      register(round,true);
+      for(const field of ['summary','prompt','completedAt'])if(round[field]!==undefined)need(typeof round[field]==='string','历史轮次 '+field+' 必须是文本');
+      const issues=validateEventDetail({event:{id:eventId},phase:'complete',steps:round.steps,artifacts:round.artifacts,finalArtifactId:round.finalArtifactId},eventId);
+      errors.push(...issues.map(issue=>'历史轮次 '+round.id+' '+issue));
+    }
+  }
   unique(steps, '步骤');
   unique(artifacts, '产物');
   const ids = new Set(artifacts.map(artifact => artifact?.id)),
@@ -68,6 +90,7 @@ function validateEventDetail(detail, eventId) {
         for(const child of step.substeps){
           if(!object(child))continue;
           need(['thought','execution'].includes(child.kind)&&['pending','running','complete'].includes(child.status)&&text(child.description),'子步骤需要 kind、status 和 description');
+          if(child.format!==undefined)need(child.format==='command'&&child.kind==='execution','command 仅适用于执行子步骤');
           if(child.artifactIds!==undefined)need(child.kind==='execution'&&validEvidence(child.artifactIds)&&child.artifactIds.every(id=>Array.isArray(refs)&&refs.includes(id)&&!owned.has(id)),'子步骤须唯一引用本主步骤的产物');
           if(Array.isArray(child.artifactIds))for(const id of child.artifactIds)owned.add(id);
         }
@@ -86,6 +109,8 @@ function validateEventDetail(detail, eventId) {
   for (const field of ['completedAt', 'duration']) if (detail[field] !== undefined) need(typeof detail[field] === 'string', field + ' 必须使用来源中的文本');
   for (const artifact of artifacts) {
     if (!object(artifact)) continue;
+    if(artifact.downloadable!==undefined)need(typeof artifact.downloadable==='boolean','downloadable 必须为布尔值');
+    if(artifact.downloadLabel!==undefined)need(text(artifact.downloadLabel),'downloadLabel 必须是非空文本');
     if (artifact.kind !== undefined) need(['ordinary', 'report', 'table', 'editor', 'alarm'].includes(artifact.kind), '产物 kind 无效');
     if (artifact.artifactType !== undefined) need(['document', 'report', 'alarm'].includes(artifact.artifactType), 'artifactType 使用 document / report / alarm');
     const resultType = artifact.artifactType || (artifact.kind === 'alarm' ? 'alarm' : 'report');

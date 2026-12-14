@@ -342,3 +342,67 @@ html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-co
 html.dark :is(.suite-agent-welcome,.ck-lui,.fabric-home-composer-region)[data-composer-style="target"] .ck-composer-actions>button[type=submit]:enabled>.ck-icon {
   content:url("./assets/event-framework/icons/target-send-active-dark.svg")
 }
+
+.ck-composer-wrap[data-intent-glow] .ck-composer-box{isolation:isolate}
+.ck-composer-wrap[data-intent-glow] .ck-composer{position:relative}
+.ck-composer-wrap[data-intent-glow] .ck-composer-box::after,
+.dark .ck-composer-wrap[data-intent-glow] .ck-composer::before{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  left:var(--intent-caret-x,1rem);
+  top:var(--intent-caret-y,1.375rem);
+  opacity:0;
+}
+.ck-composer-wrap[data-intent-glow] .ck-composer-box::after{
+  --caret-anchor:18%;
+  width:3rem;
+  height:2rem;
+  left:var(--intent-focus-x,1rem);
+  top:var(--intent-focus-y,1.375rem);
+  translate:calc(-1 * var(--caret-anchor)) -50%;
+  background:radial-gradient(ellipse at 20% 50%,rgba(119,164,255,.64),rgba(113,151,255,.22) 35%,transparent 72%);
+  /* The narrow core stays at the caret. The soft lobe grows rightward
+     from that same point, without scaling the artwork or clipping a hard edge. */
+  mask-image:
+    radial-gradient(ellipse closest-side,#000 36%,transparent),
+    radial-gradient(ellipse 68% 50% at 32% 50%,#000 42%,rgb(0 0 0 / .8) 60%,transparent);
+  mask-position:calc(var(--caret-anchor) - .3rem) center,calc(var(--caret-anchor) - .25rem) center;
+  mask-repeat:no-repeat;
+  mask-size:.6rem 2rem,.5rem .6rem;
+  transition:mask-size 620ms cubic-bezier(.42,.02,.44,1),opacity 640ms cubic-bezier(.52,.04,.44,1);
+}
+/* Pixso 2:896292. The luminous line is 45px from the left at 1x. */
+.dark .ck-composer-wrap[data-intent-glow] .ck-composer-box::after{
+  --caret-anchor:2.8125rem;
+  width:9.9375rem;
+  height:4.25rem;
+  background:url("./assets/uploads/pixso-home/intent-focus-caret-dark.png") center / contain no-repeat;
+}
+.ck-composer-wrap[data-intent-glow][data-caret-glow="focus"] .ck-composer-box:has(textarea:focus)::after{
+  opacity:1;
+  mask-size:.6rem 2rem,90% 120%;
+  transition:mask-size 660ms cubic-bezier(.34,.18,.36,1),opacity 420ms cubic-bezier(.24,.5,.46,1);
+}
+/* Hand off quickly to the moving halo when the first character arrives. */
+.ck-composer-wrap[data-intent-glow] .ck-composer-box:has(textarea:not(:placeholder-shown))::after{
+  transition:opacity 180ms ease-out,mask-size 260ms ease-out;
+}
+.dark .ck-composer-wrap[data-intent-glow] textarea{caret-color:#fff}
+.dark .ck-composer-wrap[data-intent-glow] textarea:focus:placeholder-shown{
+  caret-color:transparent;
+}
+/* Pixso 2:896285. The typing halo tracks the native textarea caret. */
+.dark .ck-composer-wrap[data-intent-glow] .ck-composer::before{
+  z-index:-1;
+  width:25.167rem;
+  height:15.875rem;
+  transform:translate(-50%,-42%);
+  background:url("./assets/uploads/pixso-home/intent-caret-halo-dark.svg") center / contain no-repeat;
+  transition:opacity 180ms ease,left 85ms ease-out,top 85ms ease-out;
+}
+.dark .ck-composer-wrap[data-intent-glow][data-caret-glow="typing"] .ck-composer:has(textarea:focus)::before{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .ck-composer-wrap[data-intent-glow] .ck-composer-box::after,
+  .dark .ck-composer-wrap[data-intent-glow] .ck-composer::before{transition:none!important}
+}

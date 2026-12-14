@@ -1,7 +1,7 @@
 import { processingLoopBytes } from './processing-loop.js';
 import { artifactIconSpec } from './model.js';
 import React, { useEffect, useState } from 'react';
-const monochrome = new Set(['artifact', 'tab-file', 'remarks', 'panorama', 'expand', 'restore', 'completed', 'thought', 'back', 'more', 'tools-more', 'regenerate', 'copy', 'like', 'dislike', 'attachment', 'microphone', 'locate', 'open-tab', 'menu', 'search', 'help', 'theme', 'navigation', 'close', 'home', 'chat', 'resource', 'checks', 'user', 'nav-home', 'nav-new-chat', 'nav-history', 'nav-policy', 'nav-collapse', 'top-menu', 'top-search', 'top-help', 'top-theme', 'top-user']);
+const monochrome = new Set(['artifact', 'tab-file', 'remarks', 'panorama', 'expand', 'restore', 'completed', 'thought', 'back', 'more', 'tools-more', 'regenerate', 'copy', 'like', 'dislike', 'attachment', 'microphone', 'locate', 'open-tab', 'download', 'menu', 'search', 'help', 'theme', 'navigation', 'close', 'home', 'chat', 'resource', 'checks', 'user', 'nav-home', 'nav-new-chat', 'nav-history', 'nav-policy', 'nav-collapse', 'top-menu', 'top-search', 'top-help', 'top-theme', 'top-user']);
 const files = {
   brand: 'brand.svg',
   assistant: 'assistant.png',

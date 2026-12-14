@@ -11,8 +11,16 @@
   left:calc(var(--home-rail-width) + var(--home-panel-width));
   width:auto
 }
+.pc-layout .figma-dashboard::after {
+  content:"";
+  position:absolute;
+  inset:0 0 0 auto;
+  width:1px;
+  background:var(--color-border-separator,var(--line));
+  z-index:1;
+  pointer-events:none
+}
 .pc-layout .figma-dashboard {
-  border-right:1px solid var(--line);
   box-shadow:none;
   overflow:hidden
 }

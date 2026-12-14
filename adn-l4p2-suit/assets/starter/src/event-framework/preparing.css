@@ -139,3 +139,76 @@
 .ck-artifact-card.is-preparing .ck-artifact-body {
   padding-top:0!important
 }
+
+.ck-planning-field{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:radial-gradient(circle,currentColor .85px,transparent 1.3px) 0 0 / 10px 10px;
+  color:rgba(108,120,140,.23);
+}
+html.dark .ck-planning-field{color:rgba(255,255,255,.12)}
+.ck-planning-field.is-leaving{animation:ck-field-out 460ms ease-out both}
+.ck-planning-field.is-leaving ~ .ck-canvas-step:not([hidden]){
+  animation:ck-first-card-in 440ms ease-out both;
+}
+@keyframes ck-field-out{to{opacity:0}}
+@keyframes ck-first-card-in{from{opacity:0;transform:translateY(6px)}}
+.ck-planning-field span{
+  position:absolute;
+  width:20px;
+  height:20px;
+  animation:ck-dot-group 4s ease-in-out var(--offset) infinite;
+  animation-play-state:var(--dot-play);
+}
+.ck-planning-field i{
+  position:absolute;
+  left:4px;
+  top:4px;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  color:#72ccff;
+  background:currentColor;
+  animation:ck-dot-orbit 2s cubic-bezier(.4,0,.2,1) infinite;
+  animation-delay:calc(var(--offset) - var(--phase,0s));
+  animation-play-state:var(--dot-play);
+}
+.ck-planning-field i:nth-child(2){--phase:.5s;color:#ffc066}
+.ck-planning-field i:nth-child(3){--phase:1s;color:#ff86ab}
+.ck-planning-field i:nth-child(4){--phase:1.5s;color:#b58aff}
+@keyframes ck-dot-orbit{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(10px,0)}
+  50%{transform:translate(10px,10px)}
+  75%{transform:translate(0,10px)}
+}
+@keyframes ck-dot-group{
+  0%,100%{opacity:0}
+  24%,68%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .ck-planning-field.is-leaving{display:none}
+  .ck-planning-field.is-leaving ~ .ck-canvas-step:not([hidden]){animation:none}
+  .ck-planning-field{--dot-play:paused!important}
+}
+
+.ck-planning-center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:var(--ck-muted);
+  font-size:var(--font-size-lg);
+  line-height:var(--ck-line-height-24);
+}
+.ck-planning-center img{width:80px;height:80px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){
+  .ck-planning-center img{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){.ck-planning-field span{display:none}}
