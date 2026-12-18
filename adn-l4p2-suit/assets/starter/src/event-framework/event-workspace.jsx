@@ -69,10 +69,28 @@ export function CanvasArtifact({
   final = false,
   interactive = true
 }) {
+  const surface=useRef(null), lastHeight=useRef(0);
+  useLayoutEffect(()=>{
+    const node=surface.current;
+    if(!node || standalone)return;
+    if(!interactive){
+      const measure=()=>{if(node.offsetHeight)lastHeight.current=node.offsetHeight;};
+      measure();
+      const observer=new ResizeObserver(measure);
+      observer.observe(node);
+      return ()=>observer.disconnect();
+    }
+    const from=lastHeight.current,to=node.offsetHeight;
+    lastHeight.current=0;
+    if(!from||!to||Math.abs(from-to)<2||!node.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const animation=node.animate([{height:from+'px',overflow:'clip'},{height:to+'px',overflow:'clip'}],
+      {duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+    return ()=>animation.cancel();
+  },[interactive,standalone,artifact.id]);
   const download = interactive && artifact.downloadable && typeof onDownload==='function' &&
     <button type="button" className="ck-download-artifact" aria-label={'下载：'+artifact.title} onClick={()=>onDownload(artifact)}><Icon name="download" size={14}/>{artifact.downloadLabel || '下载'}</button>;
   const supportsTab = artifact.openInTab ?? (standaloneKinds.has(artifact.kind) || standaloneContent.has(artifact.content?.type) || artifact.artifactType === 'report');
-  return <section data-canvas-artifact={artifact.id} tabIndex={interactive ? 0 : undefined} aria-busy={interactive ? undefined : true} style={highlightStyle(highlight)} className={(standalone ? 'ck-editor-surface ' : 'ck-artifact-card ') + (artifact.surface === 'dots' ? 'has-dots' : 'is-plain') + (highlight ? ' is-highlight' : '') + (preparing ? ' is-preparing' : '')} onClick={e => {
+  return <section ref={surface} data-canvas-artifact={artifact.id} tabIndex={interactive ? 0 : undefined} aria-busy={interactive ? undefined : true} style={highlightStyle(highlight)} className={(standalone ? 'ck-editor-surface ' : 'ck-artifact-card ') + (artifact.surface === 'dots' ? 'has-dots' : 'is-plain') + (highlight ? ' is-highlight' : '') + (preparing ? ' is-preparing' : '')} onClick={e => {
     if (interactive && !e.target.closest('button,a,input,select,textarea,summary,label[for],[role="button"],[role="tab"],[role="checkbox"],[data-canvas-interactive]')) onLocate(artifact.id);
   }} onKeyDown={e => {
     if (interactive && e.target === e.currentTarget && ['Enter', ' '].includes(e.key)) {
@@ -80,7 +98,7 @@ export function CanvasArtifact({
       onLocate(artifact.id);
     }
   }}>
-  {artifact.beam && <IntelligenceBeam active radius={16} />}
+  {artifact.beam && !standalone && <IntelligenceBeam active radius={16} />}
   <header className="ck-artifact-heading" hidden={preparing || standalone}><ArtifactTitle artifact={artifact} final={final} /><div className="ck-artifact-actions">{!standalone && download}{download && supportsTab && !standalone && <span className="ck-artifact-action-divider" aria-hidden="true"/>}{interactive && supportsTab && !standalone && <button className="ck-open-artifact" aria-label={'新开页签：' + artifact.title} title="新开页签" onClick={() => onOpen(artifact.id)}><Icon name="open-tab" size={14} /></button>}</div></header>
   {standalone && download && <div className="ck-standalone-actions">{download}</div>}
   <div className="ck-artifact-body" style={{
@@ -229,26 +247,34 @@ export default function EventWorkspace({
   }, [composerActive]);
   const focusScroll = useRef(null),
     splitScrollTop = useRef(0);
-  const toggleLandedFocus = () => {
+  const toggleLuiFocus = () => {
     const area = lui.current;
     if (area) {
       cancelScroll(area);
       if (!luiFocus) splitScrollTop.current = area.scrollTop;
+      const bounds=area.getBoundingClientRect();
+      const anchor=Array.from(area.querySelectorAll('.ck-user-message,.ck-response-title,.ck-step-heading,.ck-completion p,.ck-final-artifact'))
+        .find(node=>!node.closest('[inert]') && node.offsetHeight && node.getBoundingClientRect().top>=bounds.top && node.getBoundingClientRect().top<bounds.bottom);
       const firstStep = area.querySelector('.ck-step');
       const nearStart = firstStep && firstStep.getBoundingClientRect().top >= area.getBoundingClientRect().top;
-      focusScroll.current = luiFocus ? splitScrollTop.current : nearStart ? 0 : area.scrollTop;
+      focusScroll.current = {top:luiFocus ? splitScrollTop.current : nearStart ? 0 : area.scrollTop,
+        anchor:area.scrollTop>0 ? anchor : null,
+        offset:anchor ? (anchor.getBoundingClientRect().top-bounds.top)/(bounds.height/area.offsetHeight||1) : 0};
     }
     setLuiFocus(value => !value);
   };
   useLayoutEffect(() => {
-    const top = focusScroll.current,
+    const snapshot = focusScroll.current,
       area = lui.current;
-    if (top === null || !area) return;
+    if (!snapshot || !area) return;
     focusScroll.current = null;
     const holdScroll = () => {
+      const bounds=area.getBoundingClientRect(), scale=bounds.height/area.offsetHeight||1;
+      const top=snapshot.anchor?.isConnected && snapshot.anchor.offsetHeight
+        ? area.scrollTop+(snapshot.anchor.getBoundingClientRect().top-bounds.top)/scale-snapshot.offset : snapshot.top;
       const next = Math.min(top, Math.max(0, area.scrollHeight - area.clientHeight));
       const message = area.querySelector('.ck-user-message');
-      const messageBottom = message ? message.getBoundingClientRect().bottom - area.getBoundingClientRect().top + area.scrollTop : 0;
+      const messageBottom = message ? (message.getBoundingClientRect().bottom - bounds.top)/scale + area.scrollTop : 0;
       area.scrollTo({
         top: luiFocus && next < messageBottom && next > 0 ? 0 : next,
         behavior: 'instant'
@@ -260,8 +286,12 @@ export default function EventWorkspace({
     const timeout = setTimeout(() => {
       holdScroll();
       observer.disconnect();
-    }, 550);
+    }, 410);
+    const stop=()=>{observer.disconnect();clearTimeout(timeout);};
+    const inputs=['wheel','touchstart','pointerdown','keydown'];
+    inputs.forEach(type=>area.addEventListener(type,stop,{passive:true}));
     return () => {
+      inputs.forEach(type=>area.removeEventListener(type,stop));
       clearTimeout(timeout);
       observer.disconnect();
     };
@@ -276,11 +306,11 @@ export default function EventWorkspace({
     const area=lui.current;
     const content=area?.querySelector('.ck-scroll-content');
     if(!followOutput||!composerActive||!expanded||!content)return;
-    let previous=content.offsetHeight;
+    let previous=content.offsetHeight,width=area.clientWidth;
     const observer=new ResizeObserver(()=>{
       const height=content.offsetHeight;
-      if(height>previous&&followLui.current)area.scrollTop=area.scrollHeight-area.clientHeight;
-      previous=height;
+      if(height>previous&&followLui.current && !focusScroll.current && area.clientWidth===width)area.scrollTop=area.scrollHeight-area.clientHeight;
+      previous=height;width=area.clientWidth;
     });
     observer.observe(content);
     return ()=>observer.disconnect();
@@ -314,7 +344,9 @@ export default function EventWorkspace({
   const openedArtifacts = tabs.map(id => [...archive,...artifacts].find(artifact => artifact.id === id)).filter(Boolean);
   const tabId = index => `${canvasPanelId}-tab-${index}`;
   const enabled = motion.enabled !== false,
-    speed = motion.speed || 48,
+    baseSpeed = motion.speed || 48,
+    speed = motion.speeds?.body ?? baseSpeed,
+    rates = {body:speed,thought:motion.speeds?.thought ?? baseSpeed,planning:motion.speeds?.planning ?? baseSpeed,command:motion.speeds?.command ?? baseSpeed},
     thinking = phase === 'thinking',
     running = phase !== 'complete',
     groups = orderedGroups(steps, artifacts);
@@ -428,6 +460,7 @@ export default function EventWorkspace({
     return () => cancelAnimationFrame(frame);
   }, [activeTab]);
   const locateCanvas = id => {
+    setLuiFocus(false);
     setConclusionsOnly(false);
     pauseFollow('canvas');
     pending.current = {
@@ -447,6 +480,7 @@ export default function EventWorkspace({
     };
     setSelected(id);
     if (side === 'canvas') {
+      setLuiFocus(false);
       setConclusionsOnly(false);
       switchTab(null);
     } else {
@@ -492,16 +526,21 @@ export default function EventWorkspace({
       id,
       kind
     } = pending.current;
-    const frame = requestAnimationFrame(() => {
+    const go = () => {
+      if (!pending.current || pending.current.id!==id || pending.current.side!==side) return;
       const target = find(side, id, kind) || (side === 'lui' ? find('lui', owningStep(steps, id)?.id, 'step') : null);
       if (target) {
         scrollToTarget(side === 'canvas' ? canvas.current : lui.current, target);
         pending.current = null;
       }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [locateSequence, highlight, activeTab, full, expanded, open, forceReveal, presented, conclusionsOnly]);
+    };
+    // Let the destination column or disclosure finish opening before measuring.
+    const wait=((side==='canvas' && canvas.current?.clientWidth<40) || (side==='lui' && lui.current?.querySelector('.ck-thinking-reveal.is-open'))) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frame=wait?setTimeout(go,380):requestAnimationFrame(go);
+    return ()=>wait?clearTimeout(frame):cancelAnimationFrame(frame);
+  }, [locateSequence, highlight, activeTab, full, expanded, open, forceReveal, presented, conclusionsOnly,luiFocus]);
   const openTab = id => {
+    setLuiFocus(false);
     setTabs(t => t.includes(id) ? t : [...t, id]);
     switchTab(id);
   };
@@ -586,7 +625,7 @@ export default function EventWorkspace({
   const welcomeHeader = <WelcomeHeader onNewConversation={!targetLui && onNewConversation ? () => {
     setDraft(null);
     onNewConversation();
-  } : undefined} focused={luiFocus} showHistory={!targetLui} onHistory={onHeaderAction} onToggleFocus={() => setLuiFocus(value => !value)} onClose={closeWorkspace} onMenuAction={onHeaderAction} />;
+  } : undefined} focused={luiFocus} showHistory={!targetLui} onHistory={onHeaderAction} onToggleFocus={toggleLuiFocus} onClose={closeWorkspace} onMenuAction={onHeaderAction} />;
   return <div ref={root} data-phase={phase} data-target-lui={targetLui ? 'true' : undefined} data-canvas-variant={canvasVariant} className={'ck-event' + (newConversation ? ' is-new-conversation' : '') + (luiFocus ? ' is-lui-focus' : '') + (full ? ' is-full' : '')} onWheelCapture={e => {
     if (e.deltaY < 0) pauseFollow(e.target.closest('.ck-lui') ? 'lui' : 'canvas');
   }} onPointerDownCapture={e => {
@@ -595,9 +634,9 @@ export default function EventWorkspace({
     if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) && !e.target.closest('input,textarea')) pauseFollow(e.target.closest('.ck-lui') ? 'lui' : 'canvas');
   }}>
   <LuiPanel areaRef={lui} targetStyle={targetLui} guideHeader={welcomeHeader} header={newConversation ? welcomeHeader : <LuiHeader title={event.title} onBack={onBack} showBack={targetLui}>
-     {targetLui ? <LuiHeaderMenu focused={luiFocus} onToggleFocus={() => setLuiFocus(value => !value)} onAction={onHeaderAction} /> : <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
+     {targetLui ? <LuiHeaderMenu focused={luiFocus} onToggleFocus={toggleLuiFocus} onAction={onHeaderAction} /> : <div className="ck-landed-header-actions" role="group" aria-label="面板操作">
          {!targetLui && onNewConversation && <WelcomeTool name="new-conversation" label="新建对话" onClick={onNewConversation} />}
-         <WelcomeTool name={luiFocus ? 'restore-lui' : 'expand-lui'} label={luiFocus ? '缩小LUI面板' : '全屏LUI面板'} pressed={luiFocus} src={luiFocus ? './assets/event-framework/welcome/restore-lui.svg' : undefined} onClick={toggleLandedFocus} />
+         <WelcomeTool name={luiFocus ? 'restore-lui' : 'expand-lui'} label={luiFocus ? '缩小LUI面板' : '全屏LUI面板'} pressed={luiFocus} src={luiFocus ? './assets/event-framework/welcome/restore-lui.svg' : undefined} onClick={toggleLuiFocus} />
          <HistoryTool onAction={onHeaderAction} />
          <LuiHeaderMenu onAction={onHeaderAction} />
          <WelcomeTool name="close-lui" label="关闭LUI面板" onClick={closeWorkspace} />
@@ -628,7 +667,7 @@ export default function EventWorkspace({
           e.preventDefault();
           pauseFollow('lui');
           setThinkingOpen(value => !value);
-        }}><Icon name="thought" size={14} /><MotionTitle text={thinking ? '正在思考' : '已思考'} active={thinking && enabled} /><Chevron open={thinkingOpen} /></summary><div className={'ck-thinking-reveal' + (thinkingOpen ? ' is-open' : '')} inert={thinkingOpen ? undefined : ''}><div><StreamText as="div" className="ck-thinking-copy" text={event.thought || '正在整理任务上下文。'} animate={thinking && enabled} speed={speed} /></div></div></details>}
+        }}><Icon name="thought" size={14} /><MotionTitle text={thinking ? '正在思考' : '已思考'} active={thinking && enabled} /><Chevron open={thinkingOpen} /></summary><div className={'ck-thinking-reveal' + (thinkingOpen ? ' is-open' : '')} inert={thinkingOpen ? undefined : ''}><div><StreamText as="div" className="ck-thinking-copy" text={event.thought || '正在整理任务上下文。'} animate={thinking && enabled} speed={rates.thought} /></div></div></details>}
      {!thinking && (!sourceSnapshot || event.intent) && <p>{event.intent || '已理解您的意图，开始处理当前事件。'}</p>}
      <div className="ck-steps">{steps.map((step, i) => {
             const state = stepState(i, phase, activeIndex, selected, step.id, step.completed);
@@ -639,11 +678,11 @@ export default function EventWorkspace({
             const hasHistory = step.history?.length > 0;
             const highlight = highlighted('lui', step.id, 'step');
             const row = <ConversationStep key={step.id} id={step.id} title={step.title} expanded={!!open[step.id]} running={state.running} selected={state.selected} animate={state.running && enabled} nodeIcon={state.running ? 'step-running' : state.selected ? 'step-selected' : 'step-done'} stateLabel={state.running ? '进行中' : '已完成'} highlight={highlight} style={highlightStyle(highlight)} onToggle={!sourceSnapshot || running || description || tags.length > 0 || hasHistory || step.substeps?.length ? () => toggle(step.id) : undefined} onLocate={stepArtifacts.some(a => stateFor(a).visible) || sharedHeading?.id === step.id ? () => locateStep('canvas', step.id) : undefined}>
-         {description && <StreamText text={description} animate={state.running && enabled} speed={speed} />}
+         {description && <StreamText text={description} animate={state.running && enabled} speed={rates[step.streamKind] || speed} />}
          {!!step.substeps?.length&&<Substeps target={childTarget} entries={step.substeps} replay={allowSubstepReplay&&step.replaySubsteps===true&&state.running}
            completed={doneChildren} publish={publishChild} finish={finishChild} artifacts={artifacts} stateFor={stateFor}
            onLocate={locateCanvas} highlighted={id=>highlighted('lui',id)} highlightStyle={highlightStyle}
-           appearance={artifactTagAppearance} speed={speed} animate={enabled&&!paused}/>}
+           appearance={artifactTagAppearance} rates={rates} speed={speed} animate={enabled&&!paused}/>}
          <ArtifactTags artifacts={tags} onLocate={locateCanvas} highlighted={id => highlighted('lui', id)} highlightStyle={highlightStyle} appearance={artifactTagAppearance} />
        </ConversationStep>;
             if (!hasHistory) return row;

@@ -263,9 +263,9 @@
   display:flex;
   align-items:center;
   flex-shrink:0;
-  gap:var(--spacing-1);
+  gap:var(--spacing-2);
   height:2rem;
-  padding:0 var(--spacing-4);
+  padding:0 var(--spacing-2);
   border:0;
   border-radius:var(--radius-lg);
   background:transparent;
@@ -281,7 +281,7 @@
   background:none;
   color:inherit;
   font-size:var(--font-size-md);
-  font-weight:var(--font-weight-medium);
+  font-weight:var(--font-weight-normal);
   line-height:var(--ck-line-height-22);
   white-space:nowrap
 }
@@ -296,8 +296,8 @@
   height:1.25rem;
   padding:0
 }
-.ck-close-tab:hover {
-  background:var(--ck-divider-subtle)
+.ck-root .ck-tab>.ck-close-tab:is(:hover,:focus-visible) .ck-mask-icon {
+  color:var(--ck-icon-hover)
 }
 .ck-tab-divider {
   display:block;
@@ -1308,8 +1308,9 @@ html.dark .ck-artifact-tag > .ck-mask-icon[data-icon="remarks"] {
   transform:translateY(1.5px)
 }
 .ck-tab-label {
-  display:inline-block;
-  transform:translateY(1.5px)
+  display:block;
+  line-height:1;
+  transform:translateY(.06em)
 }
 /* ICT dark text hover: color-link-hover -> brand-20. */
 
@@ -1508,3 +1509,6 @@ html:not(.dark) .ck-root .ck-history-summary > .ck-mask-icon[data-icon="thought"
 .ck-root .ck-inline-commands>button[aria-haspopup=menu]:focus:not(:focus-visible){outline:none;box-shadow:none}
 .ck-canvas .ck-scroll-content:has(>.ck-planning-field){position:relative}
 .ck-canvas .ck-planning-field[aria-busy=true]{min-height:100%}
+
+.ck-root .ck-tab [role=tab]:is(:hover,:focus-visible)>.ck-mask-icon{color:inherit}
+.ck-root .ck-tab>.ck-close-tab:is(:hover,:focus-visible){background:transparent;color:var(--ck-icon-hover)}

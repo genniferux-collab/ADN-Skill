@@ -44,6 +44,13 @@ function validateEventDetail(detail, eventId) {
       errors.push(...issues.map(issue=>'历史轮次 '+round.id+' '+issue));
     }
   }
+  const kinds=['body','thought','planning','command'];
+  if(detail.motion?.speeds!==undefined)need(object(detail.motion.speeds)&&Object.entries(detail.motion.speeds).every(([kind,value])=>kinds.includes(kind)&&Number.isFinite(value)&&value>0),'motion.speeds 仅接受 body、thought、planning、command 的正数速度');
+  for(const step of steps){
+    for(const item of [step,...(Array.isArray(step?.substeps)?step.substeps:[])]){
+      if(item?.streamKind!==undefined)need(kinds.includes(item.streamKind),'streamKind 不支持该文本类型');
+    }
+  }
   unique(steps, '步骤');
   unique(artifacts, '产物');
   const ids = new Set(artifacts.map(artifact => artifact?.id)),

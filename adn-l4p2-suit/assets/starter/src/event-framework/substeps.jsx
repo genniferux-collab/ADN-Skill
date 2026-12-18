@@ -4,7 +4,7 @@ import {StreamText,prefersReducedMotion} from './motion.jsx';
 import ArtifactTags from './artifact-tags.jsx';
 import {Chevron} from './icon.jsx';
 
-export default function Substeps({target,entries,replay,completed,publish,finish,artifacts,stateFor,onLocate,highlighted,highlightStyle,appearance,speed,animate}){
+export default function Substeps({target,entries,replay,completed,publish,finish,artifacts,stateFor,onLocate,highlighted,highlightStyle,appearance,rates,speed,animate}){
   const [selected,setSelected]=useState(null);
   const current=entries.findIndex(entry=>!completed.includes(entry.id));
   return <div className="ck-substeps">{entries.map((entry,index)=>{
@@ -13,7 +13,7 @@ export default function Substeps({target,entries,replay,completed,publish,finish
     if(status==='pending')return null;
     const tags=artifacts.filter(a=>entry.artifactIds?.includes(a.id)&&stateFor(a).visible&&!stateFor(a).generating);
     return <Substep target={target} key={entry.id} entry={entry} status={status} replay={replay} publish={publish} finish={finish} tags={tags}
-      selected={selected===entry.id} select={setSelected} speed={speed} animate={animate}
+      selected={selected===entry.id} select={setSelected} speed={rates?.[entry.kind==='thought'?'thought':entry.format==='command'?'command':entry.streamKind] || speed} animate={animate}
       onLocate={onLocate} highlighted={highlighted} highlightStyle={highlightStyle} appearance={appearance}/>;
   })}</div>;
 }

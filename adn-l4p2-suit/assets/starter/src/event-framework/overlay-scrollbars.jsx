@@ -9,14 +9,21 @@ export default function OverlayScrollbars() {
   useEffect(() => {
     let frame = 0,
       alive = true;
+    const selector='.ck-workspace,.ck-tabs,.ck-capsules,.ck-tags-popover,.ck-template-list,.ck-parameter-editor,.ck-inline-commands,.ck-root textarea,.ck-root .ant-table-body,.ck-root .ant-table-content,[data-framework-scroll]';
+    const targets=new Set();
     const update = () => {
       frame = 0;
       if (!alive) return;
       const next = [];
-      document.querySelectorAll('.ck-root *,.ck-tags-popover,.ck-tags-popover *').forEach(el => {
+      const zoom=document.body.currentCSSZoom || 1;
+      const rect=el=>{
+        const r=el.getBoundingClientRect();
+        return {left:r.left/zoom,top:r.top/zoom,right:r.right/zoom,bottom:r.bottom/zoom,width:r.width/zoom,height:r.height/zoom};
+      };
+      targets.forEach(el => {
         if (el.closest('.ck-overlay-track') || el.classList.contains('ck-scroll-body')) return;
         const css = getComputedStyle(el),
-          r = el.getBoundingClientRect();
+          r = rect(el);
         if (!r.width || !r.height || css.visibility === 'hidden') return;
         for (const axis of ['y', 'x']) {
           const vertical = axis === 'y',
@@ -25,7 +32,7 @@ export default function OverlayScrollbars() {
             total = vertical ? el.scrollHeight : el.scrollWidth;
           if (!/auto|scroll/.test(overflow) || total - client <= 1) continue;
           const anchor = el.tagName === 'TEXTAREA' ? el.closest('.ck-composer') || el : el.classList.contains('ck-template-list') ? el.closest('.ck-template-panel') || el : el,
-            a = anchor.getBoundingClientRect();
+            a = anchor===el?r:rect(anchor);
           const scale = vertical ? r.height / el.offsetHeight : r.width / el.offsetWidth;
           const geometry = scrollTokens(css),
             length = (vertical ? r.height : r.width) - 2 * geometry.inset * scale,
@@ -53,20 +60,24 @@ export default function OverlayScrollbars() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     const resize = new ResizeObserver(schedule);
-    const observe = () => {
-      document.querySelectorAll('.ck-root,.ck-root *,.ck-tags-popover,.ck-tags-popover *').forEach(el => resize.observe(el));
+    const observed=new Set();
+    const observe=()=>{
+      targets.clear();
+      const next=new Set();
+      document.querySelectorAll(selector).forEach(el=>{
+        targets.add(el);next.add(el);
+        for(const child of el.children)next.add(child);
+      });
+      for(const el of observed)if(!next.has(el)){resize.unobserve(el);observed.delete(el);}
+      for(const el of next)if(!observed.has(el)){resize.observe(el);observed.add(el);}
       schedule();
     };
-    const mutations = new MutationObserver(records => {
-      if (records.some(r => !r.target.closest?.('.ck-overlay-track'))) observe();
+    const mutations=new MutationObserver(records=>{
+      if(records.some(r=>!r.target.closest?.('.ck-overlay-track') &&
+        [...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&
+          (targets.has(r.target)||n.matches(selector)||n.querySelector(selector)))))observe();
     });
-    mutations.observe(document.body, {
-      subtree: true,
-      childList: true,
-      characterData: true,
-      attributes: true,
-      attributeFilter: ['style', 'class', 'hidden']
-    });
+    mutations.observe(document.body,{subtree:true,childList:true});
     window.addEventListener('scroll', schedule, true);
     window.addEventListener('resize', schedule);
     document.addEventListener('input', schedule, true);
@@ -107,7 +118,7 @@ export default function OverlayScrollbars() {
       e.preventDefault();
     }} onPointerDown={e => {
       e.preventDefault();
-      const point = b.axis === 'y' ? e.clientY : e.clientX,
+      const point = (b.axis === 'y' ? e.clientY : e.clientX)/(document.body.currentCSSZoom||1),
         start = b.axis === 'y' ? b.top : b.left,
         travel = b.length - b.thumb;
       if (travel <= 0) return;
@@ -118,7 +129,7 @@ export default function OverlayScrollbars() {
       };
       e.currentTarget.setPointerCapture(e.pointerId);
     }} onPointerMove={e => {
-      if (drag.current) move(b, drag.current.pos + ((b.axis === 'y' ? e.clientY : e.clientX) - drag.current.point) / (b.length - b.thumb) * b.max);
+      if (drag.current) move(b, drag.current.pos + ((b.axis === 'y' ? e.clientY : e.clientX)/(document.body.currentCSSZoom||1) - drag.current.point) / (b.length - b.thumb) * b.max);
     }} onPointerUp={() => drag.current = null} onPointerCancel={() => drag.current = null} onLostPointerCapture={() => drag.current = null}>
  <div className="ck-scroll-thumb" style={{
         width: b.axis === 'y' ? '100%' : b.thumb,

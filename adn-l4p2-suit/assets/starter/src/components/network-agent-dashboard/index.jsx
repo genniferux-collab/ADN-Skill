@@ -478,12 +478,14 @@ function useAttentionEventMotion({
         continue;
       }
       const distance = before.top - position.top;
-      if (Math.abs(distance) < 1 || Math.abs(distance) > Math.min(180, height * .5) || !visible(before, previous.scrollTop, previous.height)) continue;
+      const removedAbove = distance>0 && [...previous.positions].some(([id,pos])=>!positions.has(id)&&pos.top<before.top);
+      const singleShift = removedAbove && distance<=before.height+24;
+      if (Math.abs(distance) < 1 || (!singleShift && (Math.abs(distance) > Math.min(180, height * .5) || !visible(before, previous.scrollTop, previous.height)))) continue;
       animate(node, [{
         transform: `translateY(${distance}px)`
       }, {
         transform: "translateY(0)"
-      }], 220);
+      }], singleShift ? 360 : 220);
     }
   }, [sequence, activeTab, metricsCollapsed, listRef, scrollRef]);
 }
