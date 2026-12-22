@@ -8,6 +8,7 @@ const {serveFixture} = require('./preview-helper.cjs');
 const skill = path.resolve(__dirname,'../adn-l4p2-suit');
 const run = async (file,...args)=>{
   const {stdout} = await exec(process.execPath,[file,...args],{maxBuffer:8*1024*1024});
+  if(file.endsWith('visual.cjs')) console.log(stdout);
   console.log('PASS',path.basename(file),stdout.split('\n').find(s=>/Screenshot directory|^\/|RESULT: OK/.test(s)) || '');
 };
 async function main(){
@@ -23,9 +24,15 @@ async function main(){
     await run(path.join(dir,'scripts/ict-check.cjs'),dir,'--strict-tokens');
     const local = await serveFixture(dir);
     server = local.server;
-    await run(path.join(__dirname,'live-event.cjs'),local.url+'index.page.html');
-    await run(path.join(__dirname,'result-cards.cjs'));
-    await run(path.join(__dirname,'visual.cjs'));
+    const failed=[];
+    for(const [file,...args] of [['live-event.cjs',local.url+'index.page.html'],['result-cards.cjs'],['visual.cjs']]){
+      try { await run(path.join(__dirname,file),...args); }
+      catch(error){
+        failed.push(file);
+        console.error('FAIL',file,error.stderr || error.message,error.stdout || '');
+      }
+    }
+    if(failed.length) throw Error('Failed suites: '+failed.join(', '));
   } finally {
     server?.close();
     fs.rmSync(temp,{recursive:true,force:true});

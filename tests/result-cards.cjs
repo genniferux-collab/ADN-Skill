@@ -12,7 +12,7 @@ const skill = path.resolve(__dirname, '..', 'adn-l4p2-suit');
 const defaultConfig = path.join(skill, 'assets/starter/business.config.json');
 const originalPreview = process.argv[2];
 let out;
-const { chromium } = require('playwright-core');
+const {launchBrowser} = require('./preview-helper.cjs');
 const inspection = 'dc-event-inspection';
 const cases = [
   ['document', 'attention-demo-fault-state-review', '应用互访工作流 V1.0'],
@@ -284,7 +284,7 @@ async function main() {
     for(const [kind,id,title] of cases) fixture.exampleEventDetails[id]=fixtureDetail(fixture,id,kind,title);
     const project=await generate(temp,'fixture',fixture);
     const fixtureUrl=local.url+'fixture/index.page.html';
-    browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})});
+    browser=await launchBrowser();
     await actual(browser,primary);
     await missingActions(browser,fixtureUrl);
     // Only test callbacks are local. They never perform a business operation or network write.

@@ -17,7 +17,7 @@ try {
   console.error('Pass the HTTP(S) URL of a generated single-fault data center demo.');
   process.exit(2);
 }
-const { chromium } = require('playwright-core');
+const {launchBrowser,waitForLayout} = require('./preview-helper.cjs');
 let out;
 const id='dc-event-live-waigaoqiao-bgp';
 const oldId='attention-demo-fault-running-0';
@@ -222,7 +222,7 @@ async function runTheme(browser,theme){
      await frame.getByRole('button',{name:'切换主题',exact:true}).click();
      await frame.locator('html.dark').waitFor({state:'attached'});
    }
-   await page.waitForLoadState('networkidle');
+   await waitForLayout(card(frame));
    const original=await homeCounts(frame,3,2);
    const fonts=await loadDetailFonts(frame);
    assert.ok(fonts.every(item=>item.available&&item.faces.some(face=>face[0].replace(/['"]/g,'')==='HarmonyOS Sans'&&face[1]===String(item.weight)&&face[2]==='loaded')));
@@ -352,10 +352,7 @@ async function runTheme(browser,theme){
    out = await fs.mkdtemp(path.join(os.tmpdir(), 'adn-live-event-'));
  }
  console.log('Screenshot directory:', out);
- const browser = await chromium.launch({
-   headless: true,
-   ...(process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {channel: 'chrome'}),
- });
+ const browser = await launchBrowser();
  try{
    const attempts=await Promise.allSettled([...['light','dark'].map(theme=>runTheme(browser,theme)),earlyWakeup(browser)]);
    const failures=attempts.filter(r=>r.status==='rejected').map(r=>r.reason);
