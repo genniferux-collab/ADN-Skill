@@ -1,0 +1,13 @@
+{
+  "taskId":"campus-task-5",
+  "description":"正在按区域梳理夜间照明启停时段和人员通行需求。下一步将核对通行时段与照明策略，生成分区优化建议。",
+  "steps":[
+    {"id":"scope","title":"确认照明策略范围","completed":true,"artifactId":"scope-info"},
+    {"id":"schedule","title":"梳理照明时段与通行需求","artifactId":"schedule-info"},
+    {"id":"plan","title":"生成分区优化建议"}
+  ],
+  "artifacts":[
+    {"id":"scope-info","title":"照明策略范围","kind":"ordinary","surface":"plain","loadingStage":"content","content":{"type":"text","text":"上海园区夜间照明，按区域核对启停时段。"}},
+    {"id":"schedule-info","title":"通行需求核对","kind":"ordinary","surface":"plain","loadingStage":"content","content":{"type":"text","text":"核对人员通行时段是否被照明策略覆盖，暂未下发策略。"}}
+  ]
+}

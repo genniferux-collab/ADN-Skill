@@ -62,6 +62,8 @@ function check(root, modules, styles) {
       errors.push(file + ': invalid variable in @font-face weight');
     }
     if (file.startsWith('assets/style/')) continue;
+    const issues = require('./style-audit.cjs').audit(file,text,require('./style-exceptions.json'));
+    (process.argv.includes('--strict-tokens') ? errors : warnings).push(...issues);
     if (/^\s*(?::root|\.dark)\s*\{/m.test(text)) {
       errors.push(file + ': unscoped theme rule');
     }
@@ -126,7 +128,7 @@ function check(root, modules, styles) {
 
 if (require.main === module) {
   try {
-    const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+    const root = path.resolve(process.argv.slice(2).find(arg => arg !== '--strict-tokens') || path.join(__dirname, '..'));
     const reportPath = path.join(root, 'build-report.json');
     if (!fs.statSync(reportPath, { throwIfNoEntry: false })?.isFile()) {
       throw Error('请先运行 node scripts/build.cjs 生成 build-report.json');

@@ -349,6 +349,110 @@
     "--adn-home-nav-home-selected-radius": {
       "type": "length",
       "value": "0"
+    },
+    "--adn-home-overlay-shadow-heavy": {
+      "type": "color",
+      "value": "#0000004d"
+    },
+    "--adn-home-overlay-shadow-soft": {
+      "type": "color",
+      "value": "#0004"
+    },
+    "--adn-home-overlay-shadow-medium": {
+      "type": "color",
+      "value": "#0005"
+    },
+    "--adn-home-overlay-edge-shadow": {
+      "type": "color",
+      "value": "#0006"
+    },
+    "--adn-home-overlay-blue-wash": {
+      "type": "color",
+      "value": "#2070f338"
+    },
+    "--adn-home-overlay-blue-outline": {
+      "type": "color",
+      "value": "#2070f3a6"
+    },
+    "--adn-home-overlay-panel": {
+      "type": "color",
+      "value": "#2d302f"
+    },
+    "--adn-home-overlay-control": {
+      "type": "color",
+      "value": "#414141"
+    },
+    "--adn-home-overlay-hover-dark": {
+      "type": "color",
+      "value": "#434343"
+    },
+    "--adn-home-overlay-positive": {
+      "type": "color",
+      "value": "#8cdbb5"
+    },
+    "--adn-home-overlay-muted": {
+      "type": "color",
+      "value": "#8e9992"
+    },
+    "--adn-home-overlay-focus": {
+      "type": "color",
+      "value": "#8fbaff"
+    },
+    "--adn-home-overlay-link": {
+      "type": "color",
+      "value": "#9cbfff"
+    },
+    "--adn-home-overlay-secondary": {
+      "type": "color",
+      "value": "#aeb7b2"
+    },
+    "--adn-home-overlay-hint": {
+      "type": "color",
+      "value": "#b8c0bc"
+    },
+    "--adn-home-overlay-accent-wash": {
+      "type": "color",
+      "value": "#d0b9df38"
+    },
+    "--adn-home-overlay-secondary-text": {
+      "type": "color",
+      "value": "#d7dbd9"
+    },
+    "--adn-home-overlay-focus-soft": {
+      "type": "color",
+      "value": "#d8c5e7"
+    },
+    "--adn-home-overlay-hover": {
+      "type": "color",
+      "value": "#f4f4f4"
+    },
+    "--adn-home-overlay-text": {
+      "type": "color",
+      "value": "#f5f5f5"
+    },
+    "--adn-home-overlay-warning": {
+      "type": "color",
+      "value": "#ffbf79"
+    },
+    "--adn-home-overlay-hairline": {
+      "type": "color",
+      "value": "#ffffff05"
+    },
+    "--adn-home-overlay-subtle": {
+      "type": "color",
+      "value": "#ffffff08"
+    },
+    "--adn-home-overlay-divider": {
+      "type": "color",
+      "value": "#ffffff0d"
+    },
+    "--adn-home-overlay-separator": {
+      "type": "color",
+      "value": "#ffffff12"
+    },
+    "--adn-home-overlay-border": {
+      "type": "color",
+      "value": "#ffffff1a"
     }
   },
   "fontMapping": {

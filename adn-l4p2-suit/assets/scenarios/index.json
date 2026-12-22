@@ -1,0 +1,8 @@
+{
+  "fault-management": {"cards":["fault"],"event":"dc-event-live-waigaoqiao-bgp"},
+  "configuration-check": {"cards":["inspection"],"event":"dc-event-inspection"},
+  "configuration-create": {"cards":["generation"],"event":"dc-event-generation"},
+  "baseline-mining": {"cards":["baseline"],"event":"dc-event-baseline"},
+  "experience-optimize": {"config":"campus-four-cards","cards":["experience-assurance"],"event":"campus-lighting","case":"lighting.json"},
+  "data-center-four": {"cards":["fault","inspection","generation","baseline"]}
+}

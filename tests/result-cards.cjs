@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const { execFileSync } = require('node:child_process');
 const os = require('node:os');
 const path = require('node:path');
-const http = require('node:http');
+const {serveFixture,openPreview} = require('./preview-helper.cjs');
 
 // Maintainers: node tests/result-cards.cjs [linked-preview-url] [screenshot-directory]
 // Requires Node, playwright-core and Chrome. Set CHROME_PATH to use a Chromium executable.
@@ -64,36 +64,6 @@ async function generate(root, name, config) {
   return target;
 }
 
-async function serveFixture(root) {
-  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
-  const server=http.createServer(async(req,res)=>{
-    const url=new URL(req.url,'http://localhost');
-    const file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
-    if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
-    try {
-      const data=await fs.readFile(file);
-      res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'}).end(data);
-    } catch {res.writeHead(404).end();}
-  });
-  await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
-  return {server,url:'http://127.0.0.1:'+server.address().port+'/'};
-}
-
-async function openPreview(browser,url) {
-  const page = await browser.newPage({viewport:{width:1976,height:1176},deviceScaleFactor:1,reducedMotion:'reduce'});
-  const errors=[];
-  page.on('pageerror', error=>errors.push(error.message));
-  page.setDefaultTimeout(8000);
-  await page.goto(url);
-  await page.locator('#preview-size').selectOption('1920x1080');
-  const border=page.locator('#app-preview');
-  const frame=border.contentFrame();
-  const home=frame.locator('#fabric-home-events button[data-event-id]');
-  await home.first().waitFor();
-  await frame.locator('body').evaluate(body=>body.ownerDocument.fonts.ready.then(()=>undefined));
-  return {page,frame,border,home,errors};
-}
-
 async function enter(ui,id) {
   const trigger=ui.frame.locator('#fabric-home-events button[data-event-id="'+id+'"]');
   await trigger.click();
@@ -127,7 +97,12 @@ async function locateResult(detail, id, title) {
   const canvas=session.locator('[data-canvas-artifact="'+id+'"]');
   const preview=card.getByRole('button',{name:'预览'+title,exact:true});
   const locate=card.locator('.ck-result-locate');
-  await (await preview.count()?preview:locate).press('Enter');
+  if(await preview.count()){
+    await preview.press('Enter');
+    await session.getByRole('tab',{name:title,selected:true}).waitFor();
+    await session.getByRole('tab',{name:title}).press('Delete');
+    await card.locator('strong').first().click();
+  }else await locate.press('Enter');
   await canvas.and(session.locator('.is-highlight')).waitFor();
   await canvas.press('Space');
   await card.and(session.locator('.is-highlight')).waitFor();
@@ -148,6 +123,9 @@ async function actual(browser, url) {
     await shot(ui.border,'01-periodic-inspection');
     await shot(card,'02-periodic-report-card');
     await card.getByRole('button',{name:'预览周期检查报告'}).click();
+    await session.getByRole('tab',{name:'周期检查报告',selected:true}).waitFor();
+    await session.getByRole('tab',{name:'周期检查报告'}).press('Delete');
+    await card.locator('strong').first().click();
     await session.locator('[data-canvas-artifact="inspection-summary"].is-highlight').waitFor();
     await ui.page.mouse.move(5,5);
     await shot(ui.border,'03-periodic-report-located');
@@ -295,7 +273,7 @@ async function main() {
   const temp=await fs.mkdtemp(path.join(os.tmpdir(),'adn-result-cards-'));
   let browser,server;
   try {
-    const config=JSON.parse(await fs.readFile(defaultConfig,'utf8'));
+    const config=require(path.join(skill,'assets/starter/scripts/load-config.cjs')).loadConfig(defaultConfig);
     config.homeCardIds=['fault','inspection'];
     const local=await serveFixture(temp);
     server=local.server;

@@ -94,6 +94,14 @@ async function swatch(labelLocator,drawer=false){
      tokens:Object.fromEntries(keys.map(key=>[key,value(scope.getPropertyValue(key))]))};
  },drawer);
 }
+async function cardIcon(frame,status,theme){
+ const icon=card(frame).locator('.fabric-home-event-head .event-status');
+ await icon.waitFor({state:'visible'});
+ const src=await icon.evaluate(el=>getComputedStyle(el).getPropertyValue('--home-icon-source'));
+ const expected=status==='processing'?['event-processing.svg','robot.svg']:['step-done-light.svg','step-done.svg'];
+ assert.ok(src.includes(expected[theme==='dark'?1:0]),src);
+ return src;
+}
 async function drawerSwatch(frame){
  const title=await card(frame).locator('.fabric-home-event-head b').innerText();
  await frame.getByRole('button',{name:'更多',exact:true}).click();
@@ -222,8 +230,7 @@ async function runTheme(browser,theme){
    assert.equal(await frame.locator('#fabric-home-events [data-event-id*="replay-"]').count(),0);
    assert.equal(await card(frame).getAttribute('data-event-status'),'processing');
    const initialCard=(await card(frame).innerText()).trim();
-   const activeSwatch=await swatch(card(frame).locator('.fabric-home-event-review-state'));
-   assert.equal(activeSwatch.label,'处置中');
+   const activeSwatch=await cardIcon(frame,'processing',theme);
    assert.match(initialCard,/BGP/);
    assert.doesNotMatch(initialCard,/回放|12 条业务前缀全部恢复/);
    // More than a full 3.2s generation + 2s verification turn passes on the untouched homepage.
@@ -271,7 +278,7 @@ async function runTheme(browser,theme){
    }
    const final=session.locator('.ck-final-artifact[data-lui-artifact="'+finalId+'"][data-result-kind=report]');
    await final.waitFor();
-   assert.match((await session.locator('.ck-response-title').innerText()).trim(),/^(处置完成|已处置)$/);
+   assert.match((await session.locator('.ck-response-title').innerText()).trim(),/^(任务规划与执行\s*)?(处置完成|已处置|已完成)$/);
    assert.equal(await session.locator('.ck-final-artifact:visible').count(),1);
    const completedColors=await paint(session);
    const samples=await frame.locator('body').evaluate(body=>body.ownerDocument.defaultView.__qaEventSamples);
@@ -280,6 +287,9 @@ async function runTheme(browser,theme){
    const report=canvas(session,finalId);
    const title=await report.getByRole('heading').innerText();
    await final.getByRole('button',{name:'预览'+title}).click();
+   await session.getByRole('tab',{name:title,selected:true}).waitFor();
+   await session.getByRole('tab',{name:title}).press('Delete');
+   await final.locator('strong').first().click();
    await report.and(session.locator('.is-highlight')).waitFor();
    const finalContents=await report.locator('.ck-artifact-body').innerText();
    assert.match(finalContents,/Established/);
@@ -302,12 +312,11 @@ async function runTheme(browser,theme){
    await tab(frame,'全部').click();
    const finished=await homeCounts(frame,2,3);
    assert.equal(await card(frame).getAttribute('data-event-status'),'closed');
-   const doneSwatch=await swatch(card(frame).locator('.fabric-home-event-review-state'));
-   assert.equal(doneSwatch.label,'已处置');
+   const doneSwatch=await cardIcon(frame,'closed',theme);
    await shot(page,theme+'-home-after');
    const doneDrawerSwatch=await drawerSwatch(frame);
-   for(const actual of [activeSwatch,activeDrawerSwatch])checkSwatch(actual,'--adn-home-running',theme);
-   for(const actual of [doneSwatch,doneDrawerSwatch])checkSwatch(actual,'--adn-home-completed',theme);
+   assert.equal(activeDrawerSwatch.label,'处置中'); checkSwatch(activeDrawerSwatch,'--adn-home-running',theme);
+   assert.equal(doneDrawerSwatch.label,'已处置'); checkSwatch(doneDrawerSwatch,'--adn-home-completed',theme);
    const previous=view(frame,oldId);
    await card(frame,oldId).click();
    assert.equal(await previous.locator('.ck-event').getAttribute('data-phase'),'running');

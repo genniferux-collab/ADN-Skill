@@ -699,3 +699,21 @@ html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .queued,.fab
 html:not(.dark) .figma-network-page :is(.fabric-home-inspection-bar .paused,.fabric-home-inspection-distribution li i.paused) {
   background-color:var(--adn-home-paused)
 }
+
+/* Keep the first attention event reachable above the composer on short four-card screens. */
+@media (max-height:850px) {
+  .pc-layout .figma-network-page .fabric-home-content:has(.is-compact-grid) {
+    gap:var(--spacing-2)
+  }
+  .fabric-home-sidebar:has(.is-compact-grid) .fabric-home-metrics:not(.is-collapsed) .fabric-home-metrics-header {
+    height:var(--spacing-1)
+  }
+  .fabric-home-sidebar .is-compact-grid .fabric-home-stat.is-compact {
+    padding:var(--spacing-2) var(--spacing-3);
+    min-height:0;
+    row-gap:var(--spacing-1)
+  }
+  .fabric-home-sidebar:has(.is-compact-grid) .fabric-home-attention {
+    gap:var(--spacing-2)
+  }
+}

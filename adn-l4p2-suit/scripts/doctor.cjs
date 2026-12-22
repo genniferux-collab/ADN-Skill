@@ -8,7 +8,7 @@ const check = (name, ok, detail) => checks.push({ name, ok, detail });
 
 check('Node.js', Number(process.versions.node.split('.')[0]) >= 18, process.version + ' (requires 18+)');
 const required = [
-  'app.jsx', 'business.config.json', 'scripts/build.cjs', 'scripts/verify-build.cjs', 'scripts/load-config.cjs',
+  'scripts/style-audit.cjs', 'scripts/style-exceptions.json', 'app.jsx', 'business.config.json', 'scripts/build.cjs', 'scripts/verify-build.cjs', 'scripts/load-config.cjs',
   'scripts/inspect-config.cjs', 'scripts/patch-config.cjs', 'scripts/upsert-case.cjs', 'scripts/preview.cjs',
   'scripts/preview-page.cjs',
   'scripts/ict-check.cjs', 'assets/style/adn-tokens.json',
@@ -65,6 +65,26 @@ try {
     : 'fault uses the current label');
 } catch (error) {
   check('Bundled command labels', false, error.message);
+}
+try {
+  const { presets, applyPreset } = require('./scenarios.cjs');
+  const { loadConfig } = require('../assets/starter/scripts/load-config.cjs');
+  const { resolveHomeScope } = require('../assets/starter/src/home-scope.js');
+  const { validate } = require('../assets/starter/scripts/validate-config.cjs');
+  for (const [name,preset] of Object.entries(presets)) {
+    const config = loadConfig(path.join(root,'assets/examples',(preset.config || 'data-center-four-cards')+'.config.json'));
+    applyPreset(config,preset);
+    const errors = validate(resolveHomeScope(config));
+    if (preset.event) {
+      const event = config.attentionEvents.find(e=>e.id===preset.event);
+      if (!event?.capabilityIds.some(id=>preset.cards.includes(id)) ||
+          !config.exampleEventDetails?.[preset.event] || !event.taskIds?.some(id=>config.tasks.some(t=>t.id===id)))
+        errors.push('预置事件缺少任务、能力或详情');
+    }
+    check('Preset '+name,!errors.length,errors.join('; ') || 'valid');
+  }
+} catch (err) {
+  check('Scenario presets',false,err.message);
 }
 const result = { ok: checks.every(item => item.ok), checks, browser: 'Open the generated index.page.html with its assets directory, or serve it via scripts/preview.cjs. Voice input is optional and browser-dependent.' };
 if (process.argv.includes('--json')) console.log(JSON.stringify(result, null, 2));

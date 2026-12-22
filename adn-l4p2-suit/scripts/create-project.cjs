@@ -3,8 +3,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const usage = `Usage: node create-project.cjs --out <directory> [--mode home|detail|linked] [--event <event-id>] [--detail-preview demo|source] [--detail-case <case>] [--config <file>] [--assets <directory>]
+const {presets, applyPreset} = require('./scenarios.cjs');
+const usage = `Usage: node create-project.cjs --out <directory> [--mode home|detail|linked] [--event <event-id>] [--detail-preview demo|source] [--detail-case <case>] [--config <file> | --preset <name>] [--delivery project|preview] [--assets <directory>]
 
+  --preset   ${Object.keys(presets).join(", ")} (exclusive with --config)
+  --delivery project|preview (default project)
   --out      New or empty output directory
   --mode     home, detail, or linked (defaults to linked)
   --event    Initial attention event ID for detail mode
@@ -18,7 +21,7 @@ function readOptions(args) {
   const options = {};
   for (let index = 0; index < args.length; index += 1) {
     const [flag, inlineValue] = args[index].split(/=(.*)/s, 2);
-    if (!['--out', '--config', '--assets', '--mode', '--event', '--detail-preview', '--detail-case'].includes(flag)) {
+    if (!['--preset', '--delivery', '--out', '--config', '--assets', '--mode', '--event', '--detail-preview', '--detail-case'].includes(flag)) {
       throw new Error(`Unknown option: ${flag}`);
     }
     const value = inlineValue ?? args[++index];
@@ -124,7 +127,11 @@ function main(args) {
     throw new Error('Output directory is not empty; refusing to overwrite existing work');
   }
 
-  const config = options['--config'] ? resolvePath(options['--config']) : path.join(starter, 'business.config.json');
+  const name = options['--preset'];
+  if (name && (!Object.hasOwn(presets,name) || options['--config'])) throw Error('请选择有效的 --preset，不能同时指定 --config');
+  if (!['project','preview'].includes(options['--delivery'] || 'project')) throw Error('Invalid --delivery');
+  const preset = presets[name];
+  const config = preset ? path.join(skill,'assets/examples',(preset.config || 'data-center-four-cards')+'.config.json') : options['--config'] ? resolvePath(options['--config']) : path.join(starter, 'business.config.json');
   if (!fs.statSync(config, { throwIfNoEntry: false })?.isFile()) {
     throw new Error(`Cannot read configuration: ${config}`);
   }
@@ -158,6 +165,10 @@ function main(args) {
         business[spec.fileField] = `./data/${spec.destName}`;
       }
     }
+    if (preset) {
+      applyPreset(business,preset);
+      if (options['--mode']==='detail' && preset.event) options['--event'] ||= preset.event;
+    }
     business.experience = {
       ...business.experience,
       mode: options['--mode'] || business.experience?.mode || 'linked',
@@ -175,7 +186,19 @@ function main(args) {
       process.exitCode = build.status ?? 1;
       return;
     }
-    publish(project, output, previous);
+    if (options['--delivery'] === 'preview') {
+      const preview = path.join(staging,'preview');
+      fs.mkdirSync(preview);
+      fs.copyFileSync(path.join(project,'index.page.html'), path.join(preview,'index.page.html'));
+      // Map modules, styles and business data are bundled. Keep dynamically selected artwork.
+      const runtime = new Set(['react.production.min.js','react-dom.production.min.js','dayjs.min.js','antd.min.js']);
+      const root = path.join(project,'assets');
+      fs.cpSync(root,path.join(preview,'assets'),{recursive:true,filter(source){
+        const [dir,file] = path.relative(root,source).split(path.sep);
+        return dir === 'library' ? !file || runtime.has(file) : !['map-data','style','shared'].includes(dir);
+      }});
+      publish(preview,output,previous);
+    } else publish(project, output, previous);
   } finally {
     fs.rmSync(staging, { recursive: true, force: true });
   }
