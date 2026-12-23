@@ -25,7 +25,7 @@ async function main(){
     const local = await serveFixture(dir);
     server = local.server;
     const failed=[];
-    for(const [file,...args] of [['live-event.cjs',local.url+'index.page.html'],['result-cards.cjs'],['visual.cjs']]){
+    for(const [file,...args] of [['live-event.cjs',local.url+'index.page.html'],['result-cards.cjs'],['quick-start.cjs'],['visual.cjs']]){
       try { await run(path.join(__dirname,file),...args); }
       catch(error){
         failed.push(file);

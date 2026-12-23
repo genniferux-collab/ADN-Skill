@@ -7,8 +7,9 @@ const checks = [];
 const check = (name, ok, detail) => checks.push({ name, ok, detail });
 
 check('Node.js', Number(process.versions.node.split('.')[0]) >= 18, process.version + ' (requires 18+)');
+check('Quick entry',fs.existsSync(path.join(root,'scripts/run.cjs')),'scripts/run.cjs');
 const required = [
-  'scripts/style-audit.cjs', 'scripts/style-exceptions.json', 'app.jsx', 'business.config.json', 'scripts/build.cjs', 'scripts/verify-build.cjs', 'scripts/load-config.cjs',
+  'scripts/case-template.cjs', 'scripts/style-audit.cjs', 'scripts/style-exceptions.json', 'app.jsx', 'business.config.json', 'scripts/build.cjs', 'scripts/verify-build.cjs', 'scripts/load-config.cjs',
   'scripts/inspect-config.cjs', 'scripts/patch-config.cjs', 'scripts/upsert-case.cjs', 'scripts/preview.cjs',
   'scripts/preview-page.cjs',
   'scripts/ict-check.cjs', 'assets/style/adn-tokens.json',

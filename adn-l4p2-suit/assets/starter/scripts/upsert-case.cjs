@@ -8,6 +8,7 @@ const { resolveHomeScope } = require('../src/home-scope.js');
 
 const usage = `Usage: node upsert-case.cjs --case <case.json> [--config <business.config.json>] [--target source|demo] [--prepend] [--dry-run]
 
+  --template <模板名> --out <新文件> [--object ID] [--title 名称]  仅生成校验过的演示骨架
   --case     包含待写入数据的 JSON 文件，支持字段：
              { "event": {...}, "detail": {...}, "tasks": [...] }
   --config   目标 business.config.json 路径（默认 ../business.config.json）
@@ -22,6 +23,11 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') opts.help = true;
+    else if (['--template','--out','--object','--title'].includes(arg)) {
+      const value=argv[++i];
+      if (!value?.trim() || value.startsWith('--')) throw Error(arg+' 缺少值');
+      opts[arg.slice(2)]=value;
+    }
     else if (arg === '--prepend') opts.prepend = true;
     else if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--case' || arg.startsWith('--case=')) {
@@ -34,7 +40,12 @@ function parseArgs(argv) {
       throw new Error(`未知参数：${arg}`);
     }
   }
-  if (!opts.help && !opts.caseFile) throw new Error('必须提供 --case <case.json>');
+  if (opts.help) return opts;
+  if (opts.template) {
+    if (opts.caseFile || opts.target || opts.dryRun || opts.prepend || !opts.out)
+      throw Error('生成模板仅用 --template 名称 --out 新文件，可加 --object、--title、--config');
+  } else if (opts.out || opts.object || opts.title) throw Error('请指定 --template');
+  if (!opts.template && !opts.caseFile) throw new Error('必须提供 --case <case.json>');
   if (opts.target && !['source', 'demo'].includes(opts.target)) {
     throw new Error('--target 仅支持 source 或 demo');
   }
@@ -60,10 +71,10 @@ function main(argv) {
     return;
   }
   const configPath = path.resolve(opts.configFile || path.join(__dirname, '..', 'business.config.json'));
-  const casePath = path.resolve(opts.caseFile);
+  const casePath = path.resolve(opts.out || opts.caseFile);
   const rawConfig = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   const resolvedBase = loadConfig(configPath);
-  const payload = JSON.parse(fs.readFileSync(casePath, 'utf8'));
+  const payload = opts.template ? require('./case-template.cjs').makeTemplate(resolvedBase,opts) : JSON.parse(fs.readFileSync(casePath, 'utf8'));
 
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     throw new Error('case JSON 必须是对象');
@@ -100,7 +111,7 @@ function main(argv) {
   // 3. 事件详情
   if (payload.detail) {
     if (!eventId) throw new Error('写入 detail 时必须提供 payload.event.id 或 payload.id');
-    const targetMode = opts.target || (resolvedBase.runtime?.demo ? 'demo' : 'source');
+    const targetMode = opts.template ? 'demo' : opts.target || (resolvedBase.runtime?.demo ? 'demo' : 'source');
     const bucket = targetMode === 'demo' ? 'exampleEventDetails' : 'eventDetails';
     const existed = Boolean(nextRaw[bucket]?.[eventId]);
     nextRaw[bucket] = { ...(nextRaw[bucket] || {}), [eventId]: payload.detail };
@@ -119,6 +130,12 @@ function main(argv) {
     throw new Error('配置校验未通过，未写入文件：\n' + errors.join('\n'));
   }
 
+  if (opts.template) {
+    fs.writeFileSync(casePath,JSON.stringify(payload,null,2)+'\n',{flag:'wx'});
+    console.log('模板已校验，未修改项目：',casePath,'对象',payload.event.objectId,'能力',payload.event.capabilityIds[0]);
+    if(!resolvedBase.homeCardIds?.includes(payload.event.capabilityIds[0])) console.log('注意：该能力尚未显示在首页，请按需调整 homeCardIds。');
+    return;
+  }
   if (!opts.dryRun) {
     fs.writeFileSync(configPath, JSON.stringify(nextRaw, null, 2) + '\n', 'utf8');
   }

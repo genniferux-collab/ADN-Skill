@@ -44,7 +44,8 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
  need(Number.isFinite(c.map?.width)&&c.map.width>0&&Number.isFinite(c.map?.height)&&c.map.height>0,'map.width / height 必须为正数');
  for(const obj of objects){need(nonempty(obj.name),'对象 name 不能为空');need(Number.isFinite(obj.x)&&Number.isFinite(obj.y),'对象坐标必须为有限数字');need(obj.x>=0&&obj.x<=c.map?.width&&obj.y>=0&&obj.y<=c.map?.height,'对象坐标超出底图范围：'+obj.id);const resources=array(obj.resources,obj.id+'.resources');unique(resources,'id','资源');for(const r of resources)need(nonempty(r.label)&&Number.isFinite(r.count)&&r.count>=0,'资源需要名称与非负数量');need(Number.isFinite(obj.alarms)&&obj.alarms>=0,'对象 alarms 必须为非负数');}
  const statuses=new Map();for(const group of ['review','processing','completed'])for(const status of array(c.stateGroups?.[group],'stateGroups.'+group)){need(!statuses.has(status),'状态不能重复属于多个分组：'+status);statuses.set(status,group);need(nonempty(c.statusLabels?.[status]),'缺少状态显示名称：'+status);}need(statuses.get('queued')==='processing','queued 必须映射到 processing，供新请求使用');
- for(const t of tasks){if(t.attention!==undefined)need(typeof t.attention==='boolean','任务 attention 必须为布尔值');need(capIds.has(t.category),'任务引用未知能力：'+t.id);need(t.objectId==null||objIds.has(t.objectId),'任务引用未知对象：'+t.id);need(t.status==='cancelled'||statuses.has(t.status),'任务状态未映射：'+t.id);need(nonempty(t.title)&&nonempty(t.type),'任务需要 title / type：'+t.id);need(Number.isFinite(t.updatedAt),'任务 updatedAt 必须为毫秒时间戳：'+t.id);need(Number.isFinite(t.progress)&&t.progress>=0&&t.progress<=100,'任务 progress 必须为 0–100：'+t.id);}
+ const choices=set=>Array.from(set).slice(0,10).join('、');
+ for(const t of tasks){if(t.attention!==undefined)need(typeof t.attention==='boolean','任务 attention 必须为布尔值');need(capIds.has(t.category),'任务引用未知能力，category 可用 '+choices(capIds)+'；任务：'+t.id);need(t.objectId==null||objIds.has(t.objectId),'任务引用未知对象，objectId 可用 '+choices(objIds)+'；任务：'+t.id);need(t.status==='cancelled'||statuses.has(t.status),'任务状态未映射：'+t.id);need(nonempty(t.title)&&nonempty(t.type),'任务需要 title / type：'+t.id);need(Number.isFinite(t.updatedAt),'任务 updatedAt 必须为毫秒时间戳：'+t.id);need(Number.isFinite(t.progress)&&t.progress>=0&&t.progress<=100,'任务 progress 必须为 0–100：'+t.id);}
  const referenceLayout=c.appearance?.summaryLayout==='design-reference';
  if(c.appearance?.summaryLayout!==undefined)need(['design-reference','fault-reference'].includes(c.appearance.summaryLayout),'appearance.summaryLayout 仅支持 design-reference / fault-reference，省略时使用原四项布局');
  if(c.agent?.summary!==undefined)need(nonempty(c.agent.summary),'agent.summary 必须是非空原文');
@@ -76,9 +77,9 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
    if(event.cardDescription!==undefined)need(nonempty(event.cardDescription),'关注事件 cardDescription 必须为非空文本');
    need(isAttentionStatus(event.status)&&Number.isFinite(event.updatedAt),'关注事件状态或时间无效');
    if(event.badgeLabel!==undefined)need(typeof event.badgeLabel==='string','关注事件 badgeLabel 必须为文本');
-   need(Array.isArray(event.capabilityIds)&&event.capabilityIds.length>0&&event.capabilityIds.every(id=>capIds.has(id)),'关注事件需引用已有能力');
-   need(Array.isArray(event.taskIds)&&new Set(event.taskIds).size===event.taskIds.length&&event.taskIds.every(id=>taskIds.has(id)),'关注事件 taskIds 必须引用已有且不重复的任务');
-   need(event.objectId==null||objIds.has(event.objectId),'关注事件引用未知对象');
+   need(Array.isArray(event.capabilityIds)&&event.capabilityIds.length>0&&event.capabilityIds.every(id=>capIds.has(id)),'关注事件 '+event.id+' 的 capabilityIds 应选自：'+choices(capIds));
+   need(Array.isArray(event.taskIds)&&new Set(event.taskIds).size===event.taskIds.length&&event.taskIds.every(id=>taskIds.has(id)),'关注事件 '+event.id+' 的 taskIds 必须引用已有且不重复的任务，请核对 tasks[].id 或随案例新增 tasks');
+   need(event.objectId==null||objIds.has(event.objectId),'关注事件 '+event.id+' 的 objectId='+event.objectId+' 无效，可用：'+choices(objIds));
    if(Array.isArray(event.taskIds)&&Array.isArray(event.capabilityIds))need(event.taskIds.every(id=>event.capabilityIds.includes(tasks.find(task=>task.id===id)?.category)),'事件关联任务必须属于其声明的业务能力');
   }
  }

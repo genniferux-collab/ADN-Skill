@@ -4,7 +4,8 @@ const path = require('node:path');
 const { createGzip } = require('node:zlib');
 const { pipeline } = require('node:stream');
 
-const root = fs.realpathSync(path.join(__dirname, '..'));
+const managed = process.send && process.env.ADN_PREVIEW_ROOT;
+const root = fs.realpathSync(managed || path.join(__dirname, '..'));
 const assetRoot = path.join(root, 'assets') + path.sep;
 const previewPage = 'index.page.html';
 const oldPreviewPaths = new Set(['', 'index.html', 'site-preview.html']);
@@ -114,8 +115,15 @@ function start(args) {
     console.error('Could not start local preview:', error.message);
     process.exitCode = 1;
   });
+  if (managed) {
+    const idle = setTimeout(()=>server.close(), 30 * 60 * 1000);
+    idle.unref();
+    server.on('request',()=>idle.refresh());
+  }
   server.listen(port, '127.0.0.1', () => {
-    console.log(`Open http://127.0.0.1:${server.address().port}/${previewPage}`);
+    const url = `http://127.0.0.1:${server.address().port}/${previewPage}`;
+    if (managed) process.send(url);
+    else console.log('Open '+url);
   });
 }
 

@@ -65,10 +65,10 @@ function check(root, modules, styles) {
     const issues = require('./style-audit.cjs').audit(file,text,require('./style-exceptions.json'));
     (process.argv.includes('--strict-tokens') ? errors : warnings).push(...issues);
     if (/^\s*(?::root|\.dark)\s*\{/m.test(text)) {
-      errors.push(file + ': unscoped theme rule');
+      errors.push(file + ': unscoped theme rule，请用 .dark .组件类名 限定作用域');
     }
     for (const m of text.matchAll(/var\((--[a-zA-Z0-9-]+)/g)) {
-      if (!defined.has(m[1])) errors.push(file + ': unknown token ' + m[1]);
+      if (!defined.has(m[1])) errors.push(file + ': unknown token ' + m[1] + '，请核对 assets/style/theme.css 或 adn-tokens.json');
     }
   }
 
@@ -80,7 +80,7 @@ function check(root, modules, styles) {
     }
     for (const m of text.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]antd['"]/g)) {
       for (const name of m[1].split(',').map(x => x.trim())) {
-        if (banned.has(name)) errors.push(file + ': banned antd component ' + name);
+        if (banned.has(name)) errors.push(file + ': banned antd component ' + name + '，布局改用 div + CSS flex/grid，表单用原生 form 和项目已有控件');
       }
     }
     if (/darkAlgorithm|antd\.Form\b|<Form[\s.>]/.test(text)) {
@@ -88,10 +88,10 @@ function check(root, modules, styles) {
     }
     // 上游 ict-coder 禁用属性与子组件检查
     if (/\bRadio\.Button\b/.test(text)) {
-      errors.push(file + ': banned antd pattern Radio.Button');
+      errors.push(file + ': banned antd pattern Radio.Button，改用 Radio.Group 与 Radio');
     }
     for (const m of text.matchAll(bannedPropTagRe)) {
-      errors.push(`${file}: banned antd prop ${m[1]}`);
+      errors.push(`${file}: banned antd prop ${m[1]}，请移除该属性并使用外层组合布局`);
     }
     if (bannedInputNumberSuffixRe.test(text)) {
       errors.push(file + ': banned antd prop <InputNumber suffix>');

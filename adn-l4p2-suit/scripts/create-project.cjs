@@ -124,7 +124,7 @@ function main(args) {
   if (isInside(skill, output)) throw new Error('Output must be outside the skill directory');
   const previous = fs.lstatSync(output, { throwIfNoEntry: false });
   if (previous && (!previous.isDirectory() || fs.readdirSync(output).length)) {
-    throw new Error('Output directory is not empty; refusing to overwrite existing work');
+    throw new Error('目录非空，未覆盖。修改已有项目请用 run.cjs --project 原目录；新建请换空目录');
   }
 
   const name = options['--preset'];
@@ -207,7 +207,8 @@ function main(args) {
   console.log('Preview:', path.join(output, 'index.page.html'));
 }
 
-try {
+module.exports = { main };
+if (require.main === module) try {
   main(process.argv.slice(2));
 } catch (error) {
   console.error('Could not generate project:', error.message);
