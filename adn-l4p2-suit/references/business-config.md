@@ -12,7 +12,7 @@
 | `agent` | 首页 `title / greeting`；欢迎页 `welcomeDescription / sceneLabel`。默认 Aico 字标随主题切换，自有标识用 `welcomeLogo`，替代文本用 `welcomeName`。 |
 | `agent.summary / summaryPrefix / summaryHighlights[]` | `summary` 为整体范围原文，`summaryPrefix` 是派生摘要前缀。强调项为 `{text,tone}`，`gradient / strong` 对应流光／加粗。同一片段配一次，匹配原文所有位置，重叠优先长片段，使用纯文本。 |
 | `labels` | `object / objectView / allObjects / resource / objectDevices / taskNoun` 统一业务称呼；可选 `alarm` 和含观测周期的 `summaryTitle`，总览标题默认「数据总览」。 |
-| `capabilities[] / homeCardIds[] / homeScopeProfiles[] / homeScopeProfilesFile` | 能力含 `id / label / glyph`；`inspection / generation / fault` 选择图标，业务使用自己的 ID。多组合范围配置可通过 `homeScopeProfilesFile` 静态外置并支持内联按 `id` 覆盖。可见卡与范围配置见[业务切换](#新增卡片与业务切换的配置契约)。 |
+| `capabilities[] / homeCardIds[] / homeScopeProfiles[] / homeScopeProfilesFile` | 能力含 `id / label / glyph`（`inspection / generation / fault` 选择内置图标；也可提供 `iconSrc` 指向 `./assets/` 内自定义 SVG），业务使用自己的 ID。多组合范围配置可通过 `homeScopeProfilesFile` 静态外置并支持内联按 `id` 覆盖。可见卡与范围配置见[业务切换](#新增卡片与业务切换的配置契约)。 |
 | `periods[] / defaultPeriod` | 每项含 `label`、正数 `hours`，默认值须引用已有 label。滚动时间窗口见[H13](page-linking.md#h13-时间范围与独立窗口)。 |
 | `stateGroups / statusLabels / groupLabels / tasks[] / tasksFile` | 任务台账允许为空。大台账（如 300+ 条）可通过 `tasksFile`（如 `"./data/tasks.json"`）静态分片外置；同时保留 `tasks[]` 时会在构建期按 `id` 增量覆盖并追加，兼容老单文件配置。查询或写入优先用 `scripts/inspect-config.cjs` 与 `scripts/upsert-case.cjs`。 |
 | `attentionEvents[] / attentionTabs[]` | 独立事件、页签和两行描述见[关注事件](#独立关注事件与数据中心四卡)。 |

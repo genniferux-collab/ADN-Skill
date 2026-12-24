@@ -8,7 +8,7 @@ const { resolveHomeScope } = require('../src/home-scope.js');
 
 const usage = `Usage: node upsert-case.cjs --case <case.json> [--config <business.config.json>] [--target source|demo] [--prepend] [--dry-run]
 
-  --template <模板名> --out <新文件> [--object ID] [--title 名称]  仅生成校验过的演示骨架
+  --template <模板名> --out <新文件> [--capability ID] [--object ID] [--title 名称]  仅生成校验过的演示骨架（支持 generic 或任意已有能力 ID）
   --case     包含待写入数据的 JSON 文件，支持字段：
              { "event": {...}, "detail": {...}, "tasks": [...] }
   --config   目标 business.config.json 路径（默认 ../business.config.json）
@@ -23,7 +23,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') opts.help = true;
-    else if (['--template','--out','--object','--title'].includes(arg)) {
+    else if (['--template','--out','--capability','--object','--title'].includes(arg)) {
       const value=argv[++i];
       if (!value?.trim() || value.startsWith('--')) throw Error(arg+' 缺少值');
       opts[arg.slice(2)]=value;
@@ -43,8 +43,8 @@ function parseArgs(argv) {
   if (opts.help) return opts;
   if (opts.template) {
     if (opts.caseFile || opts.target || opts.dryRun || opts.prepend || !opts.out)
-      throw Error('生成模板仅用 --template 名称 --out 新文件，可加 --object、--title、--config');
-  } else if (opts.out || opts.object || opts.title) throw Error('请指定 --template');
+      throw Error('生成模板仅用 --template 名称 --out 新文件，可加 --capability、--object、--title、--config');
+  } else if (opts.out || opts.capability || opts.object || opts.title) throw Error('请指定 --template');
   if (!opts.template && !opts.caseFile) throw new Error('必须提供 --case <case.json>');
   if (opts.target && !['source', 'demo'].includes(opts.target)) {
     throw new Error('--target 仅支持 source 或 demo');

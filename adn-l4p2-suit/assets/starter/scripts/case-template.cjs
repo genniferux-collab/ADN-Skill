@@ -6,12 +6,24 @@ const templates={
   'configuration-create':['generation','配置生成','明确配置需求','生成候选配置','需求清单'],
   'baseline-mining':['baseline','基线挖掘','核对设备范围','分析配置共性','设备范围']
 };
-function makeTemplate(c,opts){
+function resolveCapability(c,opts){
   const name=opts.template==='configuration-check'?'compliance':opts.template;
-  if(!Object.hasOwn(templates,name)) throw Error('可用模板：'+Object.keys(templates).join('、'));
-  const [category,label,first,current,artifact]=templates[name];
-  const cap=c.capabilities.find(x=>x.id===category);
-  if(!cap) throw Error('模板需要能力 '+category+'，现有能力：'+c.capabilities.map(x=>x.id).join('、'));
+  if(Object.hasOwn(templates,name)){
+    const [defaultCat,label,first,current,artifact]=templates[name];
+    const category=opts.capability||defaultCat;
+    const cap=c.capabilities.find(x=>x.id===category);
+    if(!cap) throw Error('模板需要能力 '+category+'，现有能力：'+c.capabilities.map(x=>x.id).join('、'));
+    return {cap,category,label,first,current,artifact};
+  }
+  const byName=name==='generic'?null:c.capabilities.find(x=>x.id===name);
+  if(name!=='generic'&&!byName) throw Error('可用模板：'+[...Object.keys(templates),'generic',...c.capabilities.map(x=>x.id)].join('、'));
+  const targetId=opts.capability||byName?.id||(Array.isArray(c.homeCardIds)&&c.homeCardIds[0])||c.capabilities[0]?.id;
+  const cap=c.capabilities.find(x=>x.id===targetId);
+  if(!cap) throw Error('--capability 可选：'+c.capabilities.map(x=>x.id).join('、'));
+  return {cap,category:cap.id,label:cap.label,first:'确认任务范围',current:'执行'+cap.label+'分析',artifact:'任务依据'};
+}
+function makeTemplate(c,opts){
+  const {cap,category,label,first,current,artifact}=resolveCapability(c,opts);
   const sample=c.tasks.find(t=>t.category===category && t.objectId && (!opts.object||t.objectId===opts.object));
   const obj=opts.object?c.objects.find(x=>x.id===opts.object):c.objects.find(x=>x.id===sample?.objectId)||c.objects[0];
   if(!obj) throw Error('--object 可选：'+c.objects.map(x=>x.id).join('、'));

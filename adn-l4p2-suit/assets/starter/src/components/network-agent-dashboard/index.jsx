@@ -28,6 +28,7 @@ const compactCards = homeCapabilities.length === 2 || homeCapabilities.length >=
 const metricShortcuts = homeCapabilities.map(c => ({
   id: c.id,
   glyph: c.glyph,
+  iconSrc: c.iconSrc,
   title: c.label
 }));
 const inspectionLabels = [{
@@ -173,7 +174,7 @@ export default function DataCenterNetworkAgent({
           <div className="fabric-home-metric-shortcuts">{metricShortcuts.map(metric => <Tooltip trigger={['hover', 'focus']} key={metric.id} title={metric.title}><button type="button" className={`fabric-home-metric-shortcut${activeHomeCapabilityId === metric.id ? " is-selected" : ""}`} aria-label={`展开并聚焦${metric.title}`} aria-controls="fabric-home-metric-cards" aria-expanded="false" onClick={() => {
                   selectHomeCapability(metric.id);
                   expandMetrics(metric.id);
-                }}><CapabilityIcon glyph={metric.glyph} /></button></Tooltip>)}</div>
+                }}><CapabilityIcon glyph={metric.glyph} iconSrc={metric.iconSrc} /></button></Tooltip>)}</div>
           <button type="button" className="fabric-home-metrics-expand" ref={metricsExpandRef} aria-label="展开指标卡片" aria-expanded="false" aria-controls="fabric-home-metric-cards" onClick={() => expandMetrics()}><img src={`${assetRoot}metrics-chevron.svg`} alt="" /></button>
         </div>
         <div className="fabric-home-metrics-toolbar" aria-hidden={metricsCollapsed} inert={metricsCollapsed ? "" : undefined}><h2 className="fabric-home-metrics-title">智慧任务统计模块</h2><Tooltip trigger={['hover', 'focus']} title="收起指标卡片"><button type="button" className="fabric-home-metrics-collapse" id="fabric-home-collapse-metrics" aria-label="收起指标卡片" aria-expanded={!metricsCollapsed} aria-controls="fabric-home-metric-cards" onClick={collapseMetrics}><img src={`${assetRoot}metrics-chevron.svg`} alt="" /></button></Tooltip></div>
@@ -186,7 +187,7 @@ export default function DataCenterNetworkAgent({
           <TaskCardFrame primary><button type="button" aria-pressed={activeHomeCapabilityId === primary.id} id={`fabric-home-metric-${primary.id}`} className={`fabric-home-stat ${primary.homeMetric?.segments ? "fabric-home-fault" : "fabric-home-inspection"} is-primary${primary.id === "fault" ? " is-fault-governance" : ""}${primary.homeMetric ? " is-reference-metric" : ""}${waitingStates.length ? " has-waiting-states" : ""}${activeHomeCapabilityId === primary.id ? " is-selected" : ""}`} onClick={() => selectHomeCapability(primary.id, {
                     toggle: true
                   })} aria-label={primary.homeMetric ? `${primary.label}，${primary.homeMetric.label}${primary.homeMetric.value}${primary.homeMetric.unit || ""}${primary.homeMetric.segments ? "，" + primary.homeMetric.segments.map(s => s.label + s.value).join("，") : ""}` : `${primary.label}，总任务数${inspectionTotal}，${inspectionDescription}，切换业务范围`}>
-            <h3><CapabilityIcon glyph={primary.glyph} />{primary.label}</h3>
+            <h3><CapabilityIcon glyph={primary.glyph} iconSrc={primary.iconSrc} />{primary.label}</h3>
             {primary.homeMetric?.segments ? <ProjectFaultMetric metric={primary.homeMetric} /> : primary.homeMetric ? <div className="fabric-home-inspection-detail"><div className="fabric-home-inspection-total"><strong>{primary.homeMetric.value}<small>{primary.homeMetric.unit}</small></strong><span>{primary.homeMetric.label}</span></div><div className="fabric-home-inspection-distribution"><img className="fabric-home-reference-bar" src={primary.homeMetric.artwork} alt="" /><ul aria-label={`${primary.label}任务状态`}>{primary.homeMetric.legend.map((label, index) => <li key={label}><i style={{
                               background: ["#24bb8e", "#006dff", "#ffb047", "#fa6064"][index]
                             }} /><span>{label}</span></li>)}</ul></div></div> : <div className="fabric-home-inspection-detail"><div className="fabric-home-inspection-total"><strong><LiveMetricValue value={inspectionTotal} minDigits={2} /></strong><span>总任务数</span></div><div className="fabric-home-inspection-distribution"><div className="fabric-home-inspection-track"><div className="fabric-home-inspection-bar" role="img" aria-label={`任务分布：${inspectionDescription}`}>{inspectionStates.filter(status => status.value > 0).map(status => <span key={status.id} className={status.id} title={`${status.label} ${status.value}`} style={{
@@ -194,7 +195,7 @@ export default function DataCenterNetworkAgent({
                             }} />)}</div></div><ul aria-label={`${primary.label}任务状态`}>{inspectionStates.map(status => <li key={status.id}><i className={status.id} /><span>{status.label}</span><b><LiveMetricValue value={status.value} /></b></li>)}</ul></div></div>}
             <HomeCardBeam duration={6.8} />
           </button></TaskCardFrame>
-          {homeCapabilities.slice(1).map((cap, index) => <TaskCardFrame key={cap.id}><Stat id={cap.id} glyph={cap.glyph} title={cap.label} primary={cap.pairMetric ? networkTasks.metrics[cap.id][cap.pairMetric.primary] : networkTasks.metrics[cap.id].processing + networkTasks.metrics[cap.id].verification} secondary={networkTasks.metrics[cap.id][cap.pairMetric?.secondary || "completed"]} note={cap.pairMetric?.note || "未完成 / 已完成"} selected={activeHomeCapabilityId === cap.id} onClick={() => selectHomeCapability(cap.id, {
+          {homeCapabilities.slice(1).map((cap, index) => <TaskCardFrame key={cap.id}><Stat id={cap.id} glyph={cap.glyph} iconSrc={cap.iconSrc} title={cap.label} primary={cap.pairMetric ? networkTasks.metrics[cap.id][cap.pairMetric.primary] : networkTasks.metrics[cap.id].processing + networkTasks.metrics[cap.id].verification} secondary={networkTasks.metrics[cap.id][cap.pairMetric?.secondary || "completed"]} note={cap.pairMetric?.note || "未完成 / 已完成"} selected={activeHomeCapabilityId === cap.id} onClick={() => selectHomeCapability(cap.id, {
                     toggle: true
                   })} beamDuration={7.6 + index * .8} /></TaskCardFrame>)}
           </>}
@@ -251,11 +252,13 @@ function TaskCardFrame({
   return <div className={"fabric-home-card-frame" + (primary ? " is-primary" : "")}>{children}</div>;
 }
 function CapabilityIcon({
-  glyph
+  glyph,
+  iconSrc
 }) {
   const {
     isDark
   } = useApp();
+  if (iconSrc) return <img src={iconSrc} alt="" />;
   return !isDark && glyph === 'fault' ? <NativeIcon src={lightAssetRoot + 'fault.svg'} tone="capability" /> : <img src={`${assetRoot}${glyph}.svg`} alt="" />;
 }
 function AttentionEventHeading({event,isDark}) {
@@ -341,11 +344,12 @@ function CompactStat({
     secondary: "total",
     note: "进行中 / 总任务"
   };
-  return <Stat {...props} id={cap.id} glyph={cap.glyph} title={cap.label} compact primary={snapshot ? snapshot.value : stats[pair.primary]} secondary={snapshot ? undefined : stats[pair.secondary]} unit={snapshot?.unit} note={snapshot ? snapshot.label : pair.note} />;
+  return <Stat {...props} id={cap.id} glyph={cap.glyph} iconSrc={cap.iconSrc} title={cap.label} compact primary={snapshot ? snapshot.value : stats[pair.primary]} secondary={snapshot ? undefined : stats[pair.secondary]} unit={snapshot?.unit} note={snapshot ? snapshot.label : pair.note} />;
 }
 function Stat({
   id,
   glyph,
+  iconSrc,
   title,
   primary,
   secondary,
@@ -360,7 +364,7 @@ function Stat({
   const paired = secondary !== undefined;
   const vertical = (paired ? `${primary}/${secondary}` : `${primary}${unit || ""}`).length > 8;
   return <button type="button" id={`fabric-home-metric-${id}`} className={`fabric-home-stat${compact ? " is-compact" : ""}${vertical ? " is-vertical" : ""}${selected ? " is-selected" : ""}`} onClick={onClick} aria-pressed={!!selected} aria-label={`${title}，${note}，${primary}${paired ? " / " + secondary : unit || ""}，切换业务范围`}>
-    <h3 title={title}><CapabilityIcon glyph={glyph} />{title}</h3>
+    <h3 title={title}><CapabilityIcon glyph={glyph} iconSrc={iconSrc} />{title}</h3>
     <div className="fabric-home-stat-detail"><strong><span className={alert ? "is-alert" : ""}><LiveMetricValue value={primary} /></span>{paired ? <><i>/</i><LiveMetricValue value={secondary} /></> : unit && <small>{unit}</small>}</strong><p>{note}{alert && <Tooltip trigger={['hover', 'focus']} title="告警数量 / 合规数量"><img src={`${assetRoot}info.svg`} alt="告警数量 / 合规数量" tabIndex={0} /></Tooltip>}</p></div>
     <HomeCardBeam duration={beamDuration} />
   </button>;

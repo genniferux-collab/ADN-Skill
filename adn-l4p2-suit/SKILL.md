@@ -13,9 +13,9 @@ Node.js 18+，无需安装依赖。以下从 Skill 目录运行，`../demo` 为 
 
 ## 1 先搭底座（项目不存在时先执行，禁止先读 `references/`）
 ```bash
-node scripts/run.cjs --out ../demo [--scene <场景>] [--serve]
+node scripts/run.cjs --out ../demo [--scene <场景> | --config <业务配置>] [--assets <素材目录>] [--serve]
 ```
-默认浅色数据中心单故障卡。按业务选最接近的 `--scene`：`compliance`（合规检查）、`fault-isolation`（故障定界，默认直达嘉定详情，需首页加 `--mode linked`）、`fault-management`（故障处置）、`data-center-four`（四卡）、`experience-optimize`（园区）。仅分享预览加 `--delivery preview`。无定制要求直接加 `--serve` 结束。
+默认浅色数据中心单故障卡。按业务选最接近的 `--scene`：`compliance`（合规检查）、`fault-isolation`（故障定界，默认直达嘉定详情，需首页加 `--mode linked`）、`fault-management`（故障处置）、`configuration-create`（配置生成）、`baseline-mining`（基线挖掘）、`data-center-four`（四卡）、`experience-optimize`（园区）；自定义业务直接用 `--config`（与 `--scene` 互斥）。仅分享预览加 `--delivery preview`。无定制要求直接加 `--serve` 结束。
 
 ## 2 增量修改与新增案例（默认 L1：0 读文档、0 改 `src/`）
 ```bash
@@ -26,7 +26,7 @@ node ../demo/scripts/upsert-case.cjs --template fault-isolation --out ../case.js
 node scripts/run.cjs --project ../demo [--add-scene compliance] [--set key=value ...] [--case ../case.json --target demo] [--serve]
 ```
 - 已有项目要求「增加合规检查 / 故障定界 / 配置生成 / 基线挖掘 / 园区」等预置场景时，**优先用 `--add-scene <场景>`**（自动追加对应能力卡、置顶预置场景页面与完整详情、同步指令与模板，不要仅靠 `--set homeCardIds` 或重跑空模板）。
-- `--template` 可选 `compliance` / `fault-isolation` / `fault-management` / `configuration-create` / `baseline-mining`。
+- `--template` 可选 `compliance` / `fault-isolation` / `fault-management` / `configuration-create` / `baseline-mining`，也支持 `generic`（可配 `--capability <能力ID>`）或直接传入当前项目任意能力 ID。
 - 步骤产物统一用 `steps[].artifactIds: [...]` 引用 `artifacts[]`，框架自动生成同名 LUI 标签、画布卡片与双向定位；最终报告通过 `finalArtifactId` 绑定结论卡；画布产物默认用内置 `table` / `facts` / `text`（Schema 仅支持 `text / json / table / facts`）。
 - 仅改源码后重构建可省略 `--set`/`--case`；已有预览服务时省略 `--serve` 直接刷新。真实数据走 `--target source`，禁止伪造结论。
 
