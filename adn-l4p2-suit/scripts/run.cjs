@@ -50,7 +50,7 @@ function main(){
     const scene=Object.hasOwn(aliases,v.scene)?aliases[v.scene]:v.scene||'default';
     const args=['--out',dir];
     if(scene==='fault-isolation'){
-      args.push('--event','attention-demo-fault-running-0');
+      args.push('--preset','fault-isolation');
       if(!v.mode) args.push('--mode','detail');
     } else if(scene!=='default'){
       if(!Object.hasOwn(presets,scene)) throw Error('未知场景，运行 --help 查看支持范围；自定义场景请用 create-project.cjs --config');

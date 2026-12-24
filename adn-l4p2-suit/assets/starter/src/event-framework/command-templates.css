@@ -386,9 +386,30 @@ html.dark .ck-inline-commands>button:not([aria-pressed="true"]) :is(.ck-command-
 .ck-inline-commands .ant-dropdown-open .ck-command-chevron {
   transform:rotate(180deg)
 }
+.ck-command-menu .ant-dropdown-menu {
+  min-width:11.5rem;
+  max-width:16rem;
+  padding:var(--spacing-1);
+  border-radius:var(--radius-overlay);
+  background:var(--color-bg-3);
+  border:1px solid var(--color-border)
+}
 .ck-command-menu .ant-dropdown-menu-item {
   display:flex;
-  align-items:center
+  align-items:center;
+  min-height:2rem;
+  padding:var(--spacing-1) var(--spacing-3);
+  gap:var(--spacing-2);
+  border-radius:var(--radius-action);
+  font-size:var(--font-size-base);
+  color:var(--color-text-primary)
+}
+.ck-command-menu .ant-dropdown-menu-item:hover,.ck-command-menu .ant-dropdown-menu-item-active {
+  background:var(--color-hover)
+}
+.ck-command-menu .ant-dropdown-menu-item-selected {
+  color:var(--color-link);
+  background:var(--color-hover)
 }
 .ck-command-menu .ant-dropdown-menu-item .ck-icon {
   display:block;

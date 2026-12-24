@@ -287,7 +287,56 @@
       "kind": "check",
       "label": "故障处置",
       "capabilityId": "fault",
-      "prompt": "用户提交信秒贷申请出现概率性失败"
+      "prompt": "排查当前站点网络故障，输出根因定位、影响范围与处置建议。"
+    },
+    {
+      "id": "fault-analysis",
+      "kind": "check",
+      "label": "故障分析",
+      "capabilityId": "fault",
+      "prompt": "关联告警与拓扑信息，分析当前故障的可能原因与关键证据。"
+    },
+    {
+      "id": "config-check",
+      "kind": "check",
+      "label": "配置检查",
+      "capabilityId": "inspection",
+      "prompt": "对当前业务范围内的核心交换机执行合规配置检查，并汇总未通过设备与明细。"
+    },
+    {
+      "id": "baseline-check",
+      "kind": "check",
+      "label": "基线检查",
+      "capabilityId": "inspection",
+      "prompt": "核对当前站点的网络基线规则，输出与基线存在偏差的配置项。"
+    },
+    {
+      "id": "rule-generate",
+      "kind": "change",
+      "label": "规则生成",
+      "capabilityId": "generation",
+      "prompt": "根据业务安全与运维要求生成标准化的网络检查规则草案。"
+    },
+    {
+      "id": "config-precheck",
+      "kind": "check",
+      "label": "变更前校验",
+      "capabilityId": "generation",
+      "prompt": "在配置下发前校验目标设备参数、语法规范与潜在冲突。"
+    },
+    {
+      "id": "baseline-mine",
+      "kind": "document",
+      "label": "基线挖掘",
+      "capabilityId": "baseline",
+      "prompt": "分析同角色设备配置共性，提炼候选网络配置基线规则。"
+    },
+    {
+      "id": "baseline-diff",
+      "kind": "check",
+      "label": "共性偏差识别",
+      "capabilityId": "baseline",
+      "prompt": "对比同类型交换机配置差异，识别离群设备与异常配置片段。"
     }
   ],
   "scenarios": [
@@ -309,7 +358,202 @@
       "commandId": "fault"
     }
   ],
-  "templates": [],
+  "templates": [
+    {
+      "id": "tpl-fault-dispatch",
+      "commandId": "fault",
+      "icon": "template-device",
+      "label": "发起站点故障处置",
+      "category": "故障处置",
+      "prompt": "排查指定站点的出口或核心故障，核对影响范围并输出恢复验证步骤。",
+      "segments": [
+        "排查 ",
+        {
+          "key": "site",
+          "label": "站点",
+          "value": "外高桥DC",
+          "required": true
+        },
+        " 的 ",
+        {
+          "key": "issue",
+          "label": "故障现象",
+          "value": "出口 BGP 邻居中断",
+          "required": true
+        },
+        "，输出影响范围与处置方案"
+      ]
+    },
+    {
+      "id": "tpl-fault-rootcause",
+      "commandId": "fault-analysis",
+      "icon": "template-query",
+      "label": "故障影响与根因分析",
+      "category": "故障分析",
+      "prompt": "分析指定站点的网络告警关联关系并定位故障设备。",
+      "segments": [
+        "分析 ",
+        {
+          "key": "site",
+          "label": "站点",
+          "value": "嘉定DC",
+          "required": true
+        },
+        " ",
+        {
+          "key": "window",
+          "label": "时间范围",
+          "value": "最近1小时",
+          "options": [
+            "最近15分钟",
+            "最近1小时",
+            "最近24小时"
+          ]
+        },
+        " 内的网络故障根因"
+      ]
+    },
+    {
+      "id": "tpl-config-check",
+      "commandId": "config-check",
+      "icon": "template-rule",
+      "label": "站点配置合规检查",
+      "category": "合规检查",
+      "prompt": "检查指定站点核心交换机是否符合当前配置合规基线，并列出不合规设备。",
+      "segments": [
+        "检查 ",
+        {
+          "key": "site",
+          "label": "站点",
+          "value": "嘉定DC",
+          "required": true
+        },
+        " ",
+        {
+          "key": "scope",
+          "label": "设备范围",
+          "value": "核心区交换机",
+          "options": [
+            "核心区交换机",
+            "汇聚层设备",
+            "全网交换机"
+          ]
+        },
+        " 是否符合 ",
+        {
+          "key": "ruleSet",
+          "label": "规则集",
+          "value": "周期基线 V1.2",
+          "options": [
+            "周期基线 V1.2",
+            "安全加固基线",
+            "路由协议基线"
+          ]
+        },
+        "，并输出不合规明细"
+      ]
+    },
+    {
+      "id": "tpl-baseline-check",
+      "commandId": "baseline-check",
+      "icon": "template-query",
+      "label": "指定规则基线核对",
+      "category": "基线检查",
+      "prompt": "核对指定站点设备的基线一致性，识别管理 IP、NTP 与 VLAN 放通偏差。",
+      "segments": [
+        "核对 ",
+        {
+          "key": "site",
+          "label": "站点",
+          "value": "嘉定DC",
+          "required": true
+        },
+        " 的 ",
+        {
+          "key": "item",
+          "label": "检查项",
+          "value": "NTP 与管理 IP 基线",
+          "options": [
+            "NTP 与管理 IP 基线",
+            "Trunk 放通 VLAN",
+            "接口安全策略"
+          ]
+        },
+        " 配置偏差"
+      ]
+    },
+    {
+      "id": "tpl-rule-generate",
+      "commandId": "rule-generate",
+      "icon": "template-rule",
+      "label": "按自然语言生成检查规则",
+      "category": "配置生成",
+      "prompt": "根据指定的安全或运维策略描述，生成可执行的配置检查规则。",
+      "segments": [
+        "为 ",
+        {
+          "key": "device",
+          "label": "设备类型",
+          "value": "华为交换机",
+          "required": true
+        },
+        " 生成检查规则：",
+        {
+          "key": "policy",
+          "label": "规则要求",
+          "value": "用户接口空闲超时不超过10分钟",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "tpl-config-precheck",
+      "commandId": "config-precheck",
+      "icon": "template-change",
+      "label": "配置下发前合规预检",
+      "category": "配置生成",
+      "prompt": "预检待下发配置与现网基线是否存在冲突。",
+      "segments": [
+        "预检 ",
+        {
+          "key": "site",
+          "label": "目标站点",
+          "value": "西三旗DC",
+          "required": true
+        },
+        " 的待变更配置是否符合现网基线"
+      ]
+    },
+    {
+      "id": "tpl-baseline-mine",
+      "commandId": "baseline-mine",
+      "icon": "template-query",
+      "label": "提炼同角色设备共性基线",
+      "category": "基线挖掘",
+      "prompt": "从同角色设备配置中挖掘共性特征并输出候选规则。",
+      "segments": [
+        "挖掘 ",
+        {
+          "key": "site",
+          "label": "站点",
+          "value": "西三旗DC",
+          "required": true
+        },
+        " ",
+        {
+          "key": "role",
+          "label": "设备角色",
+          "value": "核心交换机",
+          "options": [
+            "核心交换机",
+            "接入交换机",
+            "边界路由器"
+          ]
+        },
+        " 的配置共性与候选基线"
+      ]
+    }
+  ],
   "runtime": {
     "demo": true,
     "animateNumbers": true,

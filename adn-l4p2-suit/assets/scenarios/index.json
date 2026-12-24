@@ -1,5 +1,6 @@
 {
   "fault-management": {"cards":["fault"],"event":"dc-event-live-waigaoqiao-bgp"},
+  "fault-isolation": {"config":"data-center-ops","cards":["fault"],"event":"attention-demo-fault-running-0"},
   "configuration-check": {"cards":["inspection"],"event":"dc-event-inspection"},
   "configuration-create": {"cards":["generation"],"event":"dc-event-generation"},
   "baseline-mining": {"cards":["baseline"],"event":"dc-event-baseline"},

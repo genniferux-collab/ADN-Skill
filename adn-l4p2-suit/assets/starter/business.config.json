@@ -276,7 +276,28 @@
       "kind": "check",
       "label": "故障处置",
       "capabilityId": "fault",
-      "prompt": "用户提交信秒贷申请出现概率性失败"
+      "prompt": "排查当前站点网络故障，输出根因定位、影响范围与处置建议。"
+    },
+    {
+      "id": "fault-analysis",
+      "kind": "check",
+      "label": "故障分析",
+      "capabilityId": "fault",
+      "prompt": "关联告警与拓扑信息，分析当前故障的可能原因与关键证据。"
+    },
+    {
+      "id": "connectivity-check",
+      "kind": "check",
+      "label": "业务连通性检测",
+      "capabilityId": "fault",
+      "prompt": "检测受影响业务的端到端连通性与路由可达状态。"
+    },
+    {
+      "id": "impact-scope",
+      "kind": "document",
+      "label": "影响范围分析",
+      "capabilityId": "fault",
+      "prompt": "评估当前故障涉及的站点、设备接口与业务前缀范围。"
     }
   ],
   "scenarios": [
@@ -298,7 +319,90 @@
       "commandId": "fault"
     }
   ],
-  "templates": [],
+  "templates": [
+    {
+      "id": "tpl-fault-dispatch",
+      "commandId": "fault",
+      "icon": "template-device",
+      "label": "发起站点故障处置",
+      "category": "故障处置",
+      "prompt": "排查指定站点的出口或核心故障，核对影响范围并输出恢复验证步骤。",
+      "segments": [
+        "排查 ",
+        {
+          "key": "site",
+          "label": "站点",
+          "value": "外高桥DC",
+          "required": true
+        },
+        " 的 ",
+        {
+          "key": "issue",
+          "label": "故障现象",
+          "value": "出口 BGP 邻居中断",
+          "required": true
+        },
+        "，输出影响范围与处置方案"
+      ]
+    },
+    {
+      "id": "tpl-fault-rootcause",
+      "commandId": "fault-analysis",
+      "icon": "template-query",
+      "label": "故障影响与根因分析",
+      "category": "故障分析",
+      "prompt": "分析指定站点的网络告警关联关系并定位故障设备。",
+      "segments": [
+        "分析 ",
+        {
+          "key": "site",
+          "label": "站点",
+          "value": "嘉定DC",
+          "required": true
+        },
+        " ",
+        {
+          "key": "window",
+          "label": "时间范围",
+          "value": "最近1小时",
+          "options": [
+            "最近15分钟",
+            "最近1小时",
+            "最近24小时"
+          ]
+        },
+        " 内的网络故障根因"
+      ]
+    },
+    {
+      "id": "tpl-fault-connectivity",
+      "commandId": "connectivity-check",
+      "icon": "template-rule",
+      "label": "业务连通性与丢包检测",
+      "category": "连通性检测",
+      "prompt": "检测关键业务会话连通性与丢包率，输出异常节点。",
+      "segments": [
+        "检测 ",
+        {
+          "key": "app",
+          "label": "业务名称",
+          "value": "关键业务会话",
+          "required": true
+        },
+        " 的连通性与 ",
+        {
+          "key": "metric",
+          "label": "指标",
+          "value": "丢包与时延",
+          "options": [
+            "丢包与时延",
+            "BGP 前缀可达性",
+            "接口状态"
+          ]
+        }
+      ]
+    }
+  ],
   "runtime": {
     "demo": true,
     "animateNumbers": true,

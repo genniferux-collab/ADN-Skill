@@ -1,0 +1,471 @@
+{
+  "scenes": {
+    "configuration-check": {
+      "commands": [
+        {
+          "id": "config-check",
+          "kind": "check",
+          "label": "配置检查",
+          "capabilityId": "inspection",
+          "prompt": "对当前业务范围内的核心交换机执行合规配置检查，并汇总未通过设备与明细。"
+        },
+        {
+          "id": "baseline-check",
+          "kind": "check",
+          "label": "基线检查",
+          "capabilityId": "inspection",
+          "prompt": "核对当前站点的网络基线规则，输出与基线存在偏差的配置项。"
+        },
+        {
+          "id": "noncompliant-review",
+          "kind": "document",
+          "label": "不合规规则复核",
+          "capabilityId": "inspection",
+          "prompt": "复核本次检查中未通过的不合规规则明细，说明影响范围与风险等级。"
+        },
+        {
+          "id": "remediation-advice",
+          "kind": "change",
+          "label": "修复建议",
+          "capabilityId": "inspection",
+          "prompt": "针对当前不合规配置项生成可执行修复建议与变更前检查清单。"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tpl-config-check",
+          "commandId": "config-check",
+          "icon": "template-rule",
+          "label": "站点配置合规检查",
+          "category": "合规检查",
+          "prompt": "检查指定站点核心交换机是否符合当前配置合规基线，并列出不合规设备。",
+          "segments": [
+            "检查 ",
+            { "key": "site", "label": "站点", "value": "嘉定DC", "required": true },
+            " ",
+            { "key": "scope", "label": "设备范围", "value": "核心区交换机", "options": ["核心区交换机", "汇聚层设备", "全网交换机"] },
+            " 是否符合 ",
+            { "key": "ruleSet", "label": "规则集", "value": "周期基线 V1.2", "options": ["周期基线 V1.2", "安全加固基线", "路由协议基线"] },
+            "，并输出不合规明细"
+          ]
+        },
+        {
+          "id": "tpl-baseline-check",
+          "commandId": "baseline-check",
+          "icon": "template-query",
+          "label": "指定规则基线核对",
+          "category": "基线检查",
+          "prompt": "核对指定站点设备的基线一致性，识别管理 IP、NTP 与 VLAN 放通偏差。",
+          "segments": [
+            "核对 ",
+            { "key": "site", "label": "站点", "value": "嘉定DC", "required": true },
+            " 的 ",
+            { "key": "item", "label": "检查项", "value": "NTP 与管理 IP 基线", "options": ["NTP 与管理 IP 基线", "Trunk 放通 VLAN", "接口安全策略"] },
+            " 配置偏差"
+          ]
+        },
+        {
+          "id": "tpl-noncompliant-review",
+          "commandId": "noncompliant-review",
+          "icon": "template-device",
+          "label": "不合规项人工复核",
+          "category": "规则复核",
+          "prompt": "汇总待人工复核的不合规设备与配置位置，说明潜在业务风险。",
+          "segments": [
+            "复核 ",
+            { "key": "site", "label": "站点", "value": "嘉定DC", "required": true },
+            " 当前未通过的 ",
+            { "key": "severity", "label": "风险级别", "value": "全部不合规项", "options": ["全部不合规项", "高风险项", "中风险项"] },
+            "，输出影响说明"
+          ]
+        },
+        {
+          "id": "tpl-remediation-advice",
+          "commandId": "remediation-advice",
+          "icon": "template-change",
+          "label": "生成不合规修复建议",
+          "category": "修复建议",
+          "prompt": "针对未通过的合规规则生成修复命令建议与回退方案。",
+          "segments": [
+            "针对 ",
+            { "key": "device", "label": "设备或范围", "value": "嘉定DC 不合规交换机", "required": true },
+            " 生成 ",
+            { "key": "mode", "label": "输出内容", "value": "修复建议与验证步骤", "options": ["修复建议与验证步骤", "配置变更草案", "人工确认清单"] }
+          ]
+        }
+      ]
+    },
+    "fault-isolation": {
+      "commands": [
+        {
+          "id": "fault-analysis",
+          "kind": "check",
+          "label": "故障分析",
+          "capabilityId": "fault",
+          "prompt": "关联当前站点告警与转发路径，定位故障根因并给出处置建议。"
+        },
+        {
+          "id": "connectivity-check",
+          "kind": "check",
+          "label": "业务连通性检测",
+          "capabilityId": "fault",
+          "prompt": "检测关键业务会话的端到端连通性，排查转发路径与路由可达状态。"
+        },
+        {
+          "id": "packet-loss-analysis",
+          "kind": "document",
+          "label": "丢包分析",
+          "capabilityId": "fault",
+          "prompt": "查询异常业务的 IFIT 随流检测数据，定位丢包设备、丢包率与发生时段。"
+        },
+        {
+          "id": "impact-scope",
+          "kind": "document",
+          "label": "影响范围分析",
+          "capabilityId": "fault",
+          "prompt": "评估当前网络故障影响的业务前缀、租户会话与关联站点范围。"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tpl-fault-analysis",
+          "commandId": "fault-analysis",
+          "icon": "template-device",
+          "label": "故障根因定位分析",
+          "category": "故障分析",
+          "prompt": "排查指定站点的网络故障现象，定位根因设备与异常原因。",
+          "segments": [
+            "分析 ",
+            { "key": "site", "label": "站点", "value": "嘉定DC", "required": true },
+            " 的 ",
+            { "key": "symptom", "label": "故障现象", "value": "业务访问概率性失败", "required": true },
+            "，时间范围 ",
+            { "key": "window", "label": "时段", "value": "最近1小时", "options": ["最近15分钟", "最近1小时", "今天"] }
+          ]
+        },
+        {
+          "id": "tpl-connectivity-check",
+          "commandId": "connectivity-check",
+          "icon": "template-query",
+          "label": "端到端业务连通性检测",
+          "category": "连通性检测",
+          "prompt": "检测指定业务会话的网络连通性与时延抖动情况。",
+          "segments": [
+            "检测业务 ",
+            { "key": "app", "label": "业务名称", "value": "核心交易业务", "required": true },
+            " 在 ",
+            { "key": "site", "label": "站点", "value": "嘉定DC", "required": true },
+            " 的端到端连通性与路径状态"
+          ]
+        },
+        {
+          "id": "tpl-packet-loss",
+          "commandId": "packet-loss-analysis",
+          "icon": "template-rule",
+          "label": "IFIT 丢包定位分析",
+          "category": "丢包分析",
+          "prompt": "查询指定业务流的 IFIT 丢包统计，定位故障节点与丢包原因。",
+          "segments": [
+            "查询 ",
+            { "key": "flow", "label": "业务流", "value": "关键业务会话", "required": true },
+            " 的 IFIT 丢包情况，指标关注 ",
+            { "key": "metric", "label": "指标", "value": "丢包率与故障节点", "options": ["丢包率与故障节点", "时延劣化趋势", "下行选路状态"] }
+          ]
+        },
+        {
+          "id": "tpl-impact-scope",
+          "commandId": "impact-scope",
+          "icon": "template-set",
+          "label": "故障影响范围评估",
+          "category": "影响范围",
+          "prompt": "评估异常设备或链路对上层业务前缀与互联站点的受影响范围。",
+          "segments": [
+            "评估 ",
+            { "key": "target", "label": "故障对象", "value": "出口互联链路", "required": true },
+            " 异常对 ",
+            { "key": "dimension", "label": "评估维度", "value": "业务前缀与关键应用", "options": ["业务前缀与关键应用", "受影响站点清单", "SLA 风险等级"] },
+            " 的影响范围"
+          ]
+        }
+      ]
+    },
+    "fault-management": {
+      "commands": [
+        {
+          "id": "fault",
+          "kind": "check",
+          "label": "故障处置",
+          "capabilityId": "fault",
+          "prompt": "排查当前站点网络故障，输出根因定位、影响范围与处置建议。"
+        },
+        {
+          "id": "fault-analysis",
+          "kind": "check",
+          "label": "故障分析",
+          "capabilityId": "fault",
+          "prompt": "关联告警与拓扑信息，分析当前故障的可能原因与关键证据。"
+        },
+        {
+          "id": "connectivity-check",
+          "kind": "check",
+          "label": "业务连通性检测",
+          "capabilityId": "fault",
+          "prompt": "检测受影响业务的端到端连通性与路由可达状态。"
+        },
+        {
+          "id": "impact-scope",
+          "kind": "document",
+          "label": "影响范围分析",
+          "capabilityId": "fault",
+          "prompt": "评估当前故障涉及的站点、设备接口与业务前缀范围。"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tpl-fault-dispatch",
+          "commandId": "fault",
+          "icon": "template-device",
+          "label": "发起站点故障处置",
+          "category": "故障处置",
+          "prompt": "排查指定站点的出口或核心故障，核对影响范围并输出恢复验证步骤。",
+          "segments": [
+            "排查 ",
+            { "key": "site", "label": "站点", "value": "外高桥DC", "required": true },
+            " 的 ",
+            { "key": "issue", "label": "故障现象", "value": "出口 BGP 邻居中断", "required": true },
+            "，输出影响范围与处置方案"
+          ]
+        },
+        {
+          "id": "tpl-fault-rootcause",
+          "commandId": "fault-analysis",
+          "icon": "template-query",
+          "label": "故障影响与根因分析",
+          "category": "故障分析",
+          "prompt": "分析指定站点的网络告警关联关系并定位故障设备。",
+          "segments": [
+            "分析 ",
+            { "key": "site", "label": "站点", "value": "嘉定DC", "required": true },
+            " ",
+            { "key": "window", "label": "时间范围", "value": "最近1小时", "options": ["最近15分钟", "最近1小时", "最近24小时"] },
+            " 内的网络故障根因"
+          ]
+        },
+        {
+          "id": "tpl-fault-connectivity",
+          "commandId": "connectivity-check",
+          "icon": "template-rule",
+          "label": "业务连通性与丢包检测",
+          "category": "连通性检测",
+          "prompt": "检测关键业务会话连通性与丢包率，输出异常节点。",
+          "segments": [
+            "检测 ",
+            { "key": "app", "label": "业务名称", "value": "关键业务会话", "required": true },
+            " 的连通性与 ",
+            { "key": "metric", "label": "指标", "value": "丢包与时延", "options": ["丢包与时延", "BGP 前缀可达性", "接口状态"] }
+          ]
+        }
+      ]
+    },
+    "configuration-create": {
+      "commands": [
+        {
+          "id": "rule-generate",
+          "kind": "change",
+          "label": "规则生成",
+          "capabilityId": "generation",
+          "prompt": "根据业务安全与运维要求生成标准化的网络检查规则草案。"
+        },
+        {
+          "id": "config-precheck",
+          "kind": "check",
+          "label": "变更前校验",
+          "capabilityId": "generation",
+          "prompt": "在配置下发前校验目标设备参数、语法规范与潜在冲突。"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tpl-rule-generate",
+          "commandId": "rule-generate",
+          "icon": "template-rule",
+          "label": "按自然语言生成检查规则",
+          "category": "配置生成",
+          "prompt": "根据指定的安全或运维策略描述，生成可执行的配置检查规则。",
+          "segments": [
+            "为 ",
+            { "key": "device", "label": "设备类型", "value": "华为交换机", "required": true },
+            " 生成检查规则：",
+            { "key": "policy", "label": "规则要求", "value": "用户接口空闲超时不超过10分钟", "required": true }
+          ]
+        },
+        {
+          "id": "tpl-config-precheck",
+          "commandId": "config-precheck",
+          "icon": "template-change",
+          "label": "配置下发前合规预检",
+          "category": "配置生成",
+          "prompt": "预检待下发配置与现网基线是否存在冲突。",
+          "segments": [
+            "预检 ",
+            { "key": "site", "label": "目标站点", "value": "西三旗DC", "required": true },
+            " 的待变更配置是否符合现网基线"
+          ]
+        }
+      ]
+    },
+    "baseline-mining": {
+      "commands": [
+        {
+          "id": "baseline-mine",
+          "kind": "document",
+          "label": "基线挖掘",
+          "capabilityId": "baseline",
+          "prompt": "分析同角色设备配置共性，提炼候选网络配置基线规则。"
+        },
+        {
+          "id": "baseline-diff",
+          "kind": "check",
+          "label": "共性偏差识别",
+          "capabilityId": "baseline",
+          "prompt": "对比同类型交换机配置差异，识别离群设备与异常配置片段。"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tpl-baseline-mine",
+          "commandId": "baseline-mine",
+          "icon": "template-query",
+          "label": "提炼同角色设备共性基线",
+          "category": "基线挖掘",
+          "prompt": "从同角色设备配置中挖掘共性特征并输出候选规则。",
+          "segments": [
+            "挖掘 ",
+            { "key": "site", "label": "站点", "value": "西三旗DC", "required": true },
+            " ",
+            { "key": "role", "label": "设备角色", "value": "核心交换机", "options": ["核心交换机", "接入交换机", "边界路由器"] },
+            " 的配置共性与候选基线"
+          ]
+        }
+      ]
+    },
+    "experience-optimize": {
+      "commands": [
+        {
+          "id": "experience-diagnose",
+          "kind": "check",
+          "label": "体验诊断",
+          "capabilityId": "experience-assurance",
+          "prompt": "分析园区关键业务与无线终端的体验劣化原因并输出优化建议。"
+        },
+        {
+          "id": "poor-qoe-analysis",
+          "kind": "document",
+          "label": "质差终端分析",
+          "capabilityId": "experience-assurance",
+          "prompt": "定位高时延、弱信号或频繁漫游的质差终端及关联 AP。"
+        },
+        {
+          "id": "wlan-optimize",
+          "kind": "change",
+          "label": "优化建议",
+          "capabilityId": "experience-assurance",
+          "prompt": "基于园区空口干扰与负载状态生成无线信道与功率优化方案。"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tpl-experience-diagnose",
+          "commandId": "experience-diagnose",
+          "icon": "template-query",
+          "label": "园区体验劣化诊断",
+          "category": "体验保障",
+          "prompt": "诊断指定园区楼宇的无线体验异常并定位影响原因。",
+          "segments": [
+            "诊断 ",
+            { "key": "area", "label": "园区区域", "value": "核心办公楼", "required": true },
+            " 的 ",
+            { "key": "issue", "label": "体验问题", "value": "无线接入与视频会议卡顿", "options": ["无线接入与视频会议卡顿", "高信道利用率", "弱信号漫游异常"] }
+          ]
+        }
+      ]
+    },
+    "optical": {
+      "commands": [
+        {
+          "id": "optical-path-diagnose",
+          "kind": "check",
+          "label": "光路诊断",
+          "capabilityId": "optical",
+          "prompt": "排查光传送链路中断、波道异常或光路倒换事件，定位故障段。"
+        },
+        {
+          "id": "optical-power-check",
+          "kind": "check",
+          "label": "光功率检查",
+          "capabilityId": "optical",
+          "prompt": "检查光口收发光功率与衰减裕度，识别越限端口与光纤损耗异常。"
+        },
+        {
+          "id": "degradation-analysis",
+          "kind": "document",
+          "label": "性能劣化分析",
+          "capabilityId": "optical",
+          "prompt": "分析光层 OSNR、误码率与色散趋势，预警潜在链路劣化风险。"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tpl-optical-path",
+          "commandId": "optical-path-diagnose",
+          "icon": "template-device",
+          "label": "光路中断与倒换诊断",
+          "category": "光路诊断",
+          "prompt": "诊断指定光传送区段的光路告警与倒换状态。",
+          "segments": [
+            "诊断 ",
+            { "key": "span", "label": "光路区段", "value": "核心波分干线", "required": true },
+            " 的光路中断与保护倒换原因"
+          ]
+        },
+        {
+          "id": "tpl-optical-power",
+          "commandId": "optical-power-check",
+          "icon": "template-query",
+          "label": "光功率越限巡检",
+          "category": "光功率检查",
+          "prompt": "巡检指定站点光模块的收发光功率与衰耗裕度。",
+          "segments": [
+            "检查 ",
+            { "key": "site", "label": "站点", "value": "汇聚机房", "required": true },
+            " 的 ",
+            { "key": "metric", "label": "指标", "value": "收发光功率与衰耗", "options": ["收发光功率与衰耗", "光口越限清单", "单纤衰耗突增"] }
+          ]
+        },
+        {
+          "id": "tpl-optical-degradation",
+          "commandId": "degradation-analysis",
+          "icon": "template-rule",
+          "label": "光层性能劣化趋势分析",
+          "category": "性能劣化",
+          "prompt": "分析指定波道的 OSNR 与误码率劣化趋势。",
+          "segments": [
+            "分析 ",
+            { "key": "channel", "label": "波道或链路", "value": "主用波道", "required": true },
+            " 在 ",
+            { "key": "window", "label": "周期", "value": "最近7天", "options": ["最近24小时", "最近7天", "最近30天"] },
+            " 内的 OSNR 与误码率劣化趋势"
+          ]
+        }
+      ]
+    }
+  },
+  "capabilityScenes": {
+    "fault": "fault-management",
+    "inspection": "configuration-check",
+    "generation": "configuration-create",
+    "baseline": "baseline-mining",
+    "experience-assurance": "experience-optimize",
+    "optical": "optical"
+  }
+}

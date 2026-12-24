@@ -166,7 +166,7 @@ function main(args) {
       }
     }
     if (preset) {
-      applyPreset(business,preset);
+      applyPreset(business, preset, name);
       if (options['--mode']==='detail' && preset.event) options['--event'] ||= preset.event;
     }
     business.experience = {

@@ -8,6 +8,7 @@ const check = (name, ok, detail) => checks.push({ name, ok, detail });
 
 check('Node.js', Number(process.versions.node.split('.')[0]) >= 18, process.version + ' (requires 18+)');
 check('Quick entry',fs.existsSync(path.join(root,'scripts/run.cjs')),'scripts/run.cjs');
+check('Command module',fs.existsSync(path.join(root,'scripts/commands.cjs'))&&fs.existsSync(path.join(root,'assets/scenarios/commands.json')),'scripts/commands.cjs + assets/scenarios/commands.json');
 const required = [
   'scripts/case-template.cjs', 'scripts/style-audit.cjs', 'scripts/style-exceptions.json', 'app.jsx', 'business.config.json', 'scripts/build.cjs', 'scripts/verify-build.cjs', 'scripts/load-config.cjs',
   'scripts/inspect-config.cjs', 'scripts/patch-config.cjs', 'scripts/upsert-case.cjs', 'scripts/preview.cjs',
@@ -74,8 +75,14 @@ try {
   const { validate } = require('../assets/starter/scripts/validate-config.cjs');
   for (const [name,preset] of Object.entries(presets)) {
     const config = loadConfig(path.join(root,'assets/examples',(preset.config || 'data-center-four-cards')+'.config.json'));
-    applyPreset(config,preset);
+    applyPreset(config,preset,name);
     const errors = validate(resolveHomeScope(config));
+    if (!config.commands?.some(cmd => !cmd.capabilityId || preset.cards.includes(cmd.capabilityId))) {
+      errors.push('预置场景缺少与当前能力匹配的指令');
+    }
+    if (!Array.isArray(config.templates) || !config.templates.length) {
+      errors.push('预置场景缺少提示词模板');
+    }
     if (preset.event) {
       const event = config.attentionEvents.find(e=>e.id===preset.event);
       if (!event?.capabilityIds.some(id=>preset.cards.includes(id)) ||

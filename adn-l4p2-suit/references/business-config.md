@@ -19,9 +19,9 @@
 | `map / objects[]` | 必填底图尺寸和文件。对象含 `id / name / x / y / alarms / resources[]`。资源含 `id / label / count`，数量非负。不可直接相加的资源用 `resourceTotal: null` 隐藏合计。 |
 | `summaryMetrics[]` | 指标、数据来源、图位和素材见[总览配置](#四项总览)。 |
 | `intentArea.homeEntry` | 目标态默认 `inline`（首页原地展开），落地版（`?lui=landed`）默认 `panel`（打开 LUI）；显式配置时按配置值生效。见[公共输入规则](shared-spec.md#首页紧凑入口与统一完整输入)。 |
-| `commands[]` | 至少一项，含 `id / kind / label / prompt`。可选 `capabilityId` 指定请求分类。 |
+| `commands[]` | 至少一项，含 `id / kind / label / prompt`。可选 `capabilityId` 指定请求分类；启用了 `capabilityId` 绑定时，须至少有一项匹配当前 `homeCardIds`。预置场景由 `scripts/commands.cjs` 与 `assets/scenarios/commands.json` 按场景/能力自动同步指令与模板（含合规检查、故障定界、光领域及综合场景组合）。 |
 | `scenarios[]` | 至少一项，推荐 3–4 项。含 `icon / title / description / prompt / commandId`；可用 `exampleEventId` 引用示例，可选 `keywords[]` 按关键词命中同一示例并在 LUI 历史会话回放（不计入驾舱任务/事件）。图标取 `scenario-query / scenario-mining / scenario-rule / scenario-check`。 |
-| `templates[]` | 含 `id / icon / label / category / prompt`，空数组显示空态。图标取 `template-rule / template-device / template-change / template-query / template-set`；自有图标需提供对应素材。 |
+| `templates[]` | 含 `id / icon / label / category / prompt`（可选 `commandId` 绑定具体指令及 `segments[]` 参数化模板），空数组显示空态。图标取 `template-rule / template-device / template-change / template-query / template-set`；自有图标需提供对应素材。 |
 | `runtime` | `demo` 标识示例来源，是本地样例执行的准入条件之一；`now` 可冻结快照，`autoAdvance` 保持 false，`animateNumbers: false` 关闭数值过渡。`timezone` 可选，如 `Asia/Shanghai`。 |
 | `appearance` | `theme: light / dark` 默认浅色，手动切换仅在本次会话有效。`beam` 控制光效，`tokens` 覆盖已登记的[设计 Token](design-tokens.md)。 |
 

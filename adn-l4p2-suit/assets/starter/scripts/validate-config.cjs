@@ -18,7 +18,7 @@ function isTimeZone(value) {
  }
 }
 
-function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},array=(value,name)=>{need(Array.isArray(value),name+' 必须是数组');return Array.isArray(value)?value:[];},nonempty=(v)=>typeof v==='string'&&v.trim().length>0;
+function validate(c, opts = {}){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},array=(value,name)=>{need(Array.isArray(value),name+' 必须是数组');return Array.isArray(value)?value:[];},nonempty=(v)=>typeof v==='string'&&v.trim().length>0;
  need(c&&typeof c==='object','配置必须是对象');if(!c||typeof c!=='object')return errors;
  for(const [name,area] of [['intentArea',c.intentArea],['intentArea.target',c.intentArea?.target]]){
   if(area===undefined)continue;
@@ -122,7 +122,8 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
  for(const [field,asset] of artworkFields)need(isAssetPath(asset),field+' 必须指向 ./assets/ 内的素材');
  if(artworkFields.length)need(c.runtime?.demo===true&&nonempty(c.designReference?.url),'设计稿图表快照需要 runtime.demo: true 和 designReference.url 来源');
  const commands=array(c.commands,'commands'),commandIds=unique(commands,'id','指令');need(commands.length>0,'至少提供一个指令');for(const cmd of commands){need(nonempty(cmd.label)&&nonempty(cmd.prompt),'指令需要 label/prompt');need(['change','check','document'].includes(cmd.kind),'指令 kind 用于选择原版图标：change/check/document');if(cmd.capabilityId)need(capIds.has(cmd.capabilityId),'指令引用未知能力');}
- const scenarios=array(c.scenarios,'scenarios');need(scenarios.length>0,'至少需要一个推荐场景');for(const s of scenarios){need(['scenario-query','scenario-mining','scenario-rule','scenario-check'].includes(s.icon),'推荐场景 icon 必须引用已包含的场景素材');need(nonempty(s.title)&&nonempty(s.prompt),'推荐场景缺少标题或提示词');if(s.commandId)need(commandIds.has(s.commandId),'推荐场景引用未知指令');}const templates=array(c.templates,'templates');unique(templates,'id','模板');for(const t of templates){need(['template-rule','template-device','template-change','template-query','template-set'].includes(t.icon),'模板 icon 必须引用已包含的模板素材');need(nonempty(t.id)&&nonempty(t.label)&&nonempty(t.prompt)&&nonempty(t.category),'模板缺少必要字段');}
+ if(!opts.skipCommandScopeCheck&&commands.some(cmd=>cmd.capabilityId)){need(commands.some(cmd=>!cmd.capabilityId||homeIds.has(cmd.capabilityId)),'当前首页能力（'+choices(homeIds)+'）缺少匹配的业务指令，请同步更新 commands 或使用 scripts/commands.cjs 按场景生成');}
+ const scenarios=array(c.scenarios,'scenarios');need(scenarios.length>0,'至少需要一个推荐场景');for(const s of scenarios){need(['scenario-query','scenario-mining','scenario-rule','scenario-check'].includes(s.icon),'推荐场景 icon 必须引用已包含的场景素材');need(nonempty(s.title)&&nonempty(s.prompt),'推荐场景缺少标题或提示词');if(s.commandId)need(commandIds.has(s.commandId),'推荐场景引用未知指令');}const templates=array(c.templates,'templates');unique(templates,'id','模板');for(const t of templates){need(['template-rule','template-device','template-change','template-query','template-set'].includes(t.icon),'模板 icon 必须引用已包含的模板素材');need(nonempty(t.id)&&nonempty(t.label)&&nonempty(t.prompt)&&nonempty(t.category),'模板缺少必要字段');if(t.commandId)need(commandIds.has(t.commandId),'模板 '+t.id+' 引用未知指令：'+t.commandId);}
  if(c.map?.useSourceArtwork){need(c.map.width===1354.487061&&c.map.height===1000.278442&&c.map.background==='./assets/uploads/pixso-home-map/map-geography.svg','原矢量图模式必须保留原底图尺寸和素材；换底图请设 useSourceArtwork 为 false');const source=[['xisanqi','西三旗',946.19165,426.261047],['jiading','嘉定',1012.19067,672.260315],['waigaoqiao','外高桥',1103.75854,688.433411]];need(objects.length===3&&source.every(([id,name,x,y])=>objects.some(o=>o.id===id&&o.name===name&&o.x===x&&o.y===y)),'对象名称/位置改变后必须将 map.useSourceArtwork 设为 false，避免原矢量文字与新业务不一致');}
  for(const edge of c.map?.edges||[])need(objIds.has(edge.from)&&objIds.has(edge.to),'地图关系引用未知对象');
  if(c.map?.topologyArtwork!==undefined){
@@ -153,7 +154,7 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
    for(const id of c.homeCardIds||c.capabilities.slice(0,1).map(cap=>cap.id))resolveHomeScope(c,[id]);
    for(const profile of c.homeScopeProfiles){
     const scoped={...resolveHomeScope(c,profile.capabilityIds),homeScopeProfiles:undefined};
-    errors.push(...validate(scoped).map(message=>'业务范围 '+profile.id+'：'+message));
+    errors.push(...validate(scoped,{skipCommandScopeCheck:true}).map(message=>'业务范围 '+profile.id+'：'+message));
    }
   }catch(error){errors.push(error.message);}
  }

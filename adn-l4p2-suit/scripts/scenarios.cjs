@@ -1,8 +1,10 @@
 const presets = require('../assets/scenarios/index.json');
 const path = require('node:path');
+const { applySceneCommands } = require('./commands.cjs');
 
-function applyPreset(config, preset) {
+function applyPreset(config, preset, presetName) {
   config.homeCardIds = preset.cards;
+  applySceneCommands(config, { scene: presetName, cards: preset.cards });
   if (!preset.case) return;
   const data = require(path.join(__dirname, '../assets/scenarios', preset.case));
   const task = config.tasks.find(t => t.id === data.taskId);
