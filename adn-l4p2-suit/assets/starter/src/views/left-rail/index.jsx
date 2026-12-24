@@ -14,6 +14,7 @@ export default function LeftRail() {
     openEvent,
     openNetworkTask,
     tasks,
+    luiRequests,
     requestReceipts,
     attentionEvents,
     toast,
@@ -49,11 +50,18 @@ export default function LeftRail() {
     action();
     close();
   };
-  const requestItems = (tasks || []).filter(item => item.type === 'user-request' || Object.hasOwn(requestReceipts || {}, item.id)).map(item => ({
-    id: item.id,
-    kind: 'request',
-    title: item.title || item.prompt || '新对话'
-  }));
+  const seenRequests = new Set();
+  const requestItems = [...(luiRequests || []), ...(tasks || []).filter(item => item.type === 'user-request' || Object.hasOwn(requestReceipts || {}, item.id))]
+    .filter(item => {
+      if (seenRequests.has(item.id)) return false;
+      seenRequests.add(item.id);
+      return true;
+    })
+    .map(item => ({
+      id: item.id,
+      kind: 'request',
+      title: item.title || item.prompt || '新对话'
+    }));
   const eventItems = (attentionEvents || []).map(item => ({
     id: item.id,
     kind: 'event',

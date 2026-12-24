@@ -27,7 +27,7 @@ function makeTemplate(c,opts){
       capabilityIds:[category],status:'processing',rawStatus:'running',updatedAt},
     tasks:[task],
     detail:{event:{id,title,prompt:title,responseTitle:'处置中'},phase:'running',activeIndex:0,motion:{enabled:false},
-      steps:[{id:'scope',title:first,artifactId:ref,runningText:'待补充核对依据'},{id:'analysis',title:current}],
+      steps:[{id:'scope',title:first,artifactIds:[ref],runningText:'待补充核对依据'},{id:'analysis',title:current}],
       artifacts:[{id:ref,title:artifact,kind:'ordinary',surface:'plain',loadingStage:'content',
         content:{type:'text',text:'待填写：'+scope+'的'+artifact}}]}
   };

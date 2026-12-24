@@ -63,7 +63,8 @@ const BusinessProvider = memo(function BusinessProvider({
   const [activeHomeCapabilityId, setActiveHomeCapabilityId] = useState(null);
   const [experienceRoute, setExperienceRoute] = useState(() => initialRoute(config));
   const [commandDrafts, setCommandDrafts] = useState({}),
-    [requestReceipts, setRequestReceipts] = useState({});
+    [requestReceipts, setRequestReceipts] = useState({}),
+    [luiRequests, setLuiRequests] = useState([]);
   const [newConversationSequence, setNewConversationSequence] = useState(0);
   const [luiOpenRequest, setLuiOpenRequest] = useState(0);
   const [inlineGuideRoute, setInlineGuideRoute] = useState(null);
@@ -191,7 +192,7 @@ const BusinessProvider = memo(function BusinessProvider({
       const detail = config.exampleEventDetails?.[id];
       if (detail?.demoExecution === true) {
         const task = tasks.find(item => item.id === detail.executionResult?.taskId);
-        if (event.status === 'processing' && task && executionStateFor(config, task.status) === 'running') {
+        if ((event.status === 'processing' || event.status === 'manual') && task && ['running', 'review'].includes(executionStateFor(config, task.status))) {
           const now = performance.now(),
             stamp = fixedTime ?? Date.now();
           if (fixedTime === null) setClock(current => Math.max(current, stamp));
@@ -267,7 +268,7 @@ const BusinessProvider = memo(function BusinessProvider({
     return true;
   }, []);
   const openNetworkTask = useCallback(async id => {
-    const task = tasks.find(t => t.id === id);
+    const task = luiRequests.find(t => t.id === id) || tasks.find(t => t.id === id);
     if (!task) return;
     try {
       if (adapters.onOpenTask && (await adapters.onOpenTask(task))) return;
@@ -287,7 +288,7 @@ const BusinessProvider = memo(function BusinessProvider({
       return;
     }
     setSelectedTaskId(id);
-  }, [tasks, requestReceipts, toast]);
+  }, [luiRequests, tasks, requestReceipts, toast]);
   const submitPrompt = async (text, {
     commandId = null,
     templateId = null,
@@ -344,11 +345,15 @@ const BusinessProvider = memo(function BusinessProvider({
       if (!Number.isFinite(new Date(next.updatedAt).getTime())) throw new Error('任务回执的更新时间无效。');
       // A load started before this write may still return a snapshot from before the submission.
       refreshSequence.current++;
-      setTasks(current => {
-        const existing = current.find(item => item.id === next.id);
-        if (existing?.updatedAt > next.updatedAt) return current;
-        return [next, ...current.filter(item => item.id !== next.id)];
-      });
+      // Prompt submissions belong to LUI history, not cockpit task/event ledgers unless a backend adapter returns a cockpit task.
+      setLuiRequests(current => [next, ...current.filter(item => item.id !== next.id)]);
+      if (adapters.onSubmit) {
+        setTasks(current => {
+          const existing = current.find(item => item.id === next.id);
+          if (existing?.updatedAt > next.updatedAt) return current;
+          return [next, ...current.filter(item => item.id !== next.id)];
+        });
+      }
       if (fixedTime === null) setClock(current => Math.max(current, Date.now(), next.updatedAt));
       setSubmission({
         task: next,
@@ -422,6 +427,7 @@ const BusinessProvider = memo(function BusinessProvider({
     resumeCommandDraft,
     commandDrafts,
     requestReceipts,
+    luiRequests,
     homeViewConfig,
     homeCardTasks,
     activeHomeCapabilityId,

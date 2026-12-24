@@ -59,7 +59,8 @@ function buildSummary(config, configPath) {
     },
     homeCardIds: config.homeCardIds || (config.capabilities || []).slice(0, 1).map(c => c.id),
     capabilities: (config.capabilities || []).map(c => ({ id: c.id, label: c.label, glyph: c.glyph })),
-    objects: (config.objects || []).map(o => ({ id: o.id, name: o.name, alarms: o.alarms })),
+    objects: (config.objects || []).map(o => ({ id: o.id, name: o.name, alarms: o.alarms, resources: (o.resources || []).map(r => `${r.label}:${r.count}`) })),
+    templates: (config.templates || []).map(t => ({ id: t.id, category: t.category, label: t.label })),
     periods: (config.periods || []).map(p => p.label),
     defaultPeriod: config.defaultPeriod,
     tasksTotal: tasks.length,
@@ -86,9 +87,9 @@ function formatTextSummary(s) {
   lines.push(`# 配置摘要: ${s.id} (${s.brand || '-'} / ${s.agentTitle || '-'})`);
   lines.push(`- 体验模式: mode=${s.experience.mode || 'linked'}, detailPreview=${s.experience.detailPreview || 'source'}, theme=${s.appearance.theme}, demo=${s.runtime.demo}`);
   lines.push(`- 首页卡片: [${s.homeCardIds.join(', ')}] | 全部能力: ${s.capabilities.map(c => `${c.id}(${c.label})`).join(', ')}`);
-  lines.push(`- 业务对象(${s.objects.length}): ${s.objects.map(o => `${o.id}:${o.name}`).join(', ')}`);
+  lines.push(`- 业务对象(${s.objects.length}): ${s.objects.map(o => `${o.id}:${o.name}[${o.resources.join('/')}]`).join(', ')}`);
   lines.push(`- 时间范围: ${s.periods.join(' / ')}（默认: ${s.defaultPeriod}）`);
-  lines.push(`- 指令(${s.commands.length}): ${s.commands.map(c => `${c.id}:${c.label}`).join(', ')}`);
+  lines.push(`- 指令(${s.commands.length}): ${s.commands.map(c => `${c.id}:${c.label}`).join(', ')} | 模板(${s.templates.length}): ${s.templates.map(t => t.category || t.label).join(', ')}`);
   lines.push(`- 任务台账(${s.tasksTotal}): ${Object.entries(s.taskCounts).map(([cat, info]) => `${cat}=${info.total}(${Object.entries(info.byStatus).map(([k, v]) => `${k}:${v}`).join(',')})`).join(' | ')}`);
   lines.push(`- 业务范围配置(${s.homeScopeProfiles.length}): ${s.homeScopeProfiles.map(p => `${p.id}[${p.capabilityIds.join('+')}]`).join(', ')}`);
   lines.push(`- 关注事件(${s.attentionEvents.length}):`);

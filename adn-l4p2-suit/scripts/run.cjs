@@ -12,7 +12,7 @@ const aliases = {
   '配置生成':'configuration-create','基线挖掘':'baseline-mining','四卡':'data-center-four'
 };
 const options = Object.fromEntries(['out','scene','mode','delivery','project','case','target'].map(k=>[k,{type:'string'}]));
-Object.assign(options,{set:{type:'string',multiple:true},serve:{type:'boolean'},help:{type:'boolean'}});
+Object.assign(options,{set:{type:'string',multiple:true},serve:{type:'boolean'},append:{type:'boolean'},help:{type:'boolean'}});
 function preview(dir){
   const child = fork(path.join(__dirname,'../assets/starter/scripts/preview.cjs'),[],{
     detached:true,stdio:['ignore','ignore','ignore','ipc'],env:{...process.env,ADN_PREVIEW_ROOT:dir}
@@ -28,7 +28,7 @@ function preview(dir){
 function main(){
   const {values:v}=parseArgs({options});
   if(v.help) return console.log('node scripts/run.cjs --out DIR [--scene NAME] [--mode home|linked|detail] [--delivery project|preview] [--serve]\n'+
-    'node scripts/run.cjs --project DIR [--set key=value | --case FILE --target demo|source] [--serve]\n'+
+    'node scripts/run.cjs --project DIR [--set key=value ...] [--case FILE --target demo|source [--append]] [--serve]\n'+
     ['default','compliance','fault-isolation',...Object.keys(presets)].join(', '));
   if(Boolean(v.project)===Boolean(v.out)) throw Error('新建用 --out 新目录；已有项目用 --project 原目录。');
   const dir=path.resolve(v.project||v.out);
@@ -39,11 +39,11 @@ function main(){
       if(!path.isAbsolute(relative) && relative!=='..' && !relative.startsWith('..'+path.sep))
         throw Error('请指定 Skill 目录外的开发项目，禁止修改生成模板');
     }
-    if(v.mode||v.scene||v.delivery||(v.case&&v.set)||(v.target&&!v.case)) throw Error('已有项目只接受 --set 或 --case，可加 --serve');
+    if(v.mode||v.scene||v.delivery||(v.target&&!v.case)||(v.append&&!v.case)) throw Error('已有项目只接受 --set、--case（配合 --target）与 --serve');
     const call=(name,args=[])=>execFileSync(process.execPath,['scripts/'+name+'.cjs',...args],{cwd:dir,stdio:'inherit'});
     if(!fs.existsSync(path.join(dir,'business.config.json'))) throw Error('请选择含 business.config.json 的开发项目，精简预览不能编辑');
-    if(v.case) call('upsert-case',['--case',path.resolve(v.case),...(v.target?['--target',v.target]:[])]);
     if(v.set) call('patch-config',v.set.flatMap(x=>['--set',x]));
+    if(v.case) call('upsert-case',['--case',path.resolve(v.case),...(v.target?['--target',v.target]:[]),...(v.append?[]:['--prepend'])]);
     call('build');
   } else {
     if(v.case||v.target||v.set) throw Error('修改配置请使用 --project');

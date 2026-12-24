@@ -24,7 +24,7 @@ const tabs = config.attentionTabs || [{
   filter: "processing"
 }];
 const homeCapabilities = config.homeCardIds ? config.homeCardIds.map(id => config.capabilities.find(cap => cap.id === id)) : config.capabilities.slice(0, 1);
-const compactCards = homeCapabilities.length >= 4;
+const compactCards = homeCapabilities.length >= 4 || (homeCapabilities.length === 2 && homeCapabilities.every(cap => cap.pairMetric));
 const metricShortcuts = homeCapabilities.map(c => ({
   id: c.id,
   glyph: c.glyph,

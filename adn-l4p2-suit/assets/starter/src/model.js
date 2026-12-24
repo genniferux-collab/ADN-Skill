@@ -63,7 +63,7 @@ export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=con
   const counts = list => {
     const metrics = {generatedTotal: list.length, runningTotal: 0, completedTotal: 0, verificationTotal: 0, queuedTotal: 0, pausedTotal: 0};
     for (const capability of config.capabilities) {
-      metrics[capability.id] = {total: 0, verification: 0, analyzing: 0, processing: 0, queued: 0, paused: 0, completed: 0};
+      metrics[capability.id] = {total: 0, verification: 0, analyzing: 0, processing: 0, queued: 0, paused: 0, completed: 0, pending: 0};
     }
     for (const task of list) {
       const state = stateOf(task);
@@ -73,6 +73,7 @@ export function deriveSnapshot(config, rawTasks, periodLabel, now, rawEvents=con
         capability.total++;
         capability[capabilityKeys[state]]++;
         if (groupFor(config, task.status) === 'processing') capability.processing++;
+        capability.pending = capability.total - capability.completed;
       }
     }
     return metrics;

@@ -172,6 +172,9 @@ function validateExperience(config) {
     if (scenario?.exampleEventId !== undefined && (!text(scenario.exampleEventId) || !Object.hasOwn(config.exampleEventDetails || {}, scenario.exampleEventId))) {
       errors.push('scenarios.exampleEventId 必须引用已有的 exampleEventDetails 事件');
     }
+    if (scenario?.keywords !== undefined && (!Array.isArray(scenario.keywords) || !scenario.keywords.every(text))) {
+      errors.push('scenarios.keywords 必须为非空字符串数组');
+    }
   }
   for (const field of ['eventDetails', 'exampleEventDetails']) {
     const details = config[field];
@@ -189,7 +192,8 @@ function validateExperience(config) {
         const event = events.find(item => item.id === id);
         const task = Array.isArray(config.tasks) && config.tasks.find(item => item.id === result?.taskId);
         if (detail.phase !== 'running' || detail.autoplay === true || !detail.steps?.length || !text(detail.finalArtifactId)) errors.push(label + 'demoExecution 需要进行中的来源步骤和最终产物 ID');
-        if (!object(result) || !text(result.summary) || !text(result.taskId) || !event?.taskIds?.includes(result.taskId) || event.status !== 'processing' || !task || !config.stateGroups?.processing?.includes(task.status) || ['paused', 'queued'].includes(task.status) || !config.stateGroups?.completed?.length) errors.push(label + '本地执行需要处置中事件、明确关联的进行中任务、完成摘要和完成状态');
+        const validTaskState = config.stateGroups?.processing?.includes(task?.status) || config.stateGroups?.review?.includes(task?.status);
+        if (!object(result) || !text(result.summary) || !text(result.taskId) || !event?.taskIds?.includes(result.taskId) || !['processing', 'manual'].includes(event.status) || !task || !validTaskState || ['paused', 'queued'].includes(task.status) || !config.stateGroups?.completed?.length) errors.push(label + '本地执行需要处置中或待人工接管事件、明确关联的进行中/待核验任务、完成摘要和完成状态');
         if (executionTasks.has(result?.taskId)) errors.push(label + '同一任务只能由一个本地事件推进');
         executionTasks.add(result?.taskId);
         for (const key of ['completedAt', 'duration']) if (result?.[key] !== undefined && !text(result[key])) errors.push(label + 'executionResult.' + key + ' 必须使用来源文本');

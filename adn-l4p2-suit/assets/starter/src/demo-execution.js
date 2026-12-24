@@ -7,7 +7,7 @@ function stageWindow(state,now){
 
 // A run belongs to the local event instance. Route visibility does not own its clock.
 export function startDemoExecution(runs,detail,event,task,startedAt,now){
- if(Object.hasOwn(runs,event.id)||detail?.demoExecution!==true||detail.phase!=='running'||event.status!=='processing'||
+ if(Object.hasOwn(runs,event.id)||detail?.demoExecution!==true||detail.phase!=='running'||!['processing','manual'].includes(event.status)||
     !task||detail.executionResult?.taskId!==task.id||!event.taskIds.includes(task.id))return runs;
  const state={...createDemoState(),phase:'running',index:detail.activeIndex||0,artifactIndex:detail.activeArtifactIndex||0};
  return {...runs,[event.id]:{eventId:event.id,taskId:task.id,startedAt,initialProgress:task.progress,...stageWindow(state,now)}};

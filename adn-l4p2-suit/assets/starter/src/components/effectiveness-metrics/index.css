@@ -228,13 +228,17 @@
   position:relative;
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:var(--spacing-6)
+  column-gap:var(--spacing-8);
+  row-gap:var(--spacing-4);
+  align-items:center
 }
 .has-leading-trend .effectiveness-metric-group {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:var(--spacing-6);
   width:100%;
+  height:auto;
+  min-height:70px;
   align-items:center
 }
 .has-leading-trend .effectiveness-group-divider {
@@ -248,15 +252,18 @@
 .has-leading-trend .effectiveness-workflow>.effectiveness-metric-copy {
   width:auto
 }
-.has-leading-trend .effectiveness-metric-group:first-child .effectiveness-compliance {
-  width:auto
-}
-.has-leading-trend .effectiveness-metric-group:first-child .effectiveness-compliance>.effectiveness-metric-copy {
-  width:auto
-}
-.has-leading-trend .effectiveness-metric-group:first-child .effectiveness-trend {
-  width:108px;
+.has-leading-trend .effectiveness-metric-group .effectiveness-compliance {
+  width:auto;
   height:auto;
+  min-height:70px;
+  justify-content:space-between
+}
+.has-leading-trend .effectiveness-metric-group .effectiveness-compliance>.effectiveness-metric-copy {
+  width:auto
+}
+.has-leading-trend .effectiveness-metric-group .effectiveness-trend {
+  width:100px;
+  height:68px;
   align-self:center
 }
 @container metrics-panel (max-width:1120px) {

@@ -65,7 +65,7 @@ function validate(c){const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)},ar
     artworkFields.push(['homeMetric.artwork',m.artwork]);
    }
   }
-  if(cap.pairMetric){const p=cap.pairMetric,keys=['total','verification','analyzing','processing','queued','paused','completed'];need(keys.includes(p.primary)&&keys.includes(p.secondary)&&nonempty(p.note),'pairMetric 需要有效统计字段及原项目配对说明');}
+  if(cap.pairMetric){const p=cap.pairMetric,keys=['total','verification','analyzing','processing','queued','paused','completed','pending'];need(keys.includes(p.primary)&&keys.includes(p.secondary)&&nonempty(p.note),'pairMetric 需要有效统计字段及原项目配对说明');}
  }
  if(c.attentionTabs!==undefined){const tabs=array(c.attentionTabs,'attentionTabs');need(tabs.length>=2&&tabs.length<=4,'attentionTabs 支持 2–4 项');for(const tab of tabs){need(nonempty(tab.label),'关注页签 label 不能为空');if(tab.snapshotCount!==undefined)need(c.runtime?.demo===true&&nonempty(c.designReference?.url)&&Number.isInteger(tab.snapshotCount)&&tab.snapshotCount>=0,'snapshotCount 仅接受有设计来源的非负整数演示快照');need(Array.isArray(tab.statuses)&&tab.statuses.length>0&&tab.statuses.every(s=>statuses.has(s)||isAttentionStatus(s)),'关注页签 statuses 必须引用已映射状态');}}
  const homeIds=new Set(c.homeCardIds||caps.slice(0,1).map(cap=>cap.id));

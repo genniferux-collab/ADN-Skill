@@ -9,7 +9,8 @@ const assetRoot="./assets/uploads/pixso-home/";
 
 export default function ChatComposer({onOpen}) {
   const {config}=useApp();
-  return config.intentArea?.homeEntry==="inline"
+  const homeEntry = config.intentArea?.homeEntry ?? (isTargetLui() ? "inline" : "panel");
+  return homeEntry==="inline"
     ? <InlineHomeComposer shortcuts={businessShortcuts(config)}/>
     : <PanelEntry onOpen={onOpen}/>;
 }

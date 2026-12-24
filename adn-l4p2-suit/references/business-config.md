@@ -18,9 +18,9 @@
 | `attentionEvents[] / attentionTabs[]` | 独立事件、页签和两行描述见[关注事件](#独立关注事件与数据中心四卡)。 |
 | `map / objects[]` | 必填底图尺寸和文件。对象含 `id / name / x / y / alarms / resources[]`。资源含 `id / label / count`，数量非负。不可直接相加的资源用 `resourceTotal: null` 隐藏合计。 |
 | `summaryMetrics[]` | 指标、数据来源、图位和素材见[总览配置](#四项总览)。 |
-| `intentArea.homeEntry` | `inline` 在首页原地展开，随包默认数据中心配置采用此项。`panel` 或省略字段时，紧凑入口打开 LUI。见[公共输入规则](shared-spec.md#首页紧凑入口与统一完整输入)。 |
+| `intentArea.homeEntry` | 目标态默认 `inline`（首页原地展开），落地版（`?lui=landed`）默认 `panel`（打开 LUI）；显式配置时按配置值生效。见[公共输入规则](shared-spec.md#首页紧凑入口与统一完整输入)。 |
 | `commands[]` | 至少一项，含 `id / kind / label / prompt`。可选 `capabilityId` 指定请求分类。 |
-| `scenarios[]` | 至少一项，推荐 3–4 项。含 `icon / title / description / prompt / commandId`；可用 `exampleEventId` 引用示例。图标取 `scenario-query / scenario-mining / scenario-rule / scenario-check`。 |
+| `scenarios[]` | 至少一项，推荐 3–4 项。含 `icon / title / description / prompt / commandId`；可用 `exampleEventId` 引用示例，可选 `keywords[]` 按关键词命中同一示例并在 LUI 历史会话回放（不计入驾舱任务/事件）。图标取 `scenario-query / scenario-mining / scenario-rule / scenario-check`。 |
 | `templates[]` | 含 `id / icon / label / category / prompt`，空数组显示空态。图标取 `template-rule / template-device / template-change / template-query / template-set`；自有图标需提供对应素材。 |
 | `runtime` | `demo` 标识示例来源，是本地样例执行的准入条件之一；`now` 可冻结快照，`autoAdvance` 保持 false，`animateNumbers: false` 关闭数值过渡。`timezone` 可选，如 `Asia/Shanghai`。 |
 | `appearance` | `theme: light / dark` 默认浅色，手动切换仅在本次会话有效。`beam` 控制光效，`tokens` 覆盖已登记的[设计 Token](design-tokens.md)。 |
@@ -102,7 +102,7 @@
 
 - **分布** 使用 `visual: "distribution"` 和 `chart.label / segments`。每段含 `label` 与非负 `value`，或指定不重复的 `groups` 从当前台账取数。原图位最多三段，人工／自动最多两段，标签宜在六字内；需要图例数量时设 `chart.showValues: true`。
 - **分布总量** 可加 `source.category` 指定能力。图表未定义时数值显示「—」，分项为空或合计为零时显示 0，两者图位均显示「暂无数据」。设备类型分布适用上节的静态累计值规则。
-- **趋势** 使用 `visual: "trend"` 和有限数值数组 `chart.series`，可提供等长 `comparisonSeries`。用 `chart.label` 说明口径。新提供的演示时间序列设 `chart.demo: true`，图下显示「演示」；真实历史移除标记。缺历史时图位显示「暂无数据」，台账指标仍取台账值。
+- **趋势** 使用 `visual: "trend"` 和有限数值数组 `chart.series`。默认仅输出单曲线，**严禁在用户未要求对比组/同比/环比时自行添加 `comparisonSeries`**；仅当业务明确需要双线对比时才提供等长 `comparisonSeries`。用 `chart.label` 说明口径。新提供的演示时间序列设 `chart.demo: true`，图下显示「演示」；真实历史移除标记。缺历史时图位显示「暂无数据」，台账指标仍取台账值。
 - 趋势变化标签用中性色，比较绿色主序列最后两次值。单点或前值为零而现值非零时显示「—」。可选 `chart.anomalyIndices` 仅接受主序列范围内不重复的零基整数；只有指定点及相邻线段标红，蓝色对比序列不参与变化计算。
 
 ## 地图与对象

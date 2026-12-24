@@ -529,6 +529,9 @@
 .fabric-home-tabs .processing {
   color:var(--adn-home-running)
 }
+.fabric-home-tabs .closed {
+  color:var(--adn-home-completed)
+}
 .fabric-home-events {
   position:relative;
   display:flex;

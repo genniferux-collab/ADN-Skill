@@ -4,8 +4,8 @@ import {businessShortcuts} from './command-experience.js';
 import {adapters} from './adapters.js';
 import {isTargetLui,previewSearch} from './lib/preview-search.js';
 import {HistoryTool,LuiHeaderMenu,WelcomeHeader,WelcomeTool} from './event-framework/welcome.jsx';
-import {detailPreviewMode,resolveDemoCase} from './author-demo.js';
-import DemoEventDetail from './demo-event-detail.jsx';
+import {detailPreviewMode,allowsExamplePlayback,resolveDemoCase} from './author-demo.js';
+import DemoEventDetail,{ExampleReplayWorkspace} from './demo-event-detail.jsx';
 import {ArtifactContent} from './event-detail.jsx';
 import EventWorkspace,{CanvasExpandButton} from './event-framework/event-workspace.jsx';
 import LuiPanel,{LuiHeader} from './event-framework/lui-panel.jsx';
@@ -50,20 +50,27 @@ export function CommandDraftSession({commandId,draftId=commandId,active}){
 }
 
 export function RequestReceiptSession({taskId,active}){
- const {config,tasks,requestReceipts,openCommandDraft,submitPrompt,goCockpit,startNewConversation,luiOpenRequest}=useApp();
- const shortcuts=useMemo(()=>businessShortcuts(config),[config]),task=tasks.find(item=>item.id===taskId),receipt=requestReceipts[taskId];
- if(!task)return <div className="ck-root suite-event-content"><section className="suite-event-empty"><h1>请求记录暂不可用</h1><p>当前任务台账中没有这条请求。</p><button type="button" onClick={goCockpit}>返回首页</button></section></div>;
+ const {config,tasks,luiRequests,requestReceipts,openCommandDraft,submitPrompt,goCockpit,startNewConversation,luiOpenRequest}=useApp();
+ const shortcuts=useMemo(()=>businessShortcuts(config),[config]),task=(luiRequests||[]).find(item=>item.id===taskId)||tasks.find(item=>item.id===taskId),receipt=requestReceipts[taskId];
+ if(!task)return <div className="ck-root suite-event-content"><section className="suite-event-empty"><h1>请求记录暂不可用</h1><p>当前历史会话中没有这条请求。</p><button type="button" onClick={goCockpit}>返回首页</button></section></div>;
  const submit=({text,files,commandId,templateId,parameters})=>submitPrompt(text,{commandId,templateId,parameters,attachments:files,clearDraft:false});
  if(detailPreviewMode(config,adapters)==='demo'){
-  const scenario=!config.experience?.useAuthorDemo&&config.scenarios.find(item=>item.prompt===task.prompt&&item.commandId===receipt?.commandId&&item.exampleEventId);
+  const promptLower=(task.prompt||'').toLowerCase();
+  const scenario=!config.experience?.useAuthorDemo&&config.scenarios.find(item=>item.exampleEventId&&(
+   (item.prompt===task.prompt&&(!item.commandId||!receipt?.commandId||item.commandId===receipt.commandId))||
+   (Array.isArray(item.keywords)&&item.keywords.some(kw=>typeof kw==='string'&&kw.trim()&&promptLower.includes(kw.trim().toLowerCase())))
+  ));
   const preset=scenario&&config.exampleEventDetails?.[scenario.exampleEventId];
-  if(preset)return <div className="ck-root suite-event-content" data-detail-state="example-request">
-   <EventWorkspace
+  if(preset){
+   const replay=preset.autoplay===true&&preset.phase==='complete'&&preset.steps?.length>0&&allowsExamplePlayback(config,adapters);
+   const Workspace=replay?ExampleReplayWorkspace:EventWorkspace;
+   return <div className="ck-root suite-event-content" data-detail-state="example-request">
+   <Workspace
     {...preset}
     onDownload={adapters.downloadArtifact}
     hostNewConversation
     luiOpenRequest={luiOpenRequest}
-    event={{...preset.event,id:'request:'+task.id,title:task.title,prompt:task.prompt,responseTitle:'设计稿预置 · '+preset.event.responseTitle}}
+    event={{...preset.event,id:'request:'+task.id,title:preset.event?.title||task.title,prompt:task.prompt,responseTitle:preset.event?.responseTitle||'已完成'}}
     composerActive={active}
     sourceSnapshot
     shortcuts={shortcuts}
@@ -73,6 +80,7 @@ export function RequestReceiptSession({taskId,active}){
     renderArtifact={artifact=><ArtifactContent artifact={artifact}/>}
    />
   </div>;
+  }
   return <DemoEventDetail hostNewConversation luiOpenRequest={luiOpenRequest} key={'author-demo:request:'+task.id} sessionId={'request:'+task.id} demoCase={resolveDemoCase(config,previewSearch())} prompt={task.prompt||task.title} active={active} shortcuts={shortcuts} onBack={goCockpit} onNewConversation={startNewConversation} onSubmit={submit}/>;
  }
  const hasResult=task.result!=null&&(typeof task.result!=='object'||Object.keys(task.result).length>0),status=config.statusLabels[task.status]||task.status;
