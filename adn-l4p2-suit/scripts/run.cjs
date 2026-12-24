@@ -4,15 +4,16 @@ const path = require('node:path');
 const fs = require('node:fs');
 const {fork,execFileSync} = require('node:child_process');
 const {parseArgs} = require('node:util');
-const {presets} = require('./scenarios.cjs');
+const {presets, addPresetSceneToProject} = require('./scenarios.cjs');
 const aliases = {
   '数通控制器合规检查':'configuration-check','数通分析器故障定界':'fault-isolation',
   compliance:'configuration-check', '合规检查':'configuration-check', '控制器':'configuration-check',
   '故障定界':'fault-isolation','分析器':'fault-isolation','故障治理':'fault-management',
-  '配置生成':'configuration-create','基线挖掘':'baseline-mining','四卡':'data-center-four'
+  '配置生成':'configuration-create','基线挖掘':'baseline-mining','四卡':'data-center-four',
+  '园区':'experience-optimize','园区体验优化':'experience-optimize'
 };
 const options = Object.fromEntries(['out','scene','mode','delivery','project','case','target'].map(k=>[k,{type:'string'}]));
-Object.assign(options,{set:{type:'string',multiple:true},serve:{type:'boolean'},append:{type:'boolean'},help:{type:'boolean'}});
+Object.assign(options,{set:{type:'string',multiple:true},'add-scene':{type:'string',multiple:true},serve:{type:'boolean'},append:{type:'boolean'},help:{type:'boolean'}});
 function preview(dir){
   const child = fork(path.join(__dirname,'../assets/starter/scripts/preview.cjs'),[],{
     detached:true,stdio:['ignore','ignore','ignore','ipc'],env:{...process.env,ADN_PREVIEW_ROOT:dir}
@@ -28,7 +29,7 @@ function preview(dir){
 function main(){
   const {values:v}=parseArgs({options});
   if(v.help) return console.log('node scripts/run.cjs --out DIR [--scene NAME] [--mode home|linked|detail] [--delivery project|preview] [--serve]\n'+
-    'node scripts/run.cjs --project DIR [--set key=value ...] [--case FILE --target demo|source [--append]] [--serve]\n'+
+    'node scripts/run.cjs --project DIR [--add-scene NAME ...] [--set key=value ...] [--case FILE --target demo|source [--append]] [--serve]\n'+
     ['default','compliance','fault-isolation',...Object.keys(presets)].join(', '));
   if(Boolean(v.project)===Boolean(v.out)) throw Error('新建用 --out 新目录；已有项目用 --project 原目录。');
   const dir=path.resolve(v.project||v.out);
@@ -39,14 +40,22 @@ function main(){
       if(!path.isAbsolute(relative) && relative!=='..' && !relative.startsWith('..'+path.sep))
         throw Error('请指定 Skill 目录外的开发项目，禁止修改生成模板');
     }
-    if(v.mode||v.scene||v.delivery||(v.target&&!v.case)||(v.append&&!v.case)) throw Error('已有项目只接受 --set、--case（配合 --target）与 --serve');
+    if(v.mode||v.scene||v.delivery||(v.target&&!v.case)||(v.append&&!v.case)) throw Error('已有项目只接受 --add-scene、--set、--case（配合 --target）与 --serve');
     const call=(name,args=[])=>execFileSync(process.execPath,['scripts/'+name+'.cjs',...args],{cwd:dir,stdio:'inherit'});
     if(!fs.existsSync(path.join(dir,'business.config.json'))) throw Error('请选择含 business.config.json 的开发项目，精简预览不能编辑');
+    if(v['add-scene']){
+      for(const rawName of v['add-scene']){
+        const sceneName=Object.hasOwn(aliases,rawName)?aliases[rawName]:rawName;
+        if(!Object.hasOwn(presets,sceneName)) throw Error('未知预置场景：'+rawName+'，运行 --help 查看支持范围');
+        const added=addPresetSceneToProject(dir,sceneName);
+        console.log('Added scene:',sceneName,'cards='+added.homeCardIds.join(','),'event='+(added.eventId||'-'),'commands='+added.commandCount);
+      }
+    }
     if(v.set) call('patch-config',v.set.flatMap(x=>['--set',x]));
     if(v.case) call('upsert-case',['--case',path.resolve(v.case),...(v.target?['--target',v.target]:[]),...(v.append?[]:['--prepend'])]);
     call('build');
   } else {
-    if(v.case||v.target||v.set) throw Error('修改配置请使用 --project');
+    if(v.case||v.target||v.set||v['add-scene']) throw Error('修改配置或追加场景请使用 --project');
     const scene=Object.hasOwn(aliases,v.scene)?aliases[v.scene]:v.scene||'default';
     const args=['--out',dir];
     if(scene==='fault-isolation'){

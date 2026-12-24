@@ -22,9 +22,10 @@ node scripts/run.cjs --out ../demo [--scene <场景>] [--serve]
 # 可选：新增/替换事件先导出校验草稿，保留生成 ID 与 updatedAt（不可晚于 runtime.now）
 node ../demo/scripts/upsert-case.cjs --template fault-isolation --out ../case.json [--object <站点ID>] [--title <事件名>]
 
-# 合并改配置（--set）与写事件（--case，默认置顶），统一一次构建并预览
-node scripts/run.cjs --project ../demo [--set key=value ...] [--case ../case.json --target demo] [--serve]
+# 合并追加预置场景（--add-scene）、改配置（--set）与写事件（--case，默认置顶），统一一次构建并预览
+node scripts/run.cjs --project ../demo [--add-scene compliance] [--set key=value ...] [--case ../case.json --target demo] [--serve]
 ```
+- 已有项目要求「增加合规检查 / 故障定界 / 配置生成 / 基线挖掘 / 园区」等预置场景时，**优先用 `--add-scene <场景>`**（自动追加对应能力卡、置顶预置场景页面与完整详情、同步指令与模板，不要仅靠 `--set homeCardIds` 或重跑空模板）。
 - `--template` 可选 `compliance` / `fault-isolation` / `fault-management` / `configuration-create` / `baseline-mining`。
 - 步骤产物统一用 `steps[].artifactIds: [...]` 引用 `artifacts[]`，框架自动生成同名 LUI 标签、画布卡片与双向定位；最终报告通过 `finalArtifactId` 绑定结论卡；画布产物默认用内置 `table` / `facts` / `text`（Schema 仅支持 `text / json / table / facts`）。
 - 仅改源码后重构建可省略 `--set`/`--case`；已有预览服务时省略 `--serve` 直接刷新。真实数据走 `--target source`，禁止伪造结论。
