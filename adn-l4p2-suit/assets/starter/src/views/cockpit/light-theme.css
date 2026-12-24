@@ -411,10 +411,9 @@ html:not(.dark) .figma-network-page .map-network-vector [fill="rgb(245,245,245)"
   mix-blend-mode:normal
 }
 .fabric-home-summary-art.is-dark>img {
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain
+  filter:none;
+  opacity:1;
+  mix-blend-mode:normal
 }
 .pc-layout .figma-network-page .fabric-home-metrics-header {
   height:0
